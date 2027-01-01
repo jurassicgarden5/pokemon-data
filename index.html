@@ -12,7 +12,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
     }
-    
+
     * { box-sizing: border-box; user-select: none; }
 
     body {
@@ -36,6 +36,46 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
       position: relative;
       overflow: hidden;
+    }
+
+    .start-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: radial-gradient(circle at 50% 35%, rgba(22, 184, 223, 0.92), rgba(13, 66, 103, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .start-overlay.hidden { display: none; }
+    .start-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #ffffff, #e8f9ff);
+      border: 4px solid #fff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      color: #17345a;
+      box-shadow: 0 8px 0 #08669f, 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .start-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: #087fc5;
+    }
+    .start-card p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: #315c79;
+      line-height: 1.5;
+    }
+    .start-btn {
+      font-size: 1.05rem;
+      padding: 12px 28px;
+      width: 100%;
+      max-width: 280px;
     }
 
     .legendary-overlay {
@@ -551,30 +591,7 @@
     .dex-item:hover { border-color: #facc15; }
     .dex-item img { width: 52px; height: 52px; object-fit: contain; }
 
-    /* ===== スマホ向けレスポンシブ対応 ===== */
-    @media (max-width: 600px) {
-      body { padding: 6px; }
-      .game-container { padding: 10px; border-radius: 12px; }
-      .top-bar { padding: 8px 10px; }
-      .title-group h1 { font-size: 1rem; }
-      .compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-      .poke-card { padding: 5px; }
-      .poke-name { font-size: 0.72rem; }
-      .poke-tier { display: none; }
-      .sprite-stage { height: 62px; }
-      .sprite-stage img { max-height: 56px; max-width: 56px; }
-      select, .move-cutin { min-width: 0; width: 100%; }
-      .move-cutin { max-width: 92vw; padding: 10px 14px; }
-      .move-cutin .move-title { font-size: 1.1rem; }
-      .top-controls-row { flex-direction: column; align-items: stretch; }
-      .top-controls-row >div:last-child { display: grid; grid-template-columns: 1fr; gap: 6px; }
-      button { width: 100%; padding: 10px 12px; }
-      .move-selector-bar { flex-direction: column; align-items: stretch; }
-      .modal-filters input, .modal-filters select { min-width: 0 !important; width: 100%; }
-    }
-
-
-    /* ===== フレンダ風ビジュアルテーマ（表示のみ変更・ゲーム処理は変更しない） ===== */
+    /* ===== フレンダ風ビジュアルテーマ ===== */
     :root {
       --panel: #ffffff;
       --panel-light: #e8f7ff;
@@ -717,12 +734,47 @@
     .move-cutin .actor-label { color: #d9f7ff; }
     .move-cutin .move-title { color: #fff36b; text-shadow: 0 2px 0 #07558b; }
     .ball-caption { background: #fff; border: 3px solid #ffcf32; color: #9b5700; box-shadow: 0 4px 0 rgba(160,100,0,.25); }
-    @media (max-width: 600px) {
-      .game-container { border-width: 3px; border-radius: 20px; }
-      .close-battlefield { padding: 8px; }
-      .poke-card { border-width: 2px; }
-    }
 
+    /* ===== スマホ向けレスポンシブ対応（一回りコンパクト化） ===== */
+    @media (max-width: 600px) {
+      body { padding: 5px; }
+      .game-container { padding: 8px; border-width: 3px; border-radius: 18px; }
+      .top-bar { padding: 6px 8px; gap: 6px; }
+      .title-group h1 { font-size: 0.95rem; }
+      .status-badges { gap: 4px; }
+      .badge { padding: 3px 7px; font-size: 0.72rem; }
+      .status-badges label { font-size: 0.72rem !important; gap: 2px !important; }
+      .banner-box { padding: 6px 10px; font-size: 0.8rem; min-height: 36px; }
+      .close-battlefield { padding: 6px; gap: 8px; }
+      .team-col-header { font-size: 0.76rem; }
+      .compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      .poke-card { padding: 4px; border-width: 2px; border-radius: 12px; }
+      .poke-name { font-size: 0.68rem; }
+      .poke-tier { display: none; }
+      .type-badge { font-size: 0.56rem; padding: 1px 4px; }
+      .sprite-stage { height: 56px; }
+      .sprite-stage img { max-height: 50px; max-width: 50px; }
+      .hp-label, .meta-stats { font-size: 0.62rem; }
+      .control-panel { padding: 8px 10px; }
+      .effectiveness-box { font-size: 0.76rem; padding: 5px 8px; }
+      .move-selector-bar { font-size: 0.76rem; gap: 5px; }
+      select, .move-cutin { min-width: 0; width: 100%; }
+      select { padding: 5px 8px; font-size: 0.76rem; }
+      input[type="text"] { padding: 6px 8px; font-size: 0.8rem; }
+      .move-cutin { max-width: 92vw; padding: 8px 12px; }
+      .move-cutin .move-title { font-size: 1rem; }
+      .top-controls-row { flex-direction: column; align-items: stretch; gap: 6px; }
+      .top-controls-row > div:last-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      button { width: 100%; padding: 6px 6px; font-size: 0.73rem; border-radius: 14px; }
+      #restartBtn { width: auto; padding: 4px 8px; font-size: 0.7rem; }
+      #openDexBtn { width: auto; padding: 5px 10px; font-size: 0.72rem; }
+      #summonTeamBtn { padding: 7px 10px; font-size: 0.78rem; }
+      .team-input-box { padding: 8px 10px; }
+      .start-card { padding: 18px 14px; }
+      .start-card h2 { font-size: 1.2rem; }
+      .start-btn { max-width: 220px; padding: 9px 18px; font-size: 0.9rem; }
+      .modal-filters input, .modal-filters select { min-width: 0 !important; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -730,22 +782,14 @@
     <source src="./bgm.mp3" type="audio/mpeg">
   </audio>
 
-  <script>
-    const bgm = document.getElementById("bgm");
-    bgm.volume = 0.1; // 音量10%
+  <div id="startOverlay" class="start-overlay">
+    <div class="start-card">
+      <h2>ポケモンフレンダ風</h2>
+      <p>ゲームスタートを押すとBGMと鳴き声が有効になり、1ターン目の相手ポケモンが登場します。</p>
+      <button id="gameStartBtn" class="gold start-btn">ゲームスタート</button>
+    </div>
+  </div>
 
-    // 再生準備ができたら5秒地点に移動
-    bgm.addEventListener("loadedmetadata", () =>{
-        bgm.currentTime = 5;
-    });
-
-    // ブラウザの自動再生制限に対応
-    document.addEventListener("click", () =>{
-        bgm.play();
-    }, { once: true });
-  </script>
-
-  
   <div id="legendaryOverlay" class="legendary-overlay"></div>
   <div id="moveCutin" class="move-cutin">
     <div id="cutinActor" class="actor-label"></div>
@@ -794,7 +838,7 @@
     </div>
 
     <div class="banner-box">
-      <div id="messageText">1ターン目：相手ポケモンを出現させています...</div>
+      <div id="messageText">ゲームスタートを押してください。</div>
       <span id="cryPill" class="cry-pill">色違い出現！</span>
     </div>
 
@@ -909,10 +953,10 @@
 
     function sanitizeMoves(rawMoves, types = ["normal"]) {
       const filtered = (Array.isArray(rawMoves) ? rawMoves : [])
-        .filter((m) =>m && m.jpName)
-        .map((m) =>({ ...m }));
+        .filter((m) => m && m.jpName)
+        .map((m) => ({ ...m }));
 
-      const seen = new Set(filtered.map((m) =>m.jpName));
+      const seen = new Set(filtered.map((m) => m.jpName));
       const typeList = Array.isArray(types) && types.length ? types : ["normal"];
 
       for (const cand of FALLBACK_MOVE_POOL) {
@@ -1015,10 +1059,10 @@
       katakanaToId: new Map()
     };
 
-    const $ = (id) =>document.getElementById(id);
-    const sleep = (ms) =>new Promise((r) =>setTimeout(r, ms));
-    const randomFrom = (arr) =>arr[Math.floor(Math.random() * arr.length)];
-    const hiraganaToKatakana = (s) =>s.replace(/[ぁ-ゖ]/g, (c) =>String.fromCharCode(c.charCodeAt(0) + 0x60));
+    const $ = (id) => document.getElementById(id);
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const randomFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const hiraganaToKatakana = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
     function getTypeEffectiveness(attackerTypes, defenderTypes) {
       let mult = 1;
@@ -1056,7 +1100,7 @@
       if (!poke) return;
       const key = `${poke.id}_${poke.isShiny ? "shiny" : "normal"}`;
       const current = loadLifetimeCaught();
-      const existing = current.find((x) =>x.key === key);
+      const existing = current.find((x) => x.key === key);
       if (existing) {
         existing.count = (existing.count || 1) + 1;
       } else {
@@ -1080,10 +1124,10 @@
         $("lifetimeCaughtList").innerHTML = `<span style="color:#64748b; font-size:0.8rem;">まだ累計捕獲データはありません</span>`;
         return;
       }
-      $("lifetimeCaughtList").innerHTML = list.map((item) =>`
+      $("lifetimeCaughtList").innerHTML = list.map((item) => `
         <span class="caught-chip ${item.isShiny ? "shiny-chip" : ""}">
           ${item.sprite ? `<img src="${item.sprite}" alt="${item.name}" />` : ""}
-          ${item.isShiny ? "" : ""}${item.name} ×${item.count || 1}
+          ${item.name} ×${item.count || 1}
         </span>
       `).join("");
     }
@@ -1113,7 +1157,7 @@
     function populateDexTypeFilter() {
       const sel = $("dexTypeFilter");
       sel.innerHTML = `<option value="">すべてのタイプ</option>`;
-      Object.entries(TYPE_JP).forEach(([k, v]) =>{
+      Object.entries(TYPE_JP).forEach(([k, v]) => {
         const opt = document.createElement("option");
         opt.value = k;
         opt.textContent = v;
@@ -1123,7 +1167,7 @@
 
     function searchPokemonIndex(rawQuery, typeFilter = "", limit = 20) {
       const q = hiraganaToKatakana(rawQuery.trim());
-      return state.pokemonIndex.filter((item) =>{
+      return state.pokemonIndex.filter((item) => {
         if (typeFilter && !(item.types || []).includes(typeFilter)) return false;
         if (!q) return true;
         return String(item.id) === q || (item.ja && item.ja.includes(q));
@@ -1133,29 +1177,29 @@
     function setupAutocomplete(inputId, menuId) {
       const input = $(inputId);
       const menu = $(menuId);
-      const updateMenu = () =>{
+      const updateMenu = () => {
         const matches = searchPokemonIndex(input.value, "", 12);
         if (!matches.length || document.activeElement !== input) {
           menu.classList.remove("show");
           return;
         }
-        menu.innerHTML = matches.map((m) =>`
+        menu.innerHTML = matches.map((m) => `
           <div class="autocomplete-item" data-name="${m.ja}">
             <span>#${m.id} ${m.ja}</span>
-            <span style="color:#94a3b8; font-size:0.74rem;">${(m.types || []).map((t) =>TYPE_JP[t] || t).join("/")}</span>
+            <span style="color:#94a3b8; font-size:0.74rem;">${(m.types || []).map((t) => TYPE_JP[t] || t).join("/")}</span>
           </div>
         `).join("");
         menu.classList.add("show");
       };
       input.addEventListener("input", updateMenu);
       input.addEventListener("focus", updateMenu);
-      menu.addEventListener("mousedown", (e) =>{
+      menu.addEventListener("mousedown", (e) => {
         const item = e.target.closest(".autocomplete-item");
         if (!item) return;
         input.value = item.dataset.name;
         menu.classList.remove("show");
       });
-      document.addEventListener("click", (e) =>{
+      document.addEventListener("click", (e) => {
         if (!e.target.closest(`#${inputId}`) && !e.target.closest(`#${menuId}`)) menu.classList.remove("show");
       });
     }
@@ -1163,11 +1207,11 @@
     function renderDexModal() {
       const matches = searchPokemonIndex($("dexSearchInput").value || "", $("dexTypeFilter").value || "", 120);
       $("dexGrid").innerHTML = matches.length
-        ? matches.map((m) =>`
+        ? matches.map((m) => `
           <div class="dex-item" data-name="${m.ja}">
             ${m.sprite ? `<img src="${m.sprite}" alt="${m.ja}" loading="lazy" />` : ""}
             <div><strong>#${m.id} ${m.ja}</strong></div>
-            <div style="color:#94a3b8; font-size:0.7rem;">${(m.types || []).map((t) =>TYPE_JP[t] || t).join("/")}</div>
+            <div style="color:#94a3b8; font-size:0.7rem;">${(m.types || []).map((t) => TYPE_JP[t] || t).join("/")}</div>
           </div>
         `).join("")
         : `<div style="color:#94a3b8; grid-column:1/-1;">該当するポケモンが見つかりません。</div>`;
@@ -1217,7 +1261,18 @@
     let pokemonCryAudio = null;
     let pendingPokemonCryId = null;
 
-    // ポケモン登場時の鳴き声（download_pokemon_cries.ps1 で取得した ./cries/{id}.ogg を再生）
+    async function startBgmPlayback() {
+      const bgmEl = $("bgm");
+      if (!bgmEl) return;
+      bgmEl.volume = 0.1;
+      try {
+        if (bgmEl.readyState >= 1 && bgmEl.currentTime < 5) {
+          bgmEl.currentTime = 5;
+        }
+        await bgmEl.play();
+      } catch {}
+    }
+
     async function playPokemonCry(id) {
       if (!$("cryToggle")?.checked) return;
       const pokemonId = Number(id);
@@ -1233,16 +1288,14 @@
         pokemonCryAudio.src = `./cries/${pokemonId}.ogg`;
         await pokemonCryAudio.play();
         pendingPokemonCryId = null;
-      } catch (error) {
-        // 初回ロード時など、ブラウザがユーザー操作前の音声再生を止めた場合は次の操作まで保留
+      } catch {
         pendingPokemonCryId = pokemonId;
       }
     }
 
     document.addEventListener("pointerdown", () => {
       if (pendingPokemonCryId && $("cryToggle")?.checked) {
-        const id = pendingPokemonCryId;
-        playPokemonCry(id);
+        playPokemonCry(pendingPokemonCryId);
       }
     });
 
@@ -1251,28 +1304,96 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
       }
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() =>{});
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       return audioCtx;
     }
 
-    // 攻撃を放つ時の効果音（「シュッ！／ズバッ！」）
-    function playAttackLaunchSound() {
+    function createNoiseBuffer(ctx, durationSec) {
+      const len = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+
+    // 攻撃タイプごとに変化する発射音
+    function playAttackLaunchSound(moveType = "normal") {
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
 
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.18, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.19);
+      const playTone = (type, startFreq, endFreq, dur, vol, delay = 0) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(startFreq, now + delay);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), now + delay + dur);
+        gain.gain.setValueAtTime(0.001, now + delay);
+        gain.gain.linearRampToValueAtTime(vol, now + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + dur + 0.02);
+      };
+
+      const playFilteredNoise = (filterType, freq, q, dur, vol) => {
+        const src = ctx.createBufferSource();
+        src.buffer = createNoiseBuffer(ctx, dur);
+        const filter = ctx.createBiquadFilter();
+        filter.type = filterType;
+        filter.frequency.setValueAtTime(freq, now);
+        filter.Q.setValueAtTime(q, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+      };
+
+      switch (moveType) {
+        case "fire":
+          playFilteredNoise("bandpass", 620, 1.4, 0.36, 0.24);
+          playTone("sawtooth", 140, 75, 0.28, 0.12);
+          break;
+        case "water":
+          playFilteredNoise("lowpass", 1500, 2.2, 0.34, 0.22);
+          playTone("sine", 320, 760, 0.18, 0.11);
+          break;
+        case "electric":
+          playTone("square", 1400, 420, 0.08, 0.13, 0);
+          playTone("sawtooth", 1900, 580, 0.09, 0.12, 0.07);
+          playTone("square", 1250, 320, 0.1, 0.11, 0.15);
+          break;
+        case "grass":
+          playFilteredNoise("highpass", 2200, 1.8, 0.22, 0.16);
+          playTone("triangle", 640, 1280, 0.16, 0.11);
+          break;
+        case "ice":
+          playTone("sine", 2400, 1320, 0.18, 0.12, 0);
+          playTone("triangle", 1950, 980, 0.22, 0.1, 0.06);
+          break;
+        case "psychic":
+        case "ghost":
+          playTone("sine", 440, 920, 0.24, 0.12, 0);
+          playTone("sine", 660, 330, 0.26, 0.1, 0.08);
+          break;
+        case "dragon":
+          playTone("sawtooth", 260, 95, 0.35, 0.16, 0);
+          playTone("triangle", 520, 190, 0.32, 0.13, 0.04);
+          break;
+        case "fighting":
+        case "rock":
+        case "ground":
+          playTone("triangle", 160, 48, 0.22, 0.22);
+          playFilteredNoise("lowpass", 420, 1.0, 0.16, 0.16);
+          break;
+        default:
+          playTone("triangle", 340, 120, 0.18, 0.14);
+          break;
+      }
     }
 
     // 攻撃を受けた時の効果音（効果抜群＝派手 / 普通・今一つ＝普通の被弾音）
@@ -1282,7 +1403,6 @@
       const now = ctx.currentTime;
 
       if (mult >= 2) {
-        // 効果抜群！重低音ドン＋ノイズバースト＋派手な高音インパクト
         const subOsc = ctx.createOscillator();
         const subGain = ctx.createGain();
         subOsc.type = "sawtooth";
@@ -1295,7 +1415,6 @@
         subOsc.start(now);
         subOsc.stop(now + 0.38);
 
-        // 高音の派手な響き
         const ringOsc = ctx.createOscillator();
         const ringGain = ctx.createGain();
         ringOsc.type = "square";
@@ -1308,15 +1427,8 @@
         ringOsc.start(now + 0.02);
         ringOsc.stop(now + 0.32);
 
-        // ホワイトノイズで炸裂感を追加
-        const bufferSize = Math.floor(ctx.sampleRate * 0.28);
-        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
-        }
         const noise = ctx.createBufferSource();
-        noise.buffer = noiseBuffer;
+        noise.buffer = createNoiseBuffer(ctx, 0.28);
         const filter = ctx.createBiquadFilter();
         filter.type = "bandpass";
         filter.frequency.setValueAtTime(1100, now);
@@ -1328,7 +1440,6 @@
         noiseGain.connect(ctx.destination);
         noise.start(now);
       } else {
-        // 普通 / いまひとつ：普通に食らう打撃音
         const isNotVery = mult < 1;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1342,14 +1453,8 @@
         osc.start(now);
         osc.stop(now + 0.22);
 
-        const bufferSize = Math.floor(ctx.sampleRate * 0.1);
-        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
-        }
         const noise = ctx.createBufferSource();
-        noise.buffer = noiseBuffer;
+        noise.buffer = createNoiseBuffer(ctx, 0.1);
         const noiseGain = ctx.createGain();
         noiseGain.gain.setValueAtTime(isNotVery ? 0.08 : 0.13, now);
         noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
@@ -1381,7 +1486,7 @@
       const ctx = getAudioCtx();
       if (!ctx) return;
       const notes = success ? [523.25, 659.25, 783.99, 1046.5] : [392.0, 329.63, 246.94];
-      notes.forEach((freq, idx) =>{
+      notes.forEach((freq, idx) => {
         const now = ctx.currentTime + idx * 0.12;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1446,7 +1551,7 @@
       const e = state.enemies[state.selectedEnemyIdx];
       const moves = p?.moveOptions || sanitizeMoves([], p?.types || ["normal"]);
 
-      moves.slice(0, 4).forEach((m, idx) =>{
+      moves.slice(0, 4).forEach((m, idx) => {
         let effTag = "";
         if (e) {
           const mult = getTypeEffectiveness([m.type], e.types);
@@ -1484,7 +1589,7 @@
       const pill = $("cryPill");
       pill.textContent = ` 色違い ${poke.name}！`;
       pill.classList.add("show");
-      setTimeout(() =>pill.classList.remove("show"), 1600);
+      setTimeout(() => pill.classList.remove("show"), 1600);
     }
 
     function createCardElement(poke, side, idx) {
@@ -1503,7 +1608,7 @@
       const canClick = ["battle", "ball_roulette", "turn_end"].includes(state.phase) && (side === "enemy" || !poke.fainted);
       if (canClick) card.classList.add("selectable");
 
-      card.addEventListener("click", () =>{
+      card.addEventListener("click", () => {
         if (side === "enemy") state.selectedEnemyIdx = idx;
         else state.selectedPlayerIdx = idx;
         renderGrids();
@@ -1512,14 +1617,14 @@
       });
 
       const hpPct = Math.max(0, Math.min(100, (poke.hp / poke.maxHp) * 100));
-      const hpColor = hpPct >50 ? "#22c55e" : hpPct >25 ? "#facc15" : "#ef4444";
+      const hpColor = hpPct > 50 ? "#22c55e" : hpPct > 25 ? "#facc15" : "#ef4444";
       const tierClass = poke.isShiny ? "shiny" : poke.isLegendary ? "legend" : "";
-      const tierText = poke.isShiny ? `${poke.tierLabel}` : poke.tierLabel;
-      const typeBadges = poke.types.map((t) =>`<span class="type-badge" style="background:${TYPE_COLORS[t] || "#64748b"}">${TYPE_JP[t] || t}</span>`).join("");
+      const tierText = poke.tierLabel;
+      const typeBadges = poke.types.map((t) => `<span class="type-badge" style="background:${TYPE_COLORS[t] || "#64748b"}">${TYPE_JP[t] || t}</span>`).join("");
 
       card.innerHTML = `
         <div class="poke-header">
-          <span class="poke-name">${poke.isShiny ? "" : ""}${poke.name}</span>
+          <span class="poke-name">${poke.name}</span>
           <span class="poke-tier ${tierClass}">${tierText}</span>
         </div>
         <div class="types-row">${typeBadges}</div>
@@ -1538,8 +1643,8 @@
     function renderGrids() {
       $("enemyGrid").innerHTML = "";
       $("playerGrid").innerHTML = "";
-      state.enemies.forEach((p, i) =>{ if (p) $("enemyGrid").appendChild(createCardElement(p, "enemy", i)); });
-      state.players.forEach((p, i) =>{ if (p) $("playerGrid").appendChild(createCardElement(p, "player", i)); });
+      state.enemies.forEach((p, i) => { if (p) $("enemyGrid").appendChild(createCardElement(p, "enemy", i)); });
+      state.players.forEach((p, i) => { if (p) $("playerGrid").appendChild(createCardElement(p, "player", i)); });
       const selE = state.enemies[state.selectedEnemyIdx];
       const selP = state.players[state.selectedPlayerIdx];
       $("enemySelectInfo").textContent = `対象: ${selE ? selE.name : "なし"}`;
@@ -1548,7 +1653,7 @@
 
     function updateHpGaugeSmoothly(poke, side, idx) {
       const hpPct = Math.max(0, Math.min(100, (poke.hp / poke.maxHp) * 100));
-      const hpColor = hpPct >50 ? "#22c55e" : hpPct >25 ? "#facc15" : "#ef4444";
+      const hpColor = hpPct > 50 ? "#22c55e" : hpPct > 25 ? "#facc15" : "#ef4444";
       const fill = $(`hp-fill-${side}-${idx}`);
       const num = $(`hp-num-${side}-${idx}`);
       const card = $(`${side}-card-${idx}`);
@@ -1607,7 +1712,7 @@
       if (dmg && typeof dmgVal === "number") {
         dmg.textContent = `-${dmgVal}`;
         dmg.classList.add("show");
-        setTimeout(() =>dmg.classList.remove("show"), 1300);
+        setTimeout(() => dmg.classList.remove("show"), 1300);
       }
     }
 
@@ -1642,7 +1747,6 @@
           addLog(`【色違い出現！(1/50)】${poke.name} が現れました。`);
           showShinyBanner(poke);
         }
-        // 登場演出に少しだけ時間をかける
         if (i < 2) await sleep(1700);
         else await sleep(700);
       }
@@ -1663,14 +1767,15 @@
 
     async function summonPlayerTeam() {
       getAudioCtx();
+      startBgmPlayback();
       const inputs = [$("pInput1").value, $("pInput2").value, $("pInput3").value];
-      if (inputs.some((x) =>!x.trim())) {
+      if (inputs.some((x) => !x.trim())) {
         alert("3体すべてのポケモン名を入力してください。");
         return;
       }
 
       try {
-        const built = inputs.map((raw) =>{
+        const built = inputs.map((raw) => {
           const id = resolveQueryFromIndex(raw);
           if (!id) throw new Error(`「${raw}」は図鑑に見つかりませんでした。予測変換または一覧から選択してください。`);
           return buildPokemonFromIndex(id, { tierLabel: "味方", powerBoost: 1.05, forceShiny: false });
@@ -1689,7 +1794,6 @@
             addLog(`【色違い味方】${built[i].name} が登場。`);
             showShinyBanner(built[i]);
           }
-          // 自分のポケモンの登場にも少しだけ時間をかける
           if (i < 2) await sleep(1600);
           else await sleep(700);
         }
@@ -1707,9 +1811,9 @@
     }
 
     function spinRouletteAnimation(el, candidates, durationMs = 850) {
-      return new Promise((resolve) =>{
+      return new Promise((resolve) => {
         const start = Date.now();
-        const timer = setInterval(() =>{
+        const timer = setInterval(() => {
           const item = randomFrom(candidates);
           el.textContent = item.label;
           if (Date.now() - start >= durationMs) {
@@ -1724,6 +1828,7 @@
 
     async function handleAttackPhase() {
       getAudioCtx();
+      startBgmPlayback();
       const pIdx = state.selectedPlayerIdx;
       const eIdx = state.selectedEnemyIdx;
       const playerPoke = state.players[pIdx];
@@ -1736,7 +1841,7 @@
       const chosenPlayerMove = playerPoke.moveOptions[Number($("moveSelect").value) || 0] || playerPoke.moveOptions[0];
       const bonusCandidates = [
         { val: 10, label: "+10" }, { val: 25, label: "+25" }, { val: 40, label: "+40" },
-        { val: 60, label: "+60" }, { val: 85, label: " +85" }
+        { val: 60, label: "+60" }, { val: 85, label: "+85" }
       ];
       const order = playerPoke.speed >= enemyPoke.speed
         ? [{ actor: "player", poke: playerPoke, idx: pIdx }, { actor: "enemy", poke: enemyPoke, idx: eIdx }]
@@ -1745,44 +1850,43 @@
       for (const turnActor of order) {
         if (turnActor.poke.fainted) continue;
         if (turnActor.actor === "enemy") {
-          setMessage(` 次は、相手の ${turnActor.poke.name} が攻撃してきます。`);
+          setMessage(`次は、相手の ${turnActor.poke.name} が全体攻撃してきます。`);
           await sleep(1100);
         }
         $("activeRouletteBox").classList.add("visible");
-        $("activeRouletteTitle").textContent = ` ${turnActor.poke.name} 攻撃ルーレット`;
+        $("activeRouletteTitle").textContent = `${turnActor.poke.name} 攻撃ルーレット`;
         const rolled = await spinRouletteAnimation($("activeRouletteDisplay"), bonusCandidates, 750);
 
-        // 相手は味方全員のタイプを調べ、最も弱点を突ける技と対象を選ぶ。
-        let enemyTargetIdx = -1;
-        let enemyTarget = null;
         let move;
         if (turnActor.actor === "player") {
           move = chosenPlayerMove;
         } else {
-          const candidates = state.players
-            .map((poke, idx) =>({ poke, idx }))
-            .filter(x =>x.poke && !x.poke.fainted);
-          let best = null;
-          for (const candidate of candidates) {
-            const moves = turnActor.poke.moveOptions?.length
-              ? turnActor.poke.moveOptions
-              : sanitizeMoves([], turnActor.poke.types);
-            for (const candidateMove of moves) {
-              const mult = getTypeEffectiveness([candidateMove.type], candidate.poke.types);
-              const score = mult * 100 + (candidateMove.power || 0) / 100;
-              if (!best || score >best.score) best = { score, mult, move: candidateMove, target: candidate };
+          const alivePlayers = state.players.filter((poke) => poke && !poke.fainted);
+          if (!alivePlayers.length) continue;
+          const moves = turnActor.poke.moveOptions?.length
+            ? turnActor.poke.moveOptions
+            : sanitizeMoves([], turnActor.poke.types);
+          let bestMove = moves[0];
+          let bestScore = -1;
+          for (const candidateMove of moves) {
+            const totalMult = alivePlayers.reduce((sum, p) => sum + getTypeEffectiveness([candidateMove.type], p.types), 0);
+            const score = totalMult * 100 + (candidateMove.power || 0) / 100;
+            if (score > bestScore) {
+              bestScore = score;
+              bestMove = candidateMove;
             }
           }
-          if (!best) continue;
-          move = best.move;
-          enemyTargetIdx = best.target.idx;
-          enemyTarget = best.target.poke;
-          addLog(` ${turnActor.poke.name} は ${enemyTarget.name} の弱点を見抜いた！（${TYPE_JP[move.type] || move.type}・${best.mult}倍）`);
+          move = bestMove;
+          addLog(`${turnActor.poke.name} の全体攻撃「${move.jpName}」（${TYPE_JP[move.type] || move.type}）！`);
         }
+
         const actorCard = $(`${turnActor.actor}-card-${turnActor.idx}`);
         if (actorCard) actorCard.classList.add("attacking-now");
-        showMoveCutin(turnActor.actor === "player" ? `自分 ${turnActor.poke.name}` : `相手 ${turnActor.poke.name}`, `${move.jpName}（${rolled.label}）`);
-        playAttackLaunchSound();
+        showMoveCutin(
+          turnActor.actor === "player" ? `自分 ${turnActor.poke.name}` : `相手 ${turnActor.poke.name}`,
+          `${move.jpName}（${rolled.label}）`
+        );
+        playAttackLaunchSound(move.type);
         await sleep(950);
 
         if (turnActor.actor === "player") {
@@ -1802,19 +1906,23 @@
           }
           playHitSound(maxMult);
         } else {
-          const target = enemyTarget;
-          const i = enemyTargetIdx;
-          if (target && !target.fainted) {
+          let maxMult = 1;
+          let hitAny = false;
+          for (let i = 0; i < state.players.length; i++) {
+            const target = state.players[i];
+            if (!target || target.fainted) continue;
+            hitAny = true;
             const mult = getTypeEffectiveness([move.type], target.types);
+            if (mult > maxMult) maxMult = mult;
             const isCritical = Math.random() < (1 / 16);
             const rawDmg = Math.max(6, Math.round((move.power * 0.35 + turnActor.poke.atk * 0.25 + rolled.val * 0.5) * (mult === 0 ? 0.1 : mult) * 0.55 * (isCritical ? 1.5 : 1)));
             target.hp = Math.max(0, target.hp - rawDmg);
             if (target.hp === 0) target.fainted = true;
             triggerMoveEffect("player", i, move.type, rawDmg);
-            playHitSound(mult);
             updateHpGaugeSmoothly(target, "player", i);
             addLog(`${turnActor.poke.name} の「${move.jpName}」(${mult}x) → ${target.name} に ${rawDmg} ダメージ。${mult >= 2 ? "弱点を突かれた！" : ""}${isCritical ? " 急所に当たった！" : ""}`);
           }
+          if (hitAny) playHitSound(maxMult);
         }
         await sleep(1300);
         hideMoveCutin();
@@ -1861,6 +1969,7 @@
 
     async function handleBallRoulette() {
       getAudioCtx();
+      startBgmPlayback();
       if (state.ballSpunThisTurn) return;
       state.ballSpunThisTurn = true;
       state.phase = "ball_roulette";
@@ -1875,7 +1984,7 @@
       ];
 
       $("activeRouletteBox").classList.add("visible");
-      $("activeRouletteTitle").textContent = " 捕獲用ボールルーレット";
+      $("activeRouletteTitle").textContent = "捕獲用ボールルーレット";
       await spinRouletteAnimation($("activeRouletteDisplay"), visualBalls, 900);
 
       const r = Math.random();
@@ -1890,16 +1999,16 @@
       if (caughtNow && targetPoke) {
         state.caught.push(targetPoke);
         recordLifetimeCaught(targetPoke);
-        addLog(` ${chosenBall.label} で ${targetPoke.isShiny ? "色違い " : ""}${targetPoke.name} を捕獲。`);
+        addLog(`${chosenBall.label} で ${targetPoke.isShiny ? "色違い " : ""}${targetPoke.name} を捕獲。`);
         speakJapanese(`${targetPoke.name} を捕まえました。`);
 
         const chip = document.createElement("span");
         chip.className = `caught-chip ${targetPoke.isShiny ? "shiny-chip" : ""}`;
-        chip.textContent = `${targetPoke.isShiny ? "" : ""}${targetPoke.name}`;
+        chip.textContent = `${targetPoke.name}`;
         $("caughtList").appendChild(chip);
         $("caughtCount").textContent = `${state.caught.length}体`;
       } else {
-        addLog(` ${chosenBall.label} で挑戦したが、${targetPoke?.name || "相手"} は捕まらなかった。`);
+        addLog(`${chosenBall.label} で挑戦したが、${targetPoke?.name || "相手"} は捕まらなかった。`);
       }
 
       $("activeRouletteBox").classList.remove("visible");
@@ -1916,12 +2025,12 @@
     }
 
     function showFinalCaughtShowcase() {
-      setMessage(" 全5ターン終了！今日捕まえたポケモンはこれだ！");
+      setMessage("全5ターン終了！今日捕まえたポケモンはこれだ！");
       $("finalCaughtShowcase").classList.add("show");
       $("finalCaughtGrid").innerHTML = state.caught.length
-        ? state.caught.map((p) =>`<div class="final-caught-card"><img src="${p.sprite}" alt="${p.name}" /><div><strong>${p.isShiny ? "" : ""}${p.name}</strong></div></div>`).join("")
+        ? state.caught.map((p) => `<div class="final-caught-card"><img src="${p.sprite}" alt="${p.name}" /><div><strong>${p.name}</strong></div></div>`).join("")
         : `<div style="color:#cbd5e1;">今回は捕獲できませんでした。</div>`;
-      const names = state.caught.map((p) =>p.name).join("、");
+      const names = state.caught.map((p) => p.name).join("、");
       speakJapanese(names ? `今日捕まえたポケモンはこれだ。${names}` : "今日捕まえたポケモンはこれだ。今回は捕獲なしでした。");
     }
 
@@ -1931,10 +2040,10 @@
       await spawnEnemiesForTurn(state.turn);
     }
 
-    async function initGame() {
+    async function prepareGame({ autoSpawnFirstTurn = false } = {}) {
       if (!state.pokemonIndex.length) await loadPokemonStaticIndex();
       renderLifetimeCaught();
-      const turns = [1, 2, 3, 4, 5].sort(() =>Math.random() - 0.5);
+      const turns = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
       state.guaranteedLegendTurns = new Set([turns[0], turns[1]]);
       state.turn = 1;
       state.enemies = [null, null, null];
@@ -1949,18 +2058,33 @@
       $("caughtCount").textContent = "0体";
       $("logBox").innerHTML = "";
       $("summonTeamBtn").disabled = false;
-      await spawnEnemiesForTurn(1);
+      updateStatusBadges();
+      renderGrids();
+
+      if (autoSpawnFirstTurn) {
+        await spawnEnemiesForTurn(1);
+      } else {
+        setMessage("ゲームスタートを押してください。");
+      }
     }
 
     setupAutocomplete("pInput1", "acMenu1");
     setupAutocomplete("pInput2", "acMenu2");
     setupAutocomplete("pInput3", "acMenu3");
 
-    $("openDexBtn").addEventListener("click", () =>{ renderDexModal(); $("dexModal").classList.add("open"); });
-    $("closeDexBtn").addEventListener("click", () =>$("dexModal").classList.remove("open"));
+    $("gameStartBtn").addEventListener("click", async () => {
+      $("gameStartBtn").disabled = true;
+      getAudioCtx();
+      await startBgmPlayback();
+      $("startOverlay").classList.add("hidden");
+      await prepareGame({ autoSpawnFirstTurn: true });
+    });
+
+    $("openDexBtn").addEventListener("click", () => { renderDexModal(); $("dexModal").classList.add("open"); });
+    $("closeDexBtn").addEventListener("click", () => $("dexModal").classList.remove("open"));
     $("dexSearchInput").addEventListener("input", renderDexModal);
     $("dexTypeFilter").addEventListener("change", renderDexModal);
-    $("dexGrid").addEventListener("click", (e) =>{
+    $("dexGrid").addEventListener("click", (e) => {
       const item = e.target.closest(".dex-item");
       if (!item) return;
       $($("dexTargetSlot").value || "pInput1").value = item.dataset.name;
@@ -1973,13 +2097,17 @@
     $("attackBtn").addEventListener("click", handleAttackPhase);
     $("ballRouletteBtn").addEventListener("click", handleBallRoulette);
     $("nextTurnBtn").addEventListener("click", handleNextTurn);
-    $("restartBtn").addEventListener("click", initGame);
-    $("replayCaughtVoiceBtn").addEventListener("click", () =>{
-      const names = state.caught.map((p) =>p.name).join("、");
+    $("restartBtn").addEventListener("click", async () => {
+      getAudioCtx();
+      await startBgmPlayback();
+      await prepareGame({ autoSpawnFirstTurn: true });
+    });
+    $("replayCaughtVoiceBtn").addEventListener("click", () => {
+      const names = state.caught.map((p) => p.name).join("、");
       speakJapanese(names ? `今日捕まえたポケモンはこれだ。${names}` : "今日捕まえたポケモンはこれだ。今回は捕獲なしでした。");
     });
 
-    initGame();
+    prepareGame({ autoSpawnFirstTurn: false });
   </script>
 </body>
 </html>
