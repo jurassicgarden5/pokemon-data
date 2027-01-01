@@ -575,6 +575,21 @@
   </style>
 </head>
 <body>
+  <audio id="bgm" loop>
+    <source src="./bgm.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const bgm = document.getElementById("bgm");
+    bgm.volume = 0.3; // 音量30%
+
+    // ブラウザの自動再生制限に対応
+    document.addEventListener("click", () => {
+        bgm.play();
+    }, { once: true });
+  </script>
+
+  
   <div id="legendaryOverlay" class="legendary-overlay"></div>
   <div id="moveCutin" class="move-cutin">
     <div id="cutinActor" class="actor-label"></div>
