@@ -844,46 +844,105 @@
       .modal-filters input, .modal-filters select { min-width: 0 !important; width: 100%; }
     }
 
-    /* 自分のポケモン入力欄：スマホ最適化 */
-    @media (max-width: 600px) {
+    /* ==========================
+   スマホ・タブレット対応
+   ========================== */
+@media screen and (max-width: 600px) {
+
+  /* ポケモン入力欄 */
+  #teamInputSection .team-input-row-single {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    gap: 9px !important;
+  }
+
+  #teamInputSection .team-input-label {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+
+  #teamInputSection .team-input-row-single .autocomplete-wrap {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #teamInputSection .autocomplete-wrap input {
+    width: 100% !important;
+    min-height: 42px;
+    box-sizing: border-box;
+  }
+
+  #teamInputSection #openDexBtn,
+  #teamInputSection #summonTeamBtn {
+    display: block;
+    width: 100% !important;
+    min-height: 42px;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+
+  /* ゲームスタート画面 */
+  .start-overlay {
+    padding: 12px !important;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .start-card {
+    width: 100% !important;
+    max-width: 440px !important;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: clamp(14px, 5vw, 22px) !important;
+    border-width: 3px;
+    border-radius: 18px;
+    box-sizing: border-box;
+  }
+
+  .start-card h2 {
+    font-size: clamp(1.05rem, 5vw, 1.3rem) !important;
+    overflow-wrap: anywhere;
+  }
+
+  .start-card p {
+    font-size: clamp(0.78rem, 3.5vw, 0.9rem);
+    overflow-wrap: anywhere;
+  }
+
+  .start-btn {
+    display: block;
+    width: 100% !important;
+    max-width: 280px !important;
+    min-height: 46px;
+    margin: 0 auto;
+    font-size: 1rem !important;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+}
+
+/* 非常に狭い画面・横向き画面 */
+@media screen and (max-width: 380px) {
+  .start-overlay {
+    padding: 8px !important;
+  }
+
+  .start-card {
+    padding: 12px !important;
+  }
+
+  #teamInputSection .team-input-box {
+    padding: 7px !important;
+  }
+}
+
     
-      #teamInputSection {
-        padding: 10px;
-        width: 100%;
-        box-sizing: border-box;
-      }
-    
-      #teamInputSection .input-row {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        width: 100%;
-      }
-    
-      #teamInputSection .autocomplete-wrap {
-        width: 100%;
-        min-width: 0;
-      }
-    
-      #teamInputSection input[type="text"] {
-        width: 100%;
-        box-sizing: border-box;
-        min-height: 44px;
-      }
-    
-      #summonTeamBtn {
-        display: block;
-        width: 100%;
-        min-height: 46px;
-        margin-top: 8px;
-        box-sizing: border-box;
-      }
-    
-      #openDexBtn {
-        width: 100%;
-        min-height: 42px;
-      }
-    }
   </style>
 </head>
 <body>
