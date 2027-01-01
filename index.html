@@ -12,7 +12,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
     }
-
+    
     * { box-sizing: border-box; user-select: none; }
 
     body {
@@ -713,6 +713,49 @@
   </div>
 
   <script>
+        // 2. MEGA_LABELS を削除し、技フィルタ＆補完関数を追加
+    const FALLBACK_MOVE_POOL = [
+      { jpName: "かえんほうしゃ", power: 90, type: "fire", tag: "タイプ一致・高威力" },
+      { jpName: "ハイドロポンプ", power: 110, type: "water", tag: "タイプ一致・高威力" },
+      { jpName: "１０まんボルト", power: 90, type: "electric", tag: "タイプ一致・高威力" },
+      { jpName: "ソーラービーム", power: 120, type: "grass", tag: "タイプ一致・高威力" },
+      { jpName: "れいとうビーム", power: 90, type: "ice", tag: "タイプ一致・高威力" },
+      { jpName: "サイコキネシス", power: 90, type: "psychic", tag: "タイプ一致・高威力" },
+      { jpName: "じしん", power: 100, type: "ground", tag: "タイプ一致・高威力" },
+      { jpName: "そらをとぶ", power: 90, type: "flying", tag: "タイプ一致・高威力" },
+      { jpName: "すてみタックル", power: 120, type: "normal", tag: "高威力わざ" },
+      { jpName: "メガトンキック", power: 120, type: "normal", tag: "高威力わざ" }
+    ];
+    
+    function sanitizeMoves(rawMoves, types = ["normal"]) {
+      const filtered = (Array.isArray(rawMoves) ? rawMoves : [])
+        .filter((m) => m && m.jpName && m.jpName !== "はかいこうせん")
+        .map((m) => ({ ...m }));
+    
+      const seen = new Set(filtered.map((m) => m.jpName));
+      const typeList = Array.isArray(types) && types.length ? types : ["normal"];
+    
+      // まず自分のタイプに合う技を優先補完
+      for (const cand of FALLBACK_MOVE_POOL) {
+        if (filtered.length >= 4) break;
+        if (typeList.includes(cand.type) && !seen.has(cand.jpName)) {
+          seen.add(cand.jpName);
+          filtered.push({ ...cand });
+        }
+      }
+      // それでも4つ未満なら汎用高威力技で補完
+      for (const cand of FALLBACK_MOVE_POOL) {
+        if (filtered.length >= 4) break;
+        if (!seen.has(cand.jpName)) {
+          seen.add(cand.jpName);
+          filtered.push({ ...cand });
+        }
+      }
+      return filtered.slice(0, 4);
+    }
+
+
+    
     const SHINY_RATE = 1 / 50;
     const STATIC_INDEX_URL = "./pokemon-index.json";
     const LIFETIME_STORAGE_KEY = "pokemon_frenda_lifetime_caught_v2";
