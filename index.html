@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ポケモン　バトル＆ゲット</title>
+  <title>ポケモン バトル＆ゲット</title>
   <style>
     :root {
       --panel: #1e293b;
@@ -273,6 +273,31 @@
     }
     .poke-card.selectable:hover { cursor: pointer; transform: translateY(-2px); border-color: var(--accent); }
     .poke-card.selected-enemy { border-color: #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.65); }
+    .poke-card.enemy-attacker {
+      border-color: #ff3b5c !important;
+      box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(255, 59, 92, 0.85) !important;
+      animation: attackerPulse 1.4s infinite ease-in-out;
+    }
+    @keyframes attackerPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 59, 92, 0.7); }
+      50% { box-shadow: 0 0 0 2px #fff, 0 0 24px rgba(255, 59, 92, 1); }
+    }
+    .attacker-badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ff4e79, #ef4444);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      white-space: nowrap;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
     .poke-card.selected-player { border-color: #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.65); }
     .poke-card.attacking-now { border-color: #facc15; box-shadow: 0 0 22px rgba(250, 204, 21, 0.9); z-index: 5; }
     .poke-card.attacking-now .sprite-stage img { animation: lungeMotion 0.95s ease-in-out; }
@@ -437,8 +462,8 @@
       padding-bottom: 3px;
     }
     .action-btns button {
-      padding: 6px 13px;
-      font-size: 0.8rem;
+      padding: 6px 18px;
+      font-size: 0.85rem;
       line-height: 1.25;
       white-space: nowrap;
       flex-shrink: 0;
@@ -828,8 +853,8 @@
       .effectiveness-box { font-size: 0.72rem; padding: 4px 7px; }
       .move-inline { min-width: 140px; }
       .move-inline select { min-width: 0; width: 100%; font-size: 0.74rem; padding: 4px 6px; }
-      .action-btns { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding-bottom: 4px; }
-      .action-btns button { width: 100%; padding: 6px 4px; font-size: 0.7rem; line-height: 1.25; }
+      .action-btns { width: 100%; display: flex; justify-content: center; padding-bottom: 4px; }
+      .action-btns button { width: 100%; padding: 8px 12px; font-size: 0.85rem; line-height: 1.25; }
       input[type="text"] { padding: 6px 8px; font-size: 0.8rem; }
       .move-cutin { min-width: 0; max-width: 92vw; padding: 8px 12px; }
       .move-cutin .move-title { font-size: 1rem; }
@@ -848,8 +873,6 @@
    スマホ・タブレット対応
    ========================== */
 @media screen and (max-width: 600px) {
-
-  /* ポケモン入力欄 */
   #teamInputSection .team-input-row-single {
     display: flex !important;
     flex-direction: column !important;
@@ -858,24 +881,20 @@
     width: 100% !important;
     gap: 9px !important;
   }
-
   #teamInputSection .team-input-label {
     width: 100%;
     font-size: 0.85rem;
   }
-
   #teamInputSection .team-input-row-single .autocomplete-wrap {
     flex: 1 1 auto !important;
     width: 100% !important;
     min-width: 0 !important;
   }
-
   #teamInputSection .autocomplete-wrap input {
     width: 100% !important;
     min-height: 42px;
     box-sizing: border-box;
   }
-
   #teamInputSection #openDexBtn,
   #teamInputSection #summonTeamBtn {
     display: block;
@@ -884,8 +903,6 @@
     white-space: normal;
     box-sizing: border-box;
   }
-
-  /* ゲームスタート画面 */
   .start-overlay {
     padding: 12px !important;
     align-items: center;
@@ -893,7 +910,6 @@
     overflow-y: auto;
     box-sizing: border-box;
   }
-
   .start-card {
     width: 100% !important;
     max-width: 440px !important;
@@ -904,17 +920,14 @@
     border-radius: 18px;
     box-sizing: border-box;
   }
-
   .start-card h2 {
     font-size: clamp(1.05rem, 5vw, 1.3rem) !important;
     overflow-wrap: anywhere;
   }
-
   .start-card p {
     font-size: clamp(0.78rem, 3.5vw, 0.9rem);
     overflow-wrap: anywhere;
   }
-
   .start-btn {
     display: block;
     width: 100% !important;
@@ -927,24 +940,13 @@
   }
 }
 
-/* 非常に狭い画面・横向き画面 */
 @media screen and (max-width: 380px) {
-  .start-overlay {
-    padding: 8px !important;
-  }
-
-  .start-card {
-    padding: 12px !important;
-  }
-
-  #teamInputSection .team-input-box {
-    padding: 7px !important;
-  }
+  .start-overlay { padding: 8px !important; }
+  .start-card { padding: 12px !important; }
+  #teamInputSection .team-input-box { padding: 7px !important; }
 }
 
-/* 中間サイズ：タブレット・小型ノートPC */
 @media screen and (min-width: 601px) and (max-width: 900px) {
-
   #teamInputSection .team-input-row-single {
     display: flex !important;
     flex-direction: column !important;
@@ -953,23 +955,17 @@
     width: 100% !important;
     gap: 10px !important;
   }
-
-  #teamInputSection .team-input-label {
-    width: 100%;
-  }
-
+  #teamInputSection .team-input-label { width: 100%; }
   #teamInputSection .team-input-row-single .autocomplete-wrap {
     flex: 1 1 auto !important;
     width: 100% !important;
     min-width: 0 !important;
   }
-
   #teamInputSection .autocomplete-wrap input {
     width: 100% !important;
     min-height: 40px;
     box-sizing: border-box;
   }
-
   #teamInputSection #openDexBtn,
   #teamInputSection #summonTeamBtn {
     width: 100% !important;
@@ -977,8 +973,6 @@
     box-sizing: border-box;
   }
 }
-    
-    
   </style>
 </head>
 <body>
@@ -988,7 +982,7 @@
 
   <div id="startOverlay" class="start-overlay">
     <div class="start-card">
-      <h2>ポケモン　バトル＆ゲット</h2>
+      <h2>ポケモン バトル＆ゲット</h2>
       <p>ゲームスタートを押すとBGMと鳴き声が有効になり、1ターン目の相手ポケモンが登場します。</p>
       <div>
         <label><input type="checkbox" id="bgmStartToggle" checked> BGM</label>
@@ -1031,7 +1025,7 @@
   <div class="game-container">
     <div class="top-bar">
       <div class="title-group">
-        <h1>ポケモン　バトル＆ゲット</h1>
+        <h1>ポケモン バトル＆ゲット</h1>
       </div>
       <div class="status-badges">
         <span id="turnBadge" class="badge turn">ターン 1 / 5</span>
@@ -1058,7 +1052,7 @@
       <div>
         <div class="team-col-header">
           <span>相手ポケモン（3体）</span>
-          <span id="enemySelectInfo" style="color:#fca5a5;">対象: なし</span>
+          <span id="enemySelectInfo" style="color:#fca5a5;">攻撃相手: 未決定</span>
         </div>
         <div id="enemyGrid" class="compact-grid"></div>
       </div>
@@ -1081,8 +1075,6 @@
         </div>
         <div class="action-btns">
           <button id="attackBtn" class="gold" disabled>攻撃</button>
-          <button id="ballRouletteBtn" disabled>ボールルーレット</button>
-          <button id="nextTurnBtn" class="gold" disabled　style="display:none;">▶ 次のターンへ</button>
         </div>
       </div>
 
@@ -1246,6 +1238,8 @@
       enemies: [null, null, null],
       players: [null, null, null],
       selectedEnemyIdx: null,
+      enemyAttackerIdx: null,
+      ballTargetIdx: null,
       selectedPlayerIdx: null,
       attackedThisTurn: false,
       ballSpunThisTurn: false,
@@ -1279,6 +1273,26 @@
       if (mult >= 2) return { label: "抜群", text: `抜群 (${mult}x)`, cls: "eff-super" };
       if (mult < 1) return { label: "いまひとつ", text: `いまひとつ (${mult}x)`, cls: "eff-notvery" };
       return { label: "ふつう", text: `ふつう (${mult}x)`, cls: "eff-normal" };
+    }
+
+    // 相手3体から攻撃してくるポケモンを1体選ぶ（伝説級を優先）
+    function pickEnemyAttacker() {
+      const aliveIndices = [];
+      const aliveLegendIndices = [];
+      state.enemies.forEach((poke, idx) => {
+        if (poke && !poke.fainted) {
+          aliveIndices.push(idx);
+          if (poke.isLegendary) aliveLegendIndices.push(idx);
+        }
+      });
+
+      if (aliveLegendIndices.length > 0) {
+        return randomFrom(aliveLegendIndices);
+      }
+      if (aliveIndices.length > 0) {
+        return randomFrom(aliveIndices);
+      }
+      return null;
     }
 
     function loadLifetimeCaught() {
@@ -1457,33 +1471,33 @@
     let audioCtx = null;
     let pokemonCryAudio = null;
     let pendingPokemonCryId = null;
-    
+
     let bgmEnabled = true;
     let effectEnabled = true;
 
     function syncAudioSettings(isStart) {
       const bgm = $(isStart ? "bgmStartToggle" : "bgmToggle");
       const effect = $(isStart ? "effectStartToggle" : "effectToggle");
-    
+
       bgmEnabled = bgm.checked;
       effectEnabled = effect.checked;
-    
+
       $("bgmToggle").checked = bgmEnabled;
       $("bgmStartToggle").checked = bgmEnabled;
       $("effectToggle").checked = effectEnabled;
       $("effectStartToggle").checked = effectEnabled;
-    
+
       if (bgmEnabled) {
         startBgmPlayback();
       } else {
         $("bgm").pause();
       }
-    
+
       if (!effectEnabled && pokemonCryAudio) {
         pokemonCryAudio.pause();
         pendingPokemonCryId = null;
       }
-    }   
+    }
 
     async function startBgmPlayback() {
       if (!bgmEnabled) return;
@@ -1519,7 +1533,7 @@
     }
 
     document.addEventListener("pointerdown", () => {
-      if (pendingPokemonCryId && $("cryToggle")?.checked) {
+      if (pendingPokemonCryId && effectEnabled) {
         playPokemonCry(pendingPokemonCryId);
       }
     });
@@ -1833,7 +1847,6 @@
       });
     }
 
-
     function addLog(msg) {
       const div = document.createElement("div");
       div.textContent = `[T${state.turn}] ${msg}`;
@@ -1854,7 +1867,7 @@
           top: "#facc15",
           bottom: "#1e293b",
           mark: `<path d="M 22 17 L 38 35 L 50 23 L 62 35 L 78 17 L 70 10 L 50 26 L 30 10 Z" fill="#1e293b"/>`
-        }, 
+        },
         master: { top: "#7e22ce", bottom: "#6b21a8", mark: `<text x="50" y="34" text-anchor="middle" fill="#facc15" font-size="20" font-weight="900">M</text>` }
       };
       const p = palette[ballKey] || palette.poke;
@@ -1874,7 +1887,7 @@
       const sel = $("moveSelect");
       sel.innerHTML = "";
       const p = state.players[state.selectedPlayerIdx];
-      const e = state.enemies[state.selectedEnemyIdx];
+      const e = state.enemies[state.enemyAttackerIdx ?? state.selectedEnemyIdx];
       const moves = p?.moveOptions || sanitizeMoves([], p?.types || ["normal"]);
 
       moves.slice(0, 4).forEach((m, idx) => {
@@ -1902,25 +1915,28 @@
     function createCardElement(poke, side, idx) {
       const card = document.createElement("div");
       card.id = `${side}-card-${idx}`;
+      const isEnemyAttacker = side === "enemy" && state.enemyAttackerIdx === idx && !poke.fainted;
+
       card.className = [
         "poke-card",
         poke.isLegendary ? "legendary-card" : "",
         poke.isShiny ? "shiny-card" : "",
+        isEnemyAttacker ? "enemy-attacker" : "",
         poke.fainted ? "fainted" : ""
       ].filter(Boolean).join(" ");
 
-      if (side === "enemy" && state.selectedEnemyIdx === idx) card.classList.add("selected-enemy");
       if (side === "player" && state.selectedPlayerIdx === idx) card.classList.add("selected-player");
 
-      const canClick = ["battle", "ball_roulette", "turn_end"].includes(state.phase) && (side === "enemy" || !poke.fainted);
+      const canClick = side === "player" && state.phase === "battle" && !poke.fainted;
       if (canClick) card.classList.add("selectable");
 
       card.addEventListener("click", () => {
-        if (side === "enemy") state.selectedEnemyIdx = idx;
-        else state.selectedPlayerIdx = idx;
-        renderGrids();
-        populateMoveSelect();
-        refreshMatchupAndButtons();
+        if (side === "player" && !poke.fainted && state.phase === "battle") {
+          state.selectedPlayerIdx = idx;
+          renderGrids();
+          populateMoveSelect();
+          refreshMatchupAndButtons();
+        }
       });
 
       const hpPct = Math.max(0, Math.min(100, (poke.hp / poke.maxHp) * 100));
@@ -1930,6 +1946,7 @@
       const typeBadges = poke.types.map((t) => `<span class="type-badge" style="background:${TYPE_COLORS[t] || "#64748b"}">${TYPE_JP[t] || t}</span>`).join("");
 
       card.innerHTML = `
+        ${isEnemyAttacker ? `<div class="attacker-badge">攻撃!</div>` : ""}
         <div class="poke-header">
           <span class="poke-name">${poke.name}${poke.isShiny ? `<span class="shiny-star">★</span>` : ""}</span>
           <span class="poke-tier ${tierClass}">${tierText}</span>
@@ -1952,9 +1969,9 @@
       $("playerGrid").innerHTML = "";
       state.enemies.forEach((p, i) => { if (p) $("enemyGrid").appendChild(createCardElement(p, "enemy", i)); });
       state.players.forEach((p, i) => { if (p) $("playerGrid").appendChild(createCardElement(p, "player", i)); });
-      const selE = state.enemies[state.selectedEnemyIdx];
+      const atkE = state.enemies[state.enemyAttackerIdx];
       const selP = state.players[state.selectedPlayerIdx];
-      $("enemySelectInfo").textContent = `対象: ${selE ? selE.name + shinyMark(selE) : "なし"}`;
+      $("enemySelectInfo").textContent = `攻撃相手: ${atkE ? atkE.name + shinyMark(atkE) : "未決定"}`;
       $("playerSelectInfo").textContent = `出撃: ${selP ? selP.name + shinyMark(selP) : "なし"}`;
     }
 
@@ -1970,12 +1987,12 @@
     }
 
     function refreshMatchupAndButtons() {
-      const selE = state.enemies[state.selectedEnemyIdx];
+      const atkE = state.enemies[state.enemyAttackerIdx];
       const selP = state.players[state.selectedPlayerIdx];
       const effBox = $("effectivenessBox");
 
-      if (selE && selP && !selP.fainted) {
-        const mult = getTypeEffectiveness(selP.types, selE.types);
+      if (atkE && selP && !selP.fainted) {
+        const mult = getTypeEffectiveness(selP.types, atkE.types);
         const info = formatEffectiveness(mult);
         effBox.textContent = `相性: ${info.text}`;
         effBox.className = `effectiveness-box ${info.cls}`;
@@ -1984,9 +2001,7 @@
         effBox.className = "effectiveness-box eff-normal";
       }
 
-      $("attackBtn").disabled = !(state.phase === "battle" && selE && selP && !selP.fainted && !state.attackedThisTurn);
-      $("ballRouletteBtn").disabled = !(state.phase === "battle" && state.attackedThisTurn && !state.ballSpunThisTurn);
-      $("nextTurnBtn").disabled = !(state.phase === "turn_end" && state.turn < MAX_TURNS);
+      $("attackBtn").disabled = !(state.phase === "battle" && atkE && selP && !selP.fainted && !state.attackedThisTurn);
     }
 
     function triggerLegendaryEffect() {
@@ -2040,20 +2055,37 @@
       }
     }
 
+    // 相手ポケモンの出現＆入れ替え（ボールを投げた相手と倒れたポケモンのみ入れ替える）
     async function spawnEnemiesForTurn(turnNum) {
       state.phase = "enemy_spawning";
-      state.selectedEnemyIdx = null;
       state.attackedThisTurn = false;
       state.ballSpunThisTurn = false;
       $("activeRouletteBox").classList.remove("visible");
       updateStatusBadges();
 
-      const mustIncludeLegend = state.guaranteedLegendTurns.has(turnNum);
-      const legendSlot = mustIncludeLegend ? Math.floor(Math.random() * 3) : -1;
-      state.enemies = [null, null, null];
-      renderGrids();
-
+      const replaceIndices = [];
       for (let i = 0; i < 3; i++) {
+        const poke = state.enemies[i];
+        const isFirstSpawn = turnNum === 1 || !poke;
+        const wasBallTarget = state.ballTargetIdx === i;
+        const isFainted = poke && poke.fainted;
+        if (isFirstSpawn || wasBallTarget || isFainted) {
+          replaceIndices.push(i);
+        }
+      }
+
+      const mustIncludeLegend = state.guaranteedLegendTurns.has(turnNum);
+      const legendSlot = (mustIncludeLegend && replaceIndices.length > 0)
+        ? randomFrom(replaceIndices)
+        : -1;
+
+      if (turnNum === 1) {
+        state.enemies = [null, null, null];
+        renderGrids();
+      }
+
+      for (let k = 0; k < replaceIndices.length; k++) {
+        const i = replaceIndices[k];
         const isGuaranteedLegend = i === legendSlot;
         const id = isGuaranteedLegend ? randomFrom(LEGENDARY_IDS) : (Math.floor(Math.random() * MAX_POKEDEX_ID) + 1);
         const isLeg = isGuaranteedLegend || LEGENDARY_ID_SET.has(id);
@@ -2066,17 +2098,22 @@
         renderGrids();
         playPokemonCry(poke.id);
         triggerSpecialAppearEffects(poke);
-        if (i < 2) await sleep(1700);
+        if (k < replaceIndices.length - 1) await sleep(1700);
         else await sleep(700);
       }
 
-      state.selectedEnemyIdx = 0;
+      // 次のターン用にリセットしてから攻撃役を決定（伝説級優先）
+      state.ballTargetIdx = null;
+      state.enemyAttackerIdx = pickEnemyAttacker();
+      state.selectedEnemyIdx = state.enemyAttackerIdx;
+
+      const atkPoke = state.enemies[state.enemyAttackerIdx];
       if (turnNum === 1 && !state.players.some(Boolean)) {
         state.phase = "player_input";
         setMessage("自分のポケモン3体を入力して出現させてください。");
       } else {
         state.phase = "battle";
-        setMessage(`ターン${turnNum}開始。相手と自分を選択して攻撃しましょう。`);
+        setMessage(`ターン${turnNum}！相手の ${atkPoke ? atkPoke.name + shinyMark(atkPoke) : ""} が攻撃してくるぞ！自分のポケモンを選んで攻撃しよう！`);
       }
       updateStatusBadges();
       renderGrids();
@@ -2116,7 +2153,8 @@
 
         state.selectedPlayerIdx = 0;
         state.phase = "battle";
-        setMessage("3体が揃いました。技を選んで「攻撃」を押してください。");
+        const atkPoke = state.enemies[state.enemyAttackerIdx];
+        setMessage(`3体が揃いました。相手の ${atkPoke ? atkPoke.name + shinyMark(atkPoke) : ""} が攻撃してくるぞ！技を選んで「攻撃」を押してください。`);
       } catch (err) {
         alert(err.message || "召喚に失敗しました。");
       }
@@ -2146,13 +2184,14 @@
       getAudioCtx();
       startBgmPlayback();
       const pIdx = state.selectedPlayerIdx;
-      const eIdx = state.selectedEnemyIdx;
+      const eIdx = state.enemyAttackerIdx;
       const playerPoke = state.players[pIdx];
       const enemyPoke = state.enemies[eIdx];
-      if (!playerPoke || !enemyPoke) return;
+      if (!playerPoke || playerPoke.fainted || !enemyPoke) return;
 
       $("attackBtn").disabled = true;
       state.attackedThisTurn = true;
+      state.ballTargetIdx = eIdx; // ボールを投げる相手は攻撃をしてきたポケモン
 
       const chosenPlayerMove = playerPoke.moveOptions[Number($("moveSelect").value) || 0] || playerPoke.moveOptions[0];
       const bonusCandidates = [
@@ -2202,14 +2241,12 @@
           turnActor.actor === "player" ? `自分 ${turnActor.poke.name}${shinyMark(turnActor.poke)}` : `相手 ${turnActor.poke.name}${shinyMark(turnActor.poke)}`,
           `${move.jpName}（${rolled.label}）`
         );
-        // 攻撃タイプ別SE（相手・味方共通）
         playAttackLaunchSound(move.type);
 
         await sleep(650);
         if (actorCard) actorCard.classList.remove("attacking-now");
         await sleep(220);
 
-        // 攻撃の後に被弾モーション＆被弾SE
         if (turnActor.actor === "player") {
           let maxMult = 1;
           for (let i = 0; i < state.enemies.length; i++) {
@@ -2250,8 +2287,28 @@
       }
 
       $("activeRouletteBox").classList.remove("visible");
-      setMessage("攻撃終了。「ボールルーレット」を押してください。");
-      refreshMatchupAndButtons();
+
+      // 自分のポケモンが全部死んだらゲーム終了し「今日捕まえたポケモン」へ移動
+      const allPlayersFainted = state.players.every((p) => !p || p.fainted);
+      if (allPlayersFainted) {
+        addLog("自分のポケモンがすべて倒れてしまった！ゲーム終了。");
+        state.phase = "finished";
+        showFinalCaughtShowcase("自分のポケモンが全部倒れてしまった！今日捕まえたポケモンはこれだ！");
+        updateStatusBadges();
+        refreshMatchupAndButtons();
+        return;
+      }
+
+      // 選択中の味方が倒れていたら生存している別の味方に自動切替
+      if (state.players[state.selectedPlayerIdx]?.fainted) {
+        const nextAliveIdx = state.players.findIndex((p) => p && !p.fainted);
+        if (nextAliveIdx !== -1) state.selectedPlayerIdx = nextAliveIdx;
+      }
+
+      // 自動でボールを投げるフェーズへ進む
+      setMessage(`${enemyPoke.name}${shinyMark(enemyPoke)} にボールを投げるぞ！`);
+      await sleep(900);
+      await handleBallRoulette();
     }
 
     async function playBallCaptureSequence(ballKey, ballName, targetPoke, catchRate) {
@@ -2317,7 +2374,8 @@
       const chosenBall = r < 0.05 ? visualBalls[3] : r < 0.25 ? visualBalls[2] : r < 0.55 ? visualBalls[1] : visualBalls[0];
       $("activeRouletteDisplay").textContent = chosenBall.label;
 
-      const targetPoke = state.enemies[state.selectedEnemyIdx ?? 0];
+      const targetIdx = state.ballTargetIdx ?? state.enemyAttackerIdx ?? 0;
+      const targetPoke = state.enemies[targetIdx];
       const lostHpRatio = targetPoke ? (1 - targetPoke.hp / targetPoke.maxHp) : 0;
       const finalCatchRate = Math.min(0.96, chosenBall.baseRate * (0.55 + lostHpRatio * 0.95));
       const caughtNow = await playBallCaptureSequence(chosenBall.key, chosenBall.label, targetPoke, finalCatchRate);
@@ -2340,7 +2398,7 @@
 
       if (state.turn >= MAX_TURNS) {
         state.phase = "finished";
-        showFinalCaughtShowcase();
+        showFinalCaughtShowcase("全5ターン終了！今日捕まえたポケモンはこれだ！");
         updateStatusBadges();
         refreshMatchupAndButtons();
       } else {
@@ -2349,18 +2407,17 @@
         await handleNextTurn();
         return;
       }
-      
+
       updateStatusBadges();
       refreshMatchupAndButtons();
     }
 
-    function showFinalCaughtShowcase() {
-      setMessage("全5ターン終了！今日捕まえたポケモンはこれだ！");
+    function showFinalCaughtShowcase(titleMessage = "全5ターン終了！今日捕まえたポケモンはこれだ！") {
+      setMessage(titleMessage);
       $("finalCaughtShowcase").classList.add("show");
       $("finalCaughtGrid").innerHTML = state.caught.length
         ? state.caught.map((p) => `<div class="final-caught-card"><img src="${p.sprite}" alt="${p.name}" /><div><strong>${p.name}${shinyMark(p)}</strong></div></div>`).join("")
         : `<div style="color:#cbd5e1;">今回は捕獲できませんでした。</div>`;
-      const names = state.caught.map((p) => p.name).join("、");
     }
 
     async function handleNextTurn() {
@@ -2378,6 +2435,8 @@
       state.enemies = [null, null, null];
       state.players = [null, null, null];
       state.selectedEnemyIdx = null;
+      state.enemyAttackerIdx = null;
+      state.ballTargetIdx = null;
       state.selectedPlayerIdx = null;
       state.attackedThisTurn = false;
       state.ballSpunThisTurn = false;
@@ -2405,8 +2464,6 @@
     $("bgmToggle").addEventListener("change", () => syncAudioSettings(false));
     $("effectToggle").addEventListener("change", () => syncAudioSettings(false));
 
-    
-
     $("gameStartBtn").addEventListener("click", async () => {
       $("gameStartBtn").disabled = true;
       syncAudioSettings(true);
@@ -2430,8 +2487,6 @@
     $("resetLifetimeCaughtBtn").addEventListener("click", resetLifetimeCaught);
     $("summonTeamBtn").addEventListener("click", summonPlayerTeam);
     $("attackBtn").addEventListener("click", handleAttackPhase);
-    $("ballRouletteBtn").addEventListener("click", handleBallRoulette);
-    $("nextTurnBtn").addEventListener("click", handleNextTurn);
     $("restartBtn").addEventListener("click", async () => {
       getAudioCtx();
       await startBgmPlayback();
@@ -2439,7 +2494,9 @@
     });
     $("replayCaughtVoiceBtn").addEventListener("click", () => {
       const names = state.caught.map((p) => p.name).join("、");
-      speakJapanese(names ? `今日捕まえたポケモンはこれだ。${names}` : "今日捕まえたポケモンはこれだ。今回は捕獲なしでした。");
+      if (typeof speakJapanese === "function") {
+        speakJapanese(names ? `今日捕まえたポケモンはこれだ。${names}` : "今日捕まえたポケモンはこれだ。今回は捕獲なしでした。");
+      }
     });
 
     prepareGame({ autoSpawnFirstTurn: false });
