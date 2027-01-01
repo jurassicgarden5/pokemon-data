@@ -1436,9 +1436,33 @@
         $("activeRouletteTitle").textContent = `⚔️ ${turnActor.poke.name} 攻撃ルーレット`;
         const rolled = await spinRouletteAnimation($("activeRouletteDisplay"), bonusCandidates, 750);
 
-        const move = turnActor.actor === "player"
-          ? chosenPlayerMove
-          : (turnActor.poke.moveOptions[0] || sanitizeMoves([], turnActor.poke.types)[0]);
+        // 相手は味方全員のタイプを調べ、最も弱点を突ける技と対象を選ぶ。
+        let enemyTargetIdx = -1;
+        let enemyTarget = null;
+        let move;
+        if (turnActor.actor === "player") {
+          move = chosenPlayerMove;
+        } else {
+          const candidates = state.players
+            .map((poke, idx) => ({ poke, idx }))
+            .filter(x => x.poke && !x.poke.fainted);
+          let best = null;
+          for (const candidate of candidates) {
+            const moves = turnActor.poke.moveOptions?.length
+              ? turnActor.poke.moveOptions
+              : sanitizeMoves([], turnActor.poke.types);
+            for (const candidateMove of moves) {
+              const mult = getTypeEffectiveness([candidateMove.type], candidate.poke.types);
+              const score = mult * 100 + (candidateMove.power || 0) / 100;
+              if (!best || score > best.score) best = { score, mult, move: candidateMove, target: candidate };
+            }
+          }
+          if (!best) continue;
+          move = best.move;
+          enemyTargetIdx = best.target.idx;
+          enemyTarget = best.target.poke;
+          addLog(`🤖 ${turnActor.poke.name} は ${enemyTarget.name} の弱点を見抜いた！（${TYPE_JP[move.type] || move.type}・${best.mult}倍）`);
+        }
         const actorCard = $(`${turnActor.actor}-card-${turnActor.idx}`);
         if (actorCard) actorCard.classList.add("attacking-now");
         showMoveCutin(turnActor.actor === "player" ? `自分 ${turnActor.poke.name}` : `相手 ${turnActor.poke.name}`, `${move.jpName}（${rolled.label}）`);
@@ -1449,23 +1473,26 @@
             const target = state.enemies[i];
             if (!target) continue;
             const mult = getTypeEffectiveness([move.type], target.types);
-            const rawDmg = Math.max(8, Math.round((move.power * 0.45 + playerPoke.atk * 0.35 + rolled.val) * (mult === 0 ? 0.1 : mult) * 0.65));
+            const isCritical = Math.random() < (1 / 16);
+            const rawDmg = Math.max(8, Math.round((move.power * 0.45 + playerPoke.atk * 0.35 + rolled.val) * (mult === 0 ? 0.1 : mult) * 0.65 * (isCritical ? 1.5 : 1)));
             target.hp = Math.max(0, target.hp - rawDmg);
             if (target.hp === 0) target.fainted = true;
             triggerMoveEffect("enemy", i, move.type, rawDmg);
             updateHpGaugeSmoothly(target, "enemy", i);
-            addLog(`${playerPoke.name} の「${move.jpName}」(${mult}x) が ${target.name} に ${rawDmg} ダメージ。`);
+            addLog(`${playerPoke.name} の「${move.jpName}」(${mult}x)${isCritical ? " 💥急所に当たった！" : ""} が ${target.name} に ${rawDmg} ダメージ。`);
           }
         } else {
-          for (let i = 0; i < state.players.length; i++) {
-            const target = state.players[i];
-            if (!target || target.fainted) continue;
+          const target = enemyTarget;
+          const i = enemyTargetIdx;
+          if (target && !target.fainted) {
             const mult = getTypeEffectiveness([move.type], target.types);
-            const rawDmg = Math.max(6, Math.round((move.power * 0.35 + turnActor.poke.atk * 0.25 + rolled.val * 0.5) * (mult === 0 ? 0.1 : mult) * 0.55));
+            const isCritical = Math.random() < (1 / 16);
+            const rawDmg = Math.max(6, Math.round((move.power * 0.35 + turnActor.poke.atk * 0.25 + rolled.val * 0.5) * (mult === 0 ? 0.1 : mult) * 0.55 * (isCritical ? 1.5 : 1)));
             target.hp = Math.max(0, target.hp - rawDmg);
             if (target.hp === 0) target.fainted = true;
             triggerMoveEffect("player", i, move.type, rawDmg);
             updateHpGaugeSmoothly(target, "player", i);
+            addLog(`${turnActor.poke.name} の「${move.jpName}」(${mult}x) → ${target.name} に ${rawDmg} ダメージ。${mult >= 2 ? "弱点を突かれた！" : ""}${isCritical ? " 💥急所に当たった！" : ""}`);
           }
         }
         await sleep(1300);
