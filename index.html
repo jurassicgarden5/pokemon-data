@@ -83,6 +83,21 @@
       100% { opacity: 0; transform: scale(1.22); }
     }
 
+    .attack-flash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 890;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.65), rgba(255,190,40,0.38) 55%, transparent 85%);
+    }
+    .attack-flash-overlay.active { animation: attackFlashAnim 0.7s ease-out forwards; }
+    @keyframes attackFlashAnim {
+      0% { opacity: 0; }
+      25% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
     .move-cutin {
       position: fixed;
       left: 50%;
@@ -92,19 +107,19 @@
       background: linear-gradient(100deg, #087fc5, #16b8df, #087fc5);
       border: 4px solid #fff36b;
       border-radius: 20px;
-      padding: 12px 24px;
+      padding: 12px 26px;
       text-align: center;
       box-shadow: 0 8px 0 #07558b, 0 12px 40px rgba(0,0,0,.35);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      min-width: 310px;
+      transition: opacity 0.25s, transform 0.25s;
+      min-width: 320px;
     }
-    .move-cutin.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    .move-cutin .actor-label { font-size: 0.82rem; color: #d9f7ff; font-weight: bold; }
-    .move-cutin .move-title { font-size: 1.35rem; font-weight: 900; color: #fff36b; text-shadow: 0 2px 0 #07558b; margin-top: 2px; }
+    .move-cutin.show { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+    .move-cutin .actor-label { font-size: 0.85rem; color: #d9f7ff; font-weight: bold; }
+    .move-cutin .move-title { font-size: 1.38rem; font-weight: 900; color: #fff36b; text-shadow: 0 2px 0 #07558b; margin-top: 2px; }
 
-    /* ===== フレンダ風アーチルーレット（攻撃UP / ボール共通） ===== */
+    /* ===== フレンダ風アーチルーレット ===== */
     .frenda-roulette-overlay {
       position: fixed;
       inset: 0;
@@ -189,7 +204,6 @@
       padding: 0 24px;
       position: relative;
       z-index: 2;
-      transition: transform 0.08s linear;
     }
 
     .arch-slot {
@@ -213,20 +227,23 @@
       box-shadow: 0 0 0 3px #fff36b, 0 8px 18px rgba(255, 77, 77, 0.55);
     }
 
+    /* 攻撃UP数値の色分け（低い＝青、中＝橙、高い＝赤） */
     .arch-atk-badge {
       width: 72px;
       height: 72px;
       border-radius: 999px;
-      background: radial-gradient(circle at 30% 25%, #ff8a65, #e53935 72%, #8e0000);
-      border: 3px solid #fff36b;
+      border: 3px solid #fff;
       color: #fff;
       font-weight: 900;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       display: flex;
       align-items: center;
       justify-content: center;
       text-shadow: 0 2px 0 rgba(0,0,0,0.45);
     }
+    .atk-tier-low { background: radial-gradient(circle at 30% 25%, #60a5fa, #1d4ed8 75%, #1e3a8a); }
+    .atk-tier-mid { background: radial-gradient(circle at 30% 25%, #fb923c, #ea580c 75%, #9a3412); }
+    .atk-tier-high { background: radial-gradient(circle at 30% 25%, #ff6b6b, #dc2626 75%, #7f1d1d); }
 
     .arch-result-text {
       margin-top: 10px;
@@ -240,7 +257,6 @@
       padding: 4px 20px;
     }
 
-    /* カード上の「こうげきアップ！」バッジ */
     .atk-up-badge {
       position: absolute;
       top: 38%;
@@ -260,10 +276,7 @@
       transition: opacity 0.2s, transform 0.25s;
       white-space: nowrap;
     }
-    .atk-up-badge.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1.06);
-    }
+    .atk-up-badge.show { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
     .atk-up-badge .sub { font-size: 0.62rem; display: block; color: #fff36b; }
     .atk-up-badge .val { font-size: 1.15rem; line-height: 1.05; }
 
@@ -296,11 +309,7 @@
       100% { transform: translateX(0) rotate(0deg); }
     }
     .ball-svg-wrap.captured-lock { animation: capturePulse 0.65s ease-out forwards; filter: drop-shadow(0 0 28px #4ade80); }
-    @keyframes capturePulse {
-      0% { transform: scale(1.1); }
-      50% { transform: scale(1.35); }
-      100% { transform: scale(1.0); }
-    }
+    @keyframes capturePulse { 0% { transform: scale(1.1); } 50% { transform: scale(1.35); } 100% { transform: scale(1.0); } }
     .ball-svg-wrap.escape-pop { animation: escapePopAnim 0.65s ease-out forwards; }
     @keyframes escapePopAnim {
       0% { transform: scale(1.1); opacity: 1; }
@@ -327,7 +336,6 @@
     .status-badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .badge { background: #fff; color: #14517d; padding: 2px 8px; border-radius: 999px; font-weight: bold; font-size: 0.7rem; border: 1.5px solid #b8edff; }
     .badge.turn { background: linear-gradient(135deg, #ff8d36, #ff4e79); color: #fff; border: 1.5px solid #fff; }
-    .badge.field { background: #fff7cf; color: #874d00; border: 1.5px solid #ffcf32; }
     .status-badges label { font-size: 0.72rem; display: flex; align-items: center; gap: 3px; cursor: pointer; color: #fff; font-weight: bold; }
     #restartBtn { padding: 4px 10px; font-size: 0.72rem; }
 
@@ -349,7 +357,7 @@
     .cry-pill { background: linear-gradient(90deg, #ffeb55, #ff9d36); color: #713c00; font-weight: 900; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; white-space: nowrap; display: none; }
     .cry-pill.show { display: inline-block; }
 
-    /* ===== ランダム戦場背景（砂漠・水辺・火山・ジャングル・草原・雪原） ===== */
+    /* ランダム戦場背景 */
     .close-battlefield {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -364,41 +372,13 @@
       box-shadow: inset 0 0 0 2px #b7eaff, 0 4px 0 #a8d9eb;
       transition: background 0.5s ease;
     }
-    .close-battlefield.bg-desert {
-      background:
-        radial-gradient(circle at 82% 18%, rgba(255, 244, 163, 0.85), transparent 24%),
-        linear-gradient(180deg, #ff9e44 0%, #ffd07b 52%, #e6a853 53%, #c97f34 100%);
-    }
-    .close-battlefield.bg-water {
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55), transparent 32%),
-        linear-gradient(180deg, #6be4ff 0%, #2ab5eb 52%, #1384c7 53%, #0b5d99 100%);
-    }
-    .close-battlefield.bg-volcano {
-      background:
-        radial-gradient(circle at 50% 15%, rgba(255, 120, 40, 0.5), transparent 40%),
-        linear-gradient(180deg, #3c1e2e 0%, #7c2d12 52%, #451a03 53%, #ea580c 100%);
-    }
-    .close-battlefield.bg-jungle {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(163, 230, 53, 0.35), transparent 35%),
-        linear-gradient(180deg, #2d8a56 0%, #48b36b 52%, #2f8544 53%, #1b5e32 100%);
-    }
-    .close-battlefield.bg-grass {
-      background:
-        linear-gradient(180deg, #87e0ff 0%, #d4f7ff 52%, #68d36b 53%, #3ca646 100%);
-    }
-    .close-battlefield.bg-snow {
-      background:
-        linear-gradient(180deg, #b8e6ff 0%, #eef9ff 52%, #dceff9 53%, #b4d8ec 100%);
-    }
-
-    .close-battlefield.bg-volcano .team-col-header,
-    .close-battlefield.bg-jungle .team-col-header {
-      color: #fff;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
-    }
-
+    .close-battlefield.bg-desert { background: radial-gradient(circle at 82% 18%, rgba(255, 244, 163, 0.85), transparent 24%), linear-gradient(180deg, #ff9e44 0%, #ffd07b 52%, #e6a853 53%, #c97f34 100%); }
+    .close-battlefield.bg-water { background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55), transparent 32%), linear-gradient(180deg, #6be4ff 0%, #2ab5eb 52%, #1384c7 53%, #0b5d99 100%); }
+    .close-battlefield.bg-volcano { background: radial-gradient(circle at 50% 15%, rgba(255, 120, 40, 0.5), transparent 40%), linear-gradient(180deg, #3c1e2e 0%, #7c2d12 52%, #451a03 53%, #ea580c 100%); }
+    .close-battlefield.bg-jungle { background: radial-gradient(circle at 18% 12%, rgba(163, 230, 53, 0.35), transparent 35%), linear-gradient(180deg, #2d8a56 0%, #48b36b 52%, #2f8544 53%, #1b5e32 100%); }
+    .close-battlefield.bg-grass { background: linear-gradient(180deg, #87e0ff 0%, #d4f7ff 52%, #68d36b 53%, #3ca646 100%); }
+    .close-battlefield.bg-snow { background: linear-gradient(180deg, #b8e6ff 0%, #eef9ff 52%, #dceff9 53%, #b4d8ec 100%); }
+    .close-battlefield.bg-volcano .team-col-header, .close-battlefield.bg-jungle .team-col-header { color: #fff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55); }
     @media (max-width: 900px) { .close-battlefield { grid-template-columns: 1fr; } }
 
     .team-col-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: bold; margin-bottom: 6px; color: #14517d; position: relative; z-index: 2; }
@@ -419,19 +399,46 @@
     .poke-card.selectable:hover { cursor: pointer; transform: translateY(-2px); border-color: var(--accent); }
     .poke-card.selected-player { border-color: #28a9ef; box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(40,169,239,.5); }
     .poke-card.enemy-attacker { border-color: #ff3b5c !important; box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(255, 59, 92, 0.85) !important; animation: attackerPulse 1.4s infinite ease-in-out; }
-    @keyframes attackerPulse {
-      0%, 100% { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 59, 92, 0.7); }
-      50% { box-shadow: 0 0 0 2px #fff, 0 0 24px rgba(255, 59, 92, 1); }
-    }
+    @keyframes attackerPulse { 0%, 100% { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 59, 92, 0.7); } 50% { box-shadow: 0 0 0 2px #fff, 0 0 24px rgba(255, 59, 92, 1); } }
+
     .attacker-badge {
       position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
       background: linear-gradient(135deg, #ff4e79, #ef4444); color: #fff;
       font-size: 0.66rem; font-weight: 900; padding: 2px 8px; border-radius: 999px;
       border: 2px solid #fff; white-space: nowrap; z-index: 10;
     }
-    .poke-card.attacking-now { border-color: #ffbd2e; box-shadow: 0 0 0 2px #fff, 0 0 22px rgba(255,189,46,.8); z-index: 5; }
-    .poke-card.attacking-now .sprite-stage img { animation: lungeMotion 0.95s ease-in-out; }
-    @keyframes lungeMotion { 0% { transform: scale(1); } 40% { transform: scale(1.24) translateY(-8px); } 100% { transform: scale(1); } }
+
+    /* 元気ボーナス＆疲労アイコン */
+    .cond-icons {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      display: flex;
+      gap: 3px;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .cond-icon {
+      font-size: 0.72rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-weight: 900;
+      border: 1.5px solid #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+    .cond-energetic { background: linear-gradient(135deg, #fde047, #f59e0b); color: #713c00; }
+    .cond-tired { background: linear-gradient(135deg, #94a3b8, #475569); color: #fff; }
+
+    /* 攻撃モーション（少しゆっくり＆派手） */
+    .poke-card.attacking-now { border-color: #ffbd2e; box-shadow: 0 0 0 3px #fff, 0 0 30px rgba(255,189,46,.95); z-index: 6; }
+    .poke-card.attacking-now .sprite-stage img { animation: lungeMotionSlow 1.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes lungeMotionSlow {
+      0% { transform: scale(1) translate(0, 0); }
+      25% { transform: scale(0.92) translateY(4px); }
+      60% { transform: scale(1.38) translateY(-14px) rotate(-5deg); filter: drop-shadow(0 0 14px #fde047); }
+      82% { transform: scale(1.22) translateY(-6px) rotate(4deg); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
     .poke-card.fainted { filter: brightness(0.38) grayscale(0.75); }
 
     .poke-header { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 4px; }
@@ -451,34 +458,35 @@
     }
     .sprite-stage img { max-height: 74px; max-width: 74px; object-fit: contain; }
 
-    .poke-card.hit .sprite-stage img { animation: hitShake 1.1s ease; }
-    @keyframes hitShake {
-      0%, 100% { transform: translateX(0); filter: brightness(1); }
-      20% { transform: translateX(-11px); filter: brightness(2.6) saturate(0); }
-      50% { transform: translateX(11px); filter: brightness(2.2); }
-      80% { transform: translateX(-8px); filter: brightness(2.5) saturate(0); }
+    .poke-card.hit .sprite-stage img { animation: hitShakeHeavy 1.45s ease; }
+    @keyframes hitShakeHeavy {
+      0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
+      18% { transform: translateX(-16px) scale(1.1); filter: brightness(3.2) saturate(0); }
+      38% { transform: translateX(16px) scale(0.95); filter: brightness(2.6); }
+      58% { transform: translateX(-13px) scale(1.08); filter: brightness(2.9) saturate(0); }
+      78% { transform: translateX(10px) scale(1.02); filter: brightness(2.0); }
     }
 
     .move-fx { position: absolute; inset: 0; pointer-events: none; opacity: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
-    .move-fx.play { animation: fxRealAnim 1.25s ease-out forwards; }
-    .fx-fire { background: radial-gradient(circle, rgba(251,146,60,0.85), rgba(239,68,68,0.45), transparent 75%); }
-    .fx-water { background: radial-gradient(circle, rgba(56,189,248,0.85), rgba(37,99,235,0.45), transparent 75%); }
-    .fx-electric { background: radial-gradient(circle, rgba(254,240,138,0.95), rgba(234,179,8,0.5), transparent 75%); }
-    .fx-grass { background: radial-gradient(circle, rgba(74,222,128,0.8), rgba(22,163,74,0.4), transparent 75%); }
-    .fx-ice { background: radial-gradient(circle, rgba(186,230,253,0.9), rgba(2,132,199,0.45), transparent 75%); }
-    .fx-psychic { background: radial-gradient(circle, rgba(244,114,182,0.88), rgba(168,85,247,0.5), transparent 75%); }
-    .fx-ghost { background: radial-gradient(circle, rgba(147,51,234,0.88), rgba(15,23,42,0.8), transparent 75%); }
-    .fx-dragon { background: radial-gradient(circle, rgba(129,140,248,0.9), rgba(239,68,68,0.45), transparent 75%); }
-    .fx-fighting { background: radial-gradient(circle, rgba(251,146,60,0.9), rgba(185,28,28,0.5), transparent 75%); }
-    .fx-default { background: radial-gradient(circle, rgba(248,250,252,0.8), rgba(148,163,184,0.35), transparent 75%); }
-    @keyframes fxRealAnim {
-      0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
-      30% { opacity: 1; transform: scale(1.25) rotate(8deg); }
-      75% { opacity: 0.95; transform: scale(1.4) rotate(-4deg); }
-      100% { opacity: 0; transform: scale(1.75) rotate(0deg); }
+    .move-fx.play { animation: fxRealAnimHeavy 1.55s ease-out forwards; }
+    .fx-fire { background: radial-gradient(circle, rgba(255,230,120,0.98), rgba(251,146,60,0.88), rgba(239,68,68,0.5), transparent 78%); }
+    .fx-water { background: radial-gradient(circle, rgba(224,242,254,0.98), rgba(56,189,248,0.88), rgba(37,99,235,0.5), transparent 78%); }
+    .fx-electric { background: radial-gradient(circle, rgba(255,255,255,0.99), rgba(254,240,138,0.95), rgba(234,179,8,0.55), transparent 78%); }
+    .fx-grass { background: radial-gradient(circle, rgba(220,252,231,0.95), rgba(74,222,128,0.85), rgba(22,163,74,0.45), transparent 78%); }
+    .fx-ice { background: radial-gradient(circle, rgba(240,249,255,0.98), rgba(186,230,253,0.92), rgba(2,132,199,0.5), transparent 78%); }
+    .fx-psychic { background: radial-gradient(circle, rgba(253,242,248,0.98), rgba(244,114,182,0.9), rgba(168,85,247,0.55), transparent 78%); }
+    .fx-ghost { background: radial-gradient(circle, rgba(216,180,254,0.9), rgba(147,51,234,0.9), rgba(15,23,42,0.85), transparent 78%); }
+    .fx-dragon { background: radial-gradient(circle, rgba(224,231,255,0.98), rgba(129,140,248,0.92), rgba(239,68,68,0.5), transparent 78%); }
+    .fx-fighting { background: radial-gradient(circle, rgba(255,237,213,0.98), rgba(251,146,60,0.92), rgba(185,28,28,0.55), transparent 78%); }
+    .fx-default { background: radial-gradient(circle, rgba(255,255,255,0.95), rgba(248,250,252,0.82), rgba(148,163,184,0.4), transparent 78%); }
+    @keyframes fxRealAnimHeavy {
+      0% { opacity: 0; transform: scale(0.25) rotate(-18deg); }
+      25% { opacity: 1; transform: scale(1.38) rotate(12deg); }
+      65% { opacity: 0.98; transform: scale(1.62) rotate(-8deg); }
+      100% { opacity: 0; transform: scale(2.05) rotate(0deg); }
     }
 
-    .dmg-popup { position: absolute; top: 4px; right: 4px; background: rgba(239, 68, 68, 0.96); color: #fff; font-weight: 900; font-size: 0.76rem; padding: 2px 7px; border-radius: 999px; opacity: 0; pointer-events: none; }
+    .dmg-popup { position: absolute; top: 4px; right: 4px; background: rgba(239, 68, 68, 0.96); color: #fff; font-weight: 900; font-size: 0.78rem; padding: 2px 7px; border-radius: 999px; opacity: 0; pointer-events: none; }
     .dmg-popup.show { opacity: 1; }
 
     .hp-label { display: flex; justify-content: space-between; font-size: 0.72rem; color: #245578; margin-bottom: 2px; }
@@ -581,12 +589,12 @@
   </div>
 
   <div id="legendaryOverlay" class="legendary-overlay"></div>
+  <div id="attackFlashOverlay" class="attack-flash-overlay"></div>
   <div id="moveCutin" class="move-cutin">
     <div id="cutinActor" class="actor-label"></div>
     <div id="cutinMove" class="move-title"></div>
   </div>
 
-  <!-- フレンダ風アーチルーレット（攻撃UP / ボール共通） -->
   <div id="frendaRouletteOverlay" class="frenda-roulette-overlay">
     <div class="frenda-arch-panel">
       <div id="frendaRouletteTitle" class="frenda-roulette-header">こうげきアップ！ルーレット</div>
@@ -628,7 +636,6 @@
       <div class="title-group"><h1>ポケモン バトル＆ゲット</h1></div>
       <div class="status-badges">
         <span id="turnBadge" class="badge turn">ターン 1 / 5</span>
-        <span id="fieldBadge" class="badge field">エリア: 草原</span>
         <label><input id="bgmToggle" type="checkbox" checked />BGM</label>
         <label><input id="effectToggle" type="checkbox" checked />効果音</label>
         <button id="restartBtn" class="red">最初から</button>
@@ -809,10 +816,10 @@
     };
 
     const TYPE_FX_META = {
-      fire: { cls: "fx-fire", icon: "" }, water: { cls: "fx-water", icon: "" }, electric: { cls: "fx-electric", icon: "" },
-      grass: { cls: "fx-grass", icon: "" }, ice: { cls: "fx-ice", icon: "" }, psychic: { cls: "fx-psychic", icon: "" },
-      ghost: { cls: "fx-ghost", icon: "" }, dragon: { cls: "fx-dragon", icon: "" }, fighting: { cls: "fx-fighting", icon: "" },
-      default: { cls: "fx-default", icon: "" }
+      fire: { cls: "fx-fire" }, water: { cls: "fx-water" }, electric: { cls: "fx-electric" },
+      grass: { cls: "fx-grass" }, ice: { cls: "fx-ice" }, psychic: { cls: "fx-psychic" },
+      ghost: { cls: "fx-ghost" }, dragon: { cls: "fx-dragon" }, fighting: { cls: "fx-fighting" },
+      default: { cls: "fx-default" }
     };
 
     const state = {
@@ -820,6 +827,9 @@
       phase: "enemy_spawning",
       field: BATTLE_FIELDS[4],
       guaranteedLegendTurns: new Set(),
+      energeticTurn: 3, // 5ターン中1回目安
+      energeticPlayerIdx: null,
+      lastAttackedPlayerIdx: null,
       enemies: [null, null, null],
       players: [null, null, null],
       selectedEnemyIdx: null,
@@ -846,7 +856,25 @@
       const bf = $("battlefield");
       bf.classList.remove(...BATTLE_FIELDS.map((f) => f.key));
       bf.classList.add(field.key);
-      $("fieldBadge").textContent = `エリア: ${field.name}`;
+    }
+
+    function assignEnergeticBonusForTurn(turnNum) {
+      state.energeticPlayerIdx = null;
+      const aliveIndices = state.players
+        .map((p, idx) => (p && !p.fainted ? idx : -1))
+        .filter((idx) => idx !== -1);
+      if (!aliveIndices.length) return;
+      if (turnNum === state.energeticTurn || Math.random() < 0.14) {
+        state.energeticPlayerIdx = randomFrom(aliveIndices);
+        const poke = state.players[state.energeticPlayerIdx];
+        addLog(`💪 元気ボーナス！${poke.name}${shinyMark(poke)} の攻撃が少しアップ！`);
+      }
+    }
+
+    function getAttackTierClass(val) {
+      if (val >= 60) return "atk-tier-high";
+      if (val >= 40) return "atk-tier-mid";
+      return "atk-tier-low";
     }
 
     function getTypeEffectiveness(attackerTypes, defenderTypes) {
@@ -870,25 +898,17 @@
     }
 
     function pickEnemyAttacker() {
-      const alive = [];
-      const aliveLegend = [];
+      const alive = [], aliveLegend = [];
       state.enemies.forEach((poke, idx) => {
-        if (poke && !poke.fainted) {
-          alive.push(idx);
-          if (poke.isLegendary) aliveLegend.push(idx);
-        }
+        if (poke && !poke.fainted) { alive.push(idx); if (poke.isLegendary) aliveLegend.push(idx); }
       });
       if (aliveLegend.length > 0) return randomFrom(aliveLegend);
       if (alive.length > 0) return randomFrom(alive);
       return null;
     }
 
-    function loadLifetimeCaught() {
-      try { const raw = localStorage.getItem(LIFETIME_STORAGE_KEY); return raw ? JSON.parse(raw) : []; } catch { return []; }
-    }
-    function saveLifetimeCaught(list) {
-      try { localStorage.setItem(LIFETIME_STORAGE_KEY, JSON.stringify(list)); } catch {}
-    }
+    function loadLifetimeCaught() { try { const raw = localStorage.getItem(LIFETIME_STORAGE_KEY); return raw ? JSON.parse(raw) : []; } catch { return []; } }
+    function saveLifetimeCaught(list) { try { localStorage.setItem(LIFETIME_STORAGE_KEY, JSON.stringify(list)); } catch {} }
     function recordLifetimeCaught(poke) {
       if (!poke) return;
       const key = `${poke.id}_${poke.isShiny ? "shiny" : "normal"}`;
@@ -896,8 +916,7 @@
       const existing = current.find((x) => x.key === key);
       if (existing) existing.count = (existing.count || 1) + 1;
       else current.push({ key, id: poke.id, name: poke.name, isShiny: Boolean(poke.isShiny), sprite: poke.sprite || "", count: 1 });
-      saveLifetimeCaught(current);
-      renderLifetimeCaught();
+      saveLifetimeCaught(current); renderLifetimeCaught();
     }
     function renderLifetimeCaught() {
       const list = loadLifetimeCaught();
@@ -908,32 +927,24 @@
     }
     function resetLifetimeCaught() {
       if (!confirm("これまでに捕まえた累計ポケモン一覧をリセットしますか？")) return;
-      localStorage.removeItem(LIFETIME_STORAGE_KEY);
-      renderLifetimeCaught();
+      localStorage.removeItem(LIFETIME_STORAGE_KEY); renderLifetimeCaught();
     }
 
     async function loadPokemonStaticIndex() {
       const res = await fetch(STATIC_INDEX_URL, { cache: "no-store" });
       if (!res.ok) throw new Error("pokemon-index.json の読み込みに失敗しました。");
       const data = await res.json();
-      state.pokemonIndex = data;
-      state.pokemonById.clear();
-      state.katakanaToId.clear();
+      state.pokemonIndex = data; state.pokemonById.clear(); state.katakanaToId.clear();
       for (const item of data) {
         state.pokemonById.set(Number(item.id), item);
         if (item.ja) state.katakanaToId.set(item.ja.trim(), Number(item.id));
       }
-      populateDexTypeFilter();
-      renderDexModal();
+      populateDexTypeFilter(); renderDexModal();
     }
 
     function populateDexTypeFilter() {
-      const sel = $("dexTypeFilter");
-      sel.innerHTML = `<option value="">すべてのタイプ</option>`;
-      Object.entries(TYPE_JP).forEach(([k, v]) => {
-        const opt = document.createElement("option");
-        opt.value = k; opt.textContent = v; sel.appendChild(opt);
-      });
+      const sel = $("dexTypeFilter"); sel.innerHTML = `<option value="">すべてのタイプ</option>`;
+      Object.entries(TYPE_JP).forEach(([k, v]) => { const opt = document.createElement("option"); opt.value = k; opt.textContent = v; sel.appendChild(opt); });
     }
 
     function searchPokemonIndex(rawQuery, typeFilter = "", limit = 20) {
@@ -953,17 +964,9 @@
         menu.innerHTML = matches.map((m) => `<div class="autocomplete-item" data-name="${m.ja}"><span>#${m.id} ${m.ja}</span><span style="color:#52718f; font-size:0.74rem;">${(m.types || []).map((t) => TYPE_JP[t] || t).join("/")}</span></div>`).join("");
         menu.classList.add("show");
       };
-      input.addEventListener("input", updateMenu);
-      input.addEventListener("focus", updateMenu);
-      menu.addEventListener("mousedown", (e) => {
-        const item = e.target.closest(".autocomplete-item");
-        if (!item) return;
-        input.value = item.dataset.name;
-        menu.classList.remove("show");
-      });
-      document.addEventListener("click", (e) => {
-        if (!e.target.closest(`#${inputId}`) && !e.target.closest(`#${menuId}`)) menu.classList.remove("show");
-      });
+      input.addEventListener("input", updateMenu); input.addEventListener("focus", updateMenu);
+      menu.addEventListener("mousedown", (e) => { const item = e.target.closest(".autocomplete-item"); if (!item) return; input.value = item.dataset.name; menu.classList.remove("show"); });
+      document.addEventListener("click", (e) => { if (!e.target.closest(`#${inputId}`) && !e.target.closest(`#${menuId}`)) menu.classList.remove("show"); });
     }
 
     function renderDexModal() {
@@ -1000,8 +1003,7 @@
     let audioCtx = null, pokemonCryAudio = null, pendingPokemonCryId = null, bgmEnabled = true, effectEnabled = true;
 
     function syncAudioSettings(isStart) {
-      const bgm = $(isStart ? "bgmStartToggle" : "bgmToggle");
-      const effect = $(isStart ? "effectStartToggle" : "effectToggle");
+      const bgm = $(isStart ? "bgmStartToggle" : "bgmToggle"), effect = $(isStart ? "effectStartToggle" : "effectToggle");
       bgmEnabled = bgm.checked; effectEnabled = effect.checked;
       $("bgmToggle").checked = bgmEnabled; $("bgmStartToggle").checked = bgmEnabled;
       $("effectToggle").checked = effectEnabled; $("effectStartToggle").checked = effectEnabled;
@@ -1011,16 +1013,13 @@
 
     async function startBgmPlayback() {
       if (!bgmEnabled) return;
-      const bgmEl = $("bgm");
-      if (!bgmEl) return;
-      bgmEl.volume = 0.05;
+      const bgmEl = $("bgm"); if (!bgmEl) return; bgmEl.volume = 0.05;
       try { if (bgmEl.readyState >= 1 && bgmEl.currentTime < 5) bgmEl.currentTime = 5; await bgmEl.play(); } catch {}
     }
 
     async function playPokemonCry(id) {
       if (!effectEnabled) return;
-      const pokemonId = Number(id);
-      if (!Number.isInteger(pokemonId) || pokemonId < 1) return;
+      const pokemonId = Number(id); if (!Number.isInteger(pokemonId) || pokemonId < 1) return;
       if (!pokemonCryAudio) { pokemonCryAudio = new Audio(); pokemonCryAudio.preload = "auto"; pokemonCryAudio.volume = 0.8; }
       try { pokemonCryAudio.pause(); pokemonCryAudio.currentTime = 0; pokemonCryAudio.src = `./cries/${pokemonId}.ogg`; await pokemonCryAudio.play(); pendingPokemonCryId = null; }
       catch { pendingPokemonCryId = pokemonId; }
@@ -1035,19 +1034,10 @@
       return audioCtx;
     }
 
-    function createNoiseBuffer(ctx, durationSec) {
-      const len = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-      return buf;
-    }
-
     function playShinyAppearSound(delayOffset = 0) {
       const ctx = getAudioCtx(); if (!ctx) return;
       [1046.5, 1318.5, 1568.0, 1975.5, 2093.0, 2637.0, 3136.0].forEach((freq, i) => {
-        const t = ctx.currentTime + delayOffset + i * 0.065;
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        const t = ctx.currentTime + delayOffset + i * 0.065, osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = "sine"; osc.frequency.setValueAtTime(freq, t);
         gain.gain.setValueAtTime(0.001, t); gain.gain.linearRampToValueAtTime(0.14, t + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
         osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + 0.4);
@@ -1067,24 +1057,22 @@
 
     function playAttackLaunchSound(moveType = "normal") {
       const ctx = getAudioCtx(); if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = moveType === "electric" ? "square" : "sawtooth";
-      osc.frequency.setValueAtTime(moveType === "fire" ? 220 : 360, now);
-      osc.frequency.exponentialRampToValueAtTime(75, now + 0.28);
-      gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.32);
+      osc.frequency.setValueAtTime(moveType === "fire" ? 240 : 380, now);
+      osc.frequency.exponentialRampToValueAtTime(70, now + 0.38);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.42);
     }
 
     function playHitSound(mult = 1) {
       const ctx = getAudioCtx(); if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = mult >= 2 ? "sawtooth" : "triangle";
-      osc.frequency.setValueAtTime(mult >= 2 ? 180 : 140, now);
-      osc.frequency.exponentialRampToValueAtTime(45, now + 0.25);
-      gain.gain.setValueAtTime(0.22, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.3);
+      osc.frequency.setValueAtTime(mult >= 2 ? 190 : 145, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.32);
+      gain.gain.setValueAtTime(0.24, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.36);
     }
 
     function playWobbleTick(stepIndex) {
@@ -1129,89 +1117,61 @@
       `;
     }
 
-    // フレンダ風アーチルーレット回転（攻撃UP / ボール共通）
     async function runFrendaArchRoulette({ title, mode, items, finalItem, durationMs = 950 }) {
-      const overlay = $("frendaRouletteOverlay");
-      const strip = $("frendaArchStrip");
-      const resultEl = $("frendaRouletteResult");
+      const overlay = $("frendaRouletteOverlay"), strip = $("frendaArchStrip"), resultEl = $("frendaRouletteResult");
       $("frendaRouletteTitle").textContent = title;
       resultEl.textContent = "回転中…";
       overlay.classList.add("active");
 
-      const repeatCount = 9;
       const trackItems = [];
-      for (let r = 0; r < repeatCount; r++) {
-        for (const it of items) trackItems.push(it);
-      }
+      for (let r = 0; r < 9; r++) trackItems.push(...items);
 
-      const renderTrack = (centerIdx) => {
-        const visible = [];
-        for (let offset = -3; offset <= 3; offset++) {
-          const idx = (centerIdx + offset + trackItems.length) % trackItems.length;
-          const it = trackItems[idx];
-          const isCenter = offset === 0;
-          if (mode === "attack") {
-            visible.push(`
-              <div class="arch-slot ${isCenter ? "is-center" : ""}">
-                <div class="arch-atk-badge">${it.label}</div>
-              </div>
-            `);
-          } else {
-            visible.push(`
-              <div class="arch-slot ${isCenter ? "is-center" : ""}">
-                ${renderBallSvg(it.key, 56)}
-              </div>
-            `);
-          }
+      const renderSlot = (it, isCenter, size = 56) => {
+        if (mode === "attack") {
+          return `<div class="arch-slot ${isCenter ? "is-center" : ""}"><div class="arch-atk-badge ${getAttackTierClass(it.val)}">${it.label}</div></div>`;
         }
-        strip.innerHTML = visible.join("");
+        return `<div class="arch-slot ${isCenter ? "is-center" : ""}">${renderBallSvg(it.key, size)}</div>`;
       };
 
       const start = Date.now();
       let step = 0;
       while (Date.now() - start < durationMs) {
-        renderTrack(step % trackItems.length);
+        const visible = [];
+        for (let offset = -3; offset <= 3; offset++) {
+          const it = trackItems[(step + offset + trackItems.length) % trackItems.length];
+          visible.push(renderSlot(it, offset === 0, 56));
+        }
+        strip.innerHTML = visible.join("");
         playWobbleTick(step % 4);
         step++;
-        await sleep(68);
+        await sleep(72);
       }
 
-      // 最終結果で中央停止
-      const finalHtml = mode === "attack"
-        ? `<div class="arch-slot is-center"><div class="arch-atk-badge">${finalItem.label}</div></div>`
-        : `<div class="arch-slot is-center">${renderBallSvg(finalItem.key, 62)}</div>`;
-      strip.innerHTML = `<div class="arch-slot" style="opacity:0.55">${mode === "attack" ? `<div class="arch-atk-badge">+25</div>` : renderBallSvg("poke", 48)}</div>${finalHtml}<div class="arch-slot" style="opacity:0.55">${mode === "attack" ? `<div class="arch-atk-badge">+40</div>` : renderBallSvg("great", 48)}</div>`;
+      strip.innerHTML = `${renderSlot(items[1] || items[0], false, 48)}${renderSlot(finalItem, true, 62)}${renderSlot(items[2] || items[0], false, 48)}`;
       resultEl.textContent = mode === "attack" ? `こうげきアップ！ ${finalItem.label}` : `${finalItem.label} ゲット決定！`;
-      await sleep(550);
+      await sleep(600);
       overlay.classList.remove("active");
       return finalItem;
     }
 
     function showCardAttackUpBadge(side, idx, label) {
-      const card = $(`${side}-card-${idx}`);
-      if (!card) return;
+      const card = $(`${side}-card-${idx}`); if (!card) return;
       const badge = document.createElement("div");
       badge.className = "atk-up-badge";
       badge.innerHTML = `<span class="sub">こうげきアップ!</span><span class="val">${label}</span>`;
       card.appendChild(badge);
       requestAnimationFrame(() => badge.classList.add("show"));
-      setTimeout(() => { badge.classList.remove("show"); setTimeout(() => badge.remove(), 260); }, 1350);
+      setTimeout(() => { badge.classList.remove("show"); setTimeout(() => badge.remove(), 260); }, 1450);
     }
 
     function populateMoveSelect() {
-      const sel = $("moveSelect");
-      sel.innerHTML = "";
-      const p = state.players[state.selectedPlayerIdx];
-      const e = state.enemies[state.enemyAttackerIdx ?? state.selectedEnemyIdx];
+      const sel = $("moveSelect"); sel.innerHTML = "";
+      const p = state.players[state.selectedPlayerIdx], e = state.enemies[state.enemyAttackerIdx ?? state.selectedEnemyIdx];
       const moves = p?.moveOptions || sanitizeMoves([], p?.types || ["normal"]);
       moves.slice(0, 4).forEach((m, idx) => {
         let effTag = "";
-        if (e) {
-          const mult = getTypeEffectiveness([m.type], e.types);
-          effTag = ` / ${formatEffectiveness(mult).label}${mult}x`;
-        }
-        const opt = document.createElement("option");
-        opt.value = String(idx);
+        if (e) { const mult = getTypeEffectiveness([m.type], e.types); effTag = ` / ${formatEffectiveness(mult).label}${mult}x`; }
+        const opt = document.createElement("option"); opt.value = String(idx);
         opt.textContent = `${m.jpName} [${TYPE_JP[m.type] || m.type}/${m.power}${effTag}]`;
         sel.appendChild(opt);
       });
@@ -1219,9 +1179,7 @@
 
     function showShinyBanner(poke) {
       if (!poke.isShiny) return;
-      const pill = $("cryPill");
-      pill.textContent = `色違い ${poke.name}★`;
-      pill.classList.add("show");
+      const pill = $("cryPill"); pill.textContent = `色違い ${poke.name}★`; pill.classList.add("show");
       setTimeout(() => pill.classList.remove("show"), 1600);
     }
 
@@ -1229,6 +1187,9 @@
       const card = document.createElement("div");
       card.id = `${side}-card-${idx}`;
       const isEnemyAttacker = side === "enemy" && state.enemyAttackerIdx === idx && !poke.fainted;
+      const isEnergetic = side === "player" && state.energeticPlayerIdx === idx && !poke.fainted;
+      const isTired = side === "player" && state.lastAttackedPlayerIdx === idx && !poke.fainted;
+
       card.className = [
         "poke-card",
         poke.isLegendary ? "legendary-card" : "",
@@ -1239,17 +1200,20 @@
       if (side === "player" && state.selectedPlayerIdx === idx) card.classList.add("selected-player");
       if (side === "player" && state.phase === "battle" && !poke.fainted) {
         card.classList.add("selectable");
-        card.addEventListener("click", () => {
-          state.selectedPlayerIdx = idx;
-          renderGrids(); populateMoveSelect(); refreshMatchupAndButtons();
-        });
+        card.addEventListener("click", () => { state.selectedPlayerIdx = idx; renderGrids(); populateMoveSelect(); refreshMatchupAndButtons(); });
       }
       const hpPct = Math.max(0, Math.min(100, (poke.hp / poke.maxHp) * 100));
       const hpColor = hpPct > 50 ? "#22c55e" : hpPct > 25 ? "#facc15" : "#ef4444";
       const tierClass = poke.isShiny ? "shiny" : poke.isLegendary ? "legend" : "";
       const typeBadges = poke.types.map((t) => `<span class="type-badge" style="background:${TYPE_COLORS[t] || "#64748b"}">${TYPE_JP[t] || t}</span>`).join("");
+
+      const condIcons = [];
+      if (isEnergetic) condIcons.push(`<span class="cond-icon cond-energetic" title="元気ボーナス">⚡元気</span>`);
+      if (isTired) condIcons.push(`<span class="cond-icon cond-tired" title="前回攻撃参加で疲労（ルーレット不可）">💦疲労</span>`);
+
       card.innerHTML = `
         ${isEnemyAttacker ? `<div class="attacker-badge">攻撃!</div>` : ""}
+        ${condIcons.length ? `<div class="cond-icons">${condIcons.join("")}</div>` : ""}
         <div class="poke-header">
           <span class="poke-name">${poke.name}${poke.isShiny ? `<span class="shiny-star">★</span>` : ""}</span>
           <span class="poke-tier ${tierClass}">${poke.isShiny ? `${poke.tierLabel}★` : poke.tierLabel}</span>
@@ -1271,8 +1235,7 @@
       $("enemyGrid").innerHTML = ""; $("playerGrid").innerHTML = "";
       state.enemies.forEach((p, i) => { if (p) $("enemyGrid").appendChild(createCardElement(p, "enemy", i)); });
       state.players.forEach((p, i) => { if (p) $("playerGrid").appendChild(createCardElement(p, "player", i)); });
-      const atkE = state.enemies[state.enemyAttackerIdx];
-      const selP = state.players[state.selectedPlayerIdx];
+      const atkE = state.enemies[state.enemyAttackerIdx], selP = state.players[state.selectedPlayerIdx];
       $("enemySelectInfo").textContent = `攻撃相手: ${atkE ? atkE.name + shinyMark(atkE) : "未決定"}`;
       $("playerSelectInfo").textContent = `出撃: ${selP ? selP.name + shinyMark(selP) : "なし"}`;
     }
@@ -1287,35 +1250,21 @@
     }
 
     function refreshMatchupAndButtons() {
-      const atkE = state.enemies[state.enemyAttackerIdx];
-      const selP = state.players[state.selectedPlayerIdx];
-      const effBox = $("effectivenessBox");
+      const atkE = state.enemies[state.enemyAttackerIdx], selP = state.players[state.selectedPlayerIdx], effBox = $("effectivenessBox");
       if (atkE && selP && !selP.fainted) {
-        const mult = getTypeEffectiveness(selP.types, atkE.types);
-        const info = formatEffectiveness(mult);
-        effBox.textContent = `相性: ${info.text}`;
-        effBox.className = `effectiveness-box ${info.cls}`;
-      } else {
-        effBox.textContent = "相性: 未選択";
-        effBox.className = "effectiveness-box";
-      }
+        const mult = getTypeEffectiveness(selP.types, atkE.types), info = formatEffectiveness(mult);
+        effBox.textContent = `相性: ${info.text}`; effBox.className = `effectiveness-box ${info.cls}`;
+      } else { effBox.textContent = "相性: 未選択"; effBox.className = "effectiveness-box"; }
       $("attackBtn").disabled = !(state.phase === "battle" && atkE && selP && !selP.fainted && !state.attackedThisTurn);
     }
 
-    function triggerLegendaryEffect() {
-      const el = $("legendaryOverlay"); el.classList.remove("active"); void el.offsetWidth; el.classList.add("active");
-    }
+    function triggerLegendaryEffect() { const el = $("legendaryOverlay"); el.classList.remove("active"); void el.offsetWidth; el.classList.add("active"); }
+    function triggerAttackFlash() { const el = $("attackFlashOverlay"); el.classList.remove("active"); void el.offsetWidth; el.classList.add("active"); }
 
     function triggerSpecialAppearEffects(poke, logMessage) {
-      if (poke.isLegendary && poke.isShiny) {
-        triggerLegendaryEffect(); playLegendaryAppearSound(); playShinyAppearSound(0.45);
-        addLog(logMessage || `【伝説＆色違い出現！】${poke.name}★ が現れました。`); showShinyBanner(poke);
-      } else if (poke.isLegendary) {
-        triggerLegendaryEffect(); playLegendaryAppearSound();
-      } else if (poke.isShiny) {
-        triggerLegendaryEffect(); playShinyAppearSound(0);
-        addLog(logMessage || `【色違い出現！】${poke.name}★ が現れました。`); showShinyBanner(poke);
-      }
+      if (poke.isLegendary && poke.isShiny) { triggerLegendaryEffect(); playLegendaryAppearSound(); playShinyAppearSound(0.45); addLog(logMessage || `【伝説＆色違い出現！】${poke.name}★ が現れました。`); showShinyBanner(poke); }
+      else if (poke.isLegendary) { triggerLegendaryEffect(); playLegendaryAppearSound(); }
+      else if (poke.isShiny) { triggerLegendaryEffect(); playShinyAppearSound(0); addLog(logMessage || `【色違い出現！】${poke.name}★ が現れました。`); showShinyBanner(poke); }
     }
 
     function showMoveCutin(actor, moveTitle) { $("cutinActor").textContent = actor; $("cutinMove").textContent = moveTitle; $("moveCutin").classList.add("show"); }
@@ -1326,14 +1275,13 @@
       const meta = TYPE_FX_META[moveType] || TYPE_FX_META.default;
       if (fx) { fx.className = `move-fx ${meta.cls}`; void fx.offsetWidth; fx.classList.add("play"); }
       if (card) { card.classList.remove("hit"); void card.offsetWidth; card.classList.add("hit"); }
-      if (dmg && typeof dmgVal === "number") { dmg.textContent = `-${dmgVal}`; dmg.classList.add("show"); setTimeout(() => dmg.classList.remove("show"), 1300); }
+      if (dmg && typeof dmgVal === "number") { dmg.textContent = `-${dmgVal}`; dmg.classList.add("show"); setTimeout(() => dmg.classList.remove("show"), 1450); }
     }
 
     async function spawnEnemiesForTurn(turnNum) {
-      state.phase = "enemy_spawning";
-      state.attackedThisTurn = false;
-      state.ballSpunThisTurn = false;
+      state.phase = "enemy_spawning"; state.attackedThisTurn = false; state.ballSpunThisTurn = false;
       applyRandomBattleField();
+      assignEnergeticBonusForTurn(turnNum);
       updateStatusBadges();
 
       const replaceIndices = [];
@@ -1341,36 +1289,23 @@
         const poke = state.enemies[i];
         if (turnNum === 1 || !poke || state.ballTargetIdx === i || poke.fainted) replaceIndices.push(i);
       }
-
       const mustIncludeLegend = state.guaranteedLegendTurns.has(turnNum);
       const legendSlot = (mustIncludeLegend && replaceIndices.length > 0) ? randomFrom(replaceIndices) : -1;
       if (turnNum === 1) { state.enemies = [null, null, null]; renderGrids(); }
 
       for (let k = 0; k < replaceIndices.length; k++) {
-        const i = replaceIndices[k];
-        const isGuaranteedLegend = i === legendSlot;
+        const i = replaceIndices[k], isGuaranteedLegend = i === legendSlot;
         const id = isGuaranteedLegend ? randomFrom(LEGENDARY_IDS) : (Math.floor(Math.random() * MAX_POKEDEX_ID) + 1);
         const isLeg = isGuaranteedLegend || LEGENDARY_ID_SET.has(id);
         const poke = buildPokemonFromIndex(id, { tierLabel: isLeg ? "伝説級" : "ランダム", powerBoost: isLeg ? 1.35 : 1.0, isLegendary: isLeg });
-        state.enemies[i] = poke;
-        renderGrids();
-        playPokemonCry(poke.id);
-        triggerSpecialAppearEffects(poke);
-        await sleep(k < replaceIndices.length - 1 ? 1500 : 650);
+        state.enemies[i] = poke; renderGrids(); playPokemonCry(poke.id); triggerSpecialAppearEffects(poke);
+        await sleep(k < replaceIndices.length - 1 ? 1400 : 600);
       }
 
-      state.ballTargetIdx = null;
-      state.enemyAttackerIdx = pickEnemyAttacker();
-      state.selectedEnemyIdx = state.enemyAttackerIdx;
+      state.ballTargetIdx = null; state.enemyAttackerIdx = pickEnemyAttacker(); state.selectedEnemyIdx = state.enemyAttackerIdx;
       const atkPoke = state.enemies[state.enemyAttackerIdx];
-
-      if (turnNum === 1 && !state.players.some(Boolean)) {
-        state.phase = "player_input";
-        setMessage(`【${state.field.name}エリア】自分のポケモン3体を入力して出現させてください。`);
-      } else {
-        state.phase = "battle";
-        setMessage(`ターン${turnNum}（${state.field.name}）！相手の ${atkPoke ? atkPoke.name + shinyMark(atkPoke) : ""} が攻撃してくるぞ！`);
-      }
+      if (turnNum === 1 && !state.players.some(Boolean)) { state.phase = "player_input"; setMessage("自分のポケモン3体を入力して出現させてください。"); }
+      else { state.phase = "battle"; setMessage(`ターン${turnNum}！相手の ${atkPoke ? atkPoke.name + shinyMark(atkPoke) : ""} が攻撃してくるぞ！`); }
       updateStatusBadges(); renderGrids(); populateMoveSelect(); refreshMatchupAndButtons();
     }
 
@@ -1384,14 +1319,10 @@
           if (!id) throw new Error(`「${raw}」は図鑑に見つかりませんでした。`);
           return buildPokemonFromIndex(id, { tierLabel: "味方", powerBoost: 1.05, isLegendary: LEGENDARY_ID_SET.has(id) });
         });
-        $("summonTeamBtn").disabled = true;
-        state.players = [null, null, null]; renderGrids();
-        for (let i = 0; i < 3; i++) {
-          state.players[i] = built[i]; renderGrids(); playPokemonCry(built[i].id); triggerSpecialAppearEffects(built[i]);
-          await sleep(i < 2 ? 1400 : 600);
-        }
-        state.selectedPlayerIdx = 0;
-        state.phase = "battle";
+        $("summonTeamBtn").disabled = true; state.players = [null, null, null]; renderGrids();
+        for (let i = 0; i < 3; i++) { state.players[i] = built[i]; renderGrids(); playPokemonCry(built[i].id); triggerSpecialAppearEffects(built[i]); await sleep(i < 2 ? 1300 : 550); }
+        state.selectedPlayerIdx = 0; state.phase = "battle";
+        assignEnergeticBonusForTurn(state.turn);
         const atkPoke = state.enemies[state.enemyAttackerIdx];
         setMessage(`3体が揃いました。相手の ${atkPoke ? atkPoke.name + shinyMark(atkPoke) : ""} が攻撃してくるぞ！`);
       } catch (err) { alert(err.message || "召喚に失敗しました。"); }
@@ -1404,31 +1335,53 @@
       const playerPoke = state.players[pIdx], enemyPoke = state.enemies[eIdx];
       if (!playerPoke || playerPoke.fainted || !enemyPoke) return;
 
-      $("attackBtn").disabled = true;
-      state.attackedThisTurn = true;
-      state.ballTargetIdx = eIdx;
-
+      $("attackBtn").disabled = true; state.attackedThisTurn = true; state.ballTargetIdx = eIdx;
       const chosenPlayerMove = playerPoke.moveOptions[Number($("moveSelect").value) || 0] || playerPoke.moveOptions[0];
       const bonusCandidates = [
         { val: 10, label: "+10" }, { val: 25, label: "+25" }, { val: 40, label: "+40" },
         { val: 60, label: "+60" }, { val: 85, label: "+85" }
       ];
-      const order = playerPoke.speed >= enemyPoke.speed
+
+      const playerFirst = playerPoke.speed >= enemyPoke.speed;
+      const order = playerFirst
         ? [{ actor: "player", poke: playerPoke, idx: pIdx }, { actor: "enemy", poke: enemyPoke, idx: eIdx }]
         : [{ actor: "enemy", poke: enemyPoke, idx: eIdx }, { actor: "player", poke: playerPoke, idx: pIdx }];
 
+      const firstActorLabel = playerFirst ? `自分 ${playerPoke.name}` : `相手 ${enemyPoke.name}`;
+      setMessage(`先攻は ${firstActorLabel}！バトル開始！`);
+      showMoveCutin("先攻判定", `${firstActorLabel} が先攻！`);
+      await sleep(1100);
+      hideMoveCutin();
+
       for (const turnActor of order) {
         if (turnActor.poke.fainted) continue;
-        const rolled = await runFrendaArchRoulette({
-          title: `${turnActor.poke.name}${shinyMark(turnActor.poke)} こうげきアップ！ルーレット`,
-          mode: "attack",
-          items: bonusCandidates,
-          finalItem: randomFrom(bonusCandidates),
-          durationMs: 850
-        });
 
-        showCardAttackUpBadge(turnActor.actor, turnActor.idx, rolled.label);
-        await sleep(320);
+        let bonusVal = 0;
+        let bonusLabel = "";
+
+        if (turnActor.actor === "player") {
+          const isTired = state.lastAttackedPlayerIdx === turnActor.idx;
+          const isEnergetic = state.energeticPlayerIdx === turnActor.idx;
+          const energeticBonus = isEnergetic ? 20 : 0;
+
+          if (isTired) {
+            addLog(`💦 ${turnActor.poke.name} は疲労中のため攻撃アップルーレットをスキップ（攻撃は可能）`);
+            bonusVal = energeticBonus;
+            bonusLabel = energeticBonus ? `元気+${energeticBonus}` : "疲労(ルーレットなし)";
+          } else {
+            const rolled = await runFrendaArchRoulette({
+              title: `${turnActor.poke.name}${shinyMark(turnActor.poke)} こうげきアップ！ルーレット`,
+              mode: "attack",
+              items: bonusCandidates,
+              finalItem: randomFrom(bonusCandidates),
+              durationMs: 950
+            });
+            bonusVal = rolled.val + energeticBonus;
+            bonusLabel = energeticBonus ? `${rolled.label} (元気+${energeticBonus})` : rolled.label;
+            showCardAttackUpBadge(turnActor.actor, turnActor.idx, bonusLabel);
+            await sleep(420);
+          }
+        }
 
         let move = chosenPlayerMove;
         if (turnActor.actor === "enemy") {
@@ -1445,14 +1398,15 @@
 
         const actorCard = $(`${turnActor.actor}-card-${turnActor.idx}`);
         if (actorCard) actorCard.classList.add("attacking-now");
+        triggerAttackFlash();
         showMoveCutin(
           turnActor.actor === "player" ? `自分 ${turnActor.poke.name}${shinyMark(turnActor.poke)}` : `相手 ${turnActor.poke.name}${shinyMark(turnActor.poke)}`,
-          `${move.jpName}（${rolled.label}）`
+          bonusLabel ? `${move.jpName}（${bonusLabel}）` : move.jpName
         );
         playAttackLaunchSound(move.type);
-        await sleep(650);
+        await sleep(1250);
         if (actorCard) actorCard.classList.remove("attacking-now");
-        await sleep(200);
+        await sleep(250);
 
         if (turnActor.actor === "player") {
           let maxMult = 1;
@@ -1461,7 +1415,7 @@
             const mult = getTypeEffectiveness([move.type], target.types);
             if (mult > maxMult) maxMult = mult;
             const isCritical = Math.random() < (1 / 16);
-            const rawDmg = Math.max(8, Math.round((move.power * 0.45 + playerPoke.atk * 0.35 + rolled.val) * (mult === 0 ? 0.1 : mult) * 0.65 * (isCritical ? 1.5 : 1)));
+            const rawDmg = Math.max(8, Math.round((move.power * 0.45 + playerPoke.atk * 0.35 + bonusVal) * (mult === 0 ? 0.1 : mult) * 0.65 * (isCritical ? 1.5 : 1)));
             target.hp = Math.max(0, target.hp - rawDmg); if (target.hp === 0) target.fainted = true;
             triggerMoveEffect("enemy", i, move.type, rawDmg); updateHpGaugeSmoothly(target, "enemy", i);
             addLog(`${playerPoke.name} の「${move.jpName}」(${mult}x) → ${target.name} に ${rawDmg} ダメージ。`);
@@ -1475,16 +1429,19 @@
             const mult = getTypeEffectiveness([move.type], target.types);
             if (mult > maxMult) maxMult = mult;
             const isCritical = Math.random() < (1 / 16);
-            const rawDmg = Math.max(6, Math.round((move.power * 0.35 + turnActor.poke.atk * 0.25 + rolled.val * 0.5) * (mult === 0 ? 0.1 : mult) * 0.55 * (isCritical ? 1.5 : 1)));
+            const rawDmg = Math.max(6, Math.round((move.power * 0.35 + turnActor.poke.atk * 0.25) * (mult === 0 ? 0.1 : mult) * 0.55 * (isCritical ? 1.5 : 1)));
             target.hp = Math.max(0, target.hp - rawDmg); if (target.hp === 0) target.fainted = true;
             triggerMoveEffect("player", i, move.type, rawDmg); updateHpGaugeSmoothly(target, "player", i);
             addLog(`${turnActor.poke.name} の「${move.jpName}」(${mult}x) → ${target.name} に ${rawDmg} ダメージ。`);
           }
           if (hitAny) playHitSound(maxMult);
         }
-        await sleep(1150);
+        await sleep(1450);
         hideMoveCutin();
       }
+
+      // 今回攻撃に参加した味方を次ターンの疲労対象として記録
+      state.lastAttackedPlayerIdx = pIdx;
 
       if (state.players.every((p) => !p || p.fainted)) {
         state.phase = "finished";
@@ -1505,33 +1462,22 @@
 
     async function playBallCaptureSequence(ballKey, ballName, targetPoke, catchRate) {
       const overlay = $("ballStageOverlay"), wrap = $("ballSvgWrap"), caption = $("ballCaption");
-      overlay.classList.add("active");
-      wrap.innerHTML = renderBallSvg(ballKey, 92);
-      wrap.className = "ball-svg-wrap throw-in";
-      caption.textContent = `${ballName} を投げた！`;
-      await sleep(700);
+      overlay.classList.add("active"); wrap.innerHTML = renderBallSvg(ballKey, 92); wrap.className = "ball-svg-wrap throw-in";
+      caption.textContent = `${ballName} を投げた！`; await sleep(700);
       for (let i = 0; i < 3; i++) {
         wrap.className = "ball-svg-wrap"; void wrap.offsetWidth; wrap.classList.add("wobble-3");
         caption.textContent = `コロコロ… ${i + 1}回目…`; playWobbleTick(i); await sleep(700);
       }
       const success = ballKey === "master" || Math.random() < catchRate;
-      if (success) {
-        wrap.className = "ball-svg-wrap"; void wrap.offsetWidth; wrap.classList.add("captured-lock");
-        caption.textContent = `カチャッ！ ${targetPoke.name}${shinyMark(targetPoke)} が ${ballName} に入った！`; playCaptureFanfare(true); await sleep(1050);
-      } else {
-        wrap.className = "ball-svg-wrap"; void wrap.offsetWidth; wrap.classList.add("escape-pop");
-        caption.textContent = `パカッ！ ${targetPoke.name}${shinyMark(targetPoke)} は飛び出してしまった！`; playCaptureFanfare(false); await sleep(900);
-      }
-      overlay.classList.remove("active");
-      return success;
+      if (success) { wrap.className = "ball-svg-wrap"; void wrap.offsetWidth; wrap.classList.add("captured-lock"); caption.textContent = `カチャッ！ ${targetPoke.name}${shinyMark(targetPoke)} が ${ballName} に入った！`; playCaptureFanfare(true); await sleep(1050); }
+      else { wrap.className = "ball-svg-wrap"; void wrap.offsetWidth; wrap.classList.add("escape-pop"); caption.textContent = `パカッ！ ${targetPoke.name}${shinyMark(targetPoke)} は飛び出してしまった！`; playCaptureFanfare(false); await sleep(900); }
+      overlay.classList.remove("active"); return success;
     }
 
     async function handleBallRoulette() {
       getAudioCtx(); startBgmPlayback();
       if (state.ballSpunThisTurn) return;
-      state.ballSpunThisTurn = true;
-      state.phase = "ball_roulette";
-      updateStatusBadges(); refreshMatchupAndButtons();
+      state.ballSpunThisTurn = true; state.phase = "ball_roulette"; updateStatusBadges(); refreshMatchupAndButtons();
 
       const visualBalls = [
         { key: "poke", label: "モンスターボール", baseRate: 0.35 },
@@ -1542,47 +1488,25 @@
       const r = Math.random();
       const chosenBall = r < 0.05 ? visualBalls[3] : r < 0.25 ? visualBalls[2] : r < 0.55 ? visualBalls[1] : visualBalls[0];
 
-      await runFrendaArchRoulette({
-        title: "ゲットチャンス！ボールルーレット",
-        mode: "ball",
-        items: visualBalls,
-        finalItem: chosenBall,
-        durationMs: 950
-      });
+      await runFrendaArchRoulette({ title: "ゲットチャンス！ボールルーレット", mode: "ball", items: visualBalls, finalItem: chosenBall, durationMs: 950 });
 
-      const targetIdx = state.ballTargetIdx ?? state.enemyAttackerIdx ?? 0;
-      const targetPoke = state.enemies[targetIdx];
+      const targetIdx = state.ballTargetIdx ?? state.enemyAttackerIdx ?? 0, targetPoke = state.enemies[targetIdx];
       const lostHpRatio = targetPoke ? (1 - targetPoke.hp / targetPoke.maxHp) : 0;
       const caughtNow = await playBallCaptureSequence(chosenBall.key, chosenBall.label, targetPoke, Math.min(0.96, chosenBall.baseRate * (0.55 + lostHpRatio * 0.95)));
 
       if (caughtNow && targetPoke) {
-        state.caught.push(targetPoke); recordLifetimeCaught(targetPoke);
-        addLog(`${chosenBall.label} で ${targetPoke.name}${shinyMark(targetPoke)} を捕獲。`);
-        const chip = document.createElement("span");
-        chip.className = `caught-chip ${targetPoke.isShiny ? "shiny-chip" : ""}`;
-        chip.textContent = `${targetPoke.name}${shinyMark(targetPoke)}`;
-        $("caughtList").appendChild(chip);
-        $("caughtCount").textContent = `${state.caught.length}体`;
-      } else {
-        addLog(`${chosenBall.label} で挑戦したが、${targetPoke ? targetPoke.name + shinyMark(targetPoke) : "相手"} は捕まらなかった。`);
-      }
+        state.caught.push(targetPoke); recordLifetimeCaught(targetPoke); addLog(`${chosenBall.label} で ${targetPoke.name}${shinyMark(targetPoke)} を捕獲。`);
+        const chip = document.createElement("span"); chip.className = `caught-chip ${targetPoke.isShiny ? "shiny-chip" : ""}`; chip.textContent = `${targetPoke.name}${shinyMark(targetPoke)}`;
+        $("caughtList").appendChild(chip); $("caughtCount").textContent = `${state.caught.length}体`;
+      } else { addLog(`${chosenBall.label} で挑戦したが、${targetPoke ? targetPoke.name + shinyMark(targetPoke) : "相手"} は捕まらなかった。`); }
 
-      if (state.turn >= MAX_TURNS) {
-        state.phase = "finished";
-        showFinalCaughtShowcase("全5ターン終了！今日捕まえたポケモンはこれだ！");
-      } else {
-        setMessage(`ターン${state.turn}終了！次のターンへ進みます。`);
-        await sleep(1000);
-        state.turn += 1;
-        await spawnEnemiesForTurn(state.turn);
-        return;
-      }
+      if (state.turn >= MAX_TURNS) { state.phase = "finished"; showFinalCaughtShowcase("全5ターン終了！今日捕まえたポケモンはこれだ！"); }
+      else { setMessage(`ターン${state.turn}終了！次のターンへ進みます。`); await sleep(1000); state.turn += 1; await spawnEnemiesForTurn(state.turn); return; }
       updateStatusBadges(); refreshMatchupAndButtons();
     }
 
     function showFinalCaughtShowcase(titleMessage = "全5ターン終了！今日捕まえたポケモンはこれだ！") {
-      setMessage(titleMessage);
-      $("finalCaughtShowcase").classList.add("show");
+      setMessage(titleMessage); $("finalCaughtShowcase").classList.add("show");
       $("finalCaughtGrid").innerHTML = state.caught.length
         ? state.caught.map((p) => `<div class="final-caught-card"><img src="${p.sprite}" alt="${p.name}" /><div><strong>${p.name}${shinyMark(p)}</strong></div></div>`).join("")
         : `<div style="color:#52718f;">今回は捕獲できませんでした。</div>`;
@@ -1593,36 +1517,25 @@
       renderLifetimeCaught();
       const turns = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
       state.guaranteedLegendTurns = new Set([turns[0], turns[1]]);
+      state.energeticTurn = Math.floor(Math.random() * MAX_TURNS) + 1;
+      state.energeticPlayerIdx = null;
+      state.lastAttackedPlayerIdx = null;
       state.turn = 1; state.enemies = [null, null, null]; state.players = [null, null, null];
       state.selectedEnemyIdx = null; state.enemyAttackerIdx = null; state.ballTargetIdx = null;
       state.selectedPlayerIdx = null; state.attackedThisTurn = false; state.ballSpunThisTurn = false; state.caught = [];
       $("finalCaughtShowcase").classList.remove("show"); $("caughtList").innerHTML = ""; $("caughtCount").textContent = "0体"; $("logBox").innerHTML = "";
-      $("summonTeamBtn").disabled = false;
-      updateStatusBadges(); renderGrids();
+      $("summonTeamBtn").disabled = false; updateStatusBadges(); renderGrids();
       if (autoSpawnFirstTurn) await spawnEnemiesForTurn(1); else setMessage("ゲームスタートを押してください。");
     }
 
     setupAutocomplete("pInput1", "acMenu1"); setupAutocomplete("pInput2", "acMenu2"); setupAutocomplete("pInput3", "acMenu3");
-    $("bgmStartToggle").addEventListener("change", () => syncAudioSettings(true));
-    $("effectStartToggle").addEventListener("change", () => syncAudioSettings(true));
-    $("bgmToggle").addEventListener("change", () => syncAudioSettings(false));
-    $("effectToggle").addEventListener("change", () => syncAudioSettings(false));
-
-    $("gameStartBtn").addEventListener("click", async () => {
-      $("gameStartBtn").disabled = true; syncAudioSettings(true); getAudioCtx(); await startBgmPlayback();
-      $("startOverlay").classList.add("hidden"); await prepareGame({ autoSpawnFirstTurn: true });
-    });
-
+    $("bgmStartToggle").addEventListener("change", () => syncAudioSettings(true)); $("effectStartToggle").addEventListener("change", () => syncAudioSettings(true));
+    $("bgmToggle").addEventListener("change", () => syncAudioSettings(false)); $("effectToggle").addEventListener("change", () => syncAudioSettings(false));
+    $("gameStartBtn").addEventListener("click", async () => { $("gameStartBtn").disabled = true; syncAudioSettings(true); getAudioCtx(); await startBgmPlayback(); $("startOverlay").classList.add("hidden"); await prepareGame({ autoSpawnFirstTurn: true }); });
     $("openDexBtn").addEventListener("click", () => { renderDexModal(); $("dexModal").classList.add("open"); });
     $("closeDexBtn").addEventListener("click", () => $("dexModal").classList.remove("open"));
-    $("dexSearchInput").addEventListener("input", renderDexModal);
-    $("dexTypeFilter").addEventListener("change", renderDexModal);
-    $("dexGrid").addEventListener("click", (e) => {
-      const item = e.target.closest(".dex-item"); if (!item) return;
-      $($("dexTargetSlot").value || "pInput1").value = item.dataset.name;
-      $("dexModal").classList.remove("open");
-    });
-
+    $("dexSearchInput").addEventListener("input", renderDexModal); $("dexTypeFilter").addEventListener("change", renderDexModal);
+    $("dexGrid").addEventListener("click", (e) => { const item = e.target.closest(".dex-item"); if (!item) return; $($("dexTargetSlot").value || "pInput1").value = item.dataset.name; $("dexModal").classList.remove("open"); });
     $("resetLifetimeCaughtBtn").addEventListener("click", resetLifetimeCaught);
     $("summonTeamBtn").addEventListener("click", summonPlayerTeam);
     $("attackBtn").addEventListener("click", handleAttackPhase);
