@@ -230,11 +230,6 @@
       border-color: #22d3ee;
       box-shadow: 0 0 18px rgba(34, 211, 238, 0.72);
     }
-    .poke-card.mega-active {
-      border-color: #f472b6;
-      box-shadow: 0 0 20px rgba(244, 114, 182, 0.75);
-      background: linear-gradient(160deg, #500724, #1e293b 65%, #3b0764);
-    }
     .poke-card.selectable:hover { cursor: pointer; transform: translateY(-2px); border-color: var(--accent); }
     .poke-card.selected-enemy { border-color: #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.65); }
     .poke-card.selected-player { border-color: #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.65); }
@@ -259,7 +254,6 @@
       white-space: nowrap;
     }
     .poke-tier.legend { background: #facc15; color: #0f172a; font-weight: 900; border: none; }
-    .poke-tier.mega { background: #ec4899; color: #fff; font-weight: 900; border: none; }
     .poke-tier.shiny { background: #06b6d4; color: #0f172a; font-weight: 900; border: none; }
 
     .types-row { display: flex; gap: 4px; margin-bottom: 5px; flex-wrap: wrap; }
@@ -455,7 +449,6 @@
     button:hover:not(:disabled) { filter: brightness(1.12); }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
     button.gold { background: linear-gradient(135deg, #facc15, #eab308); color: #0f172a; }
-    button.pink { background: linear-gradient(135deg, #ec4899, #db2777); color: #fff; }
     button.red { background: linear-gradient(135deg, #ef4444, #dc2626); }
     button.ghost { background: #334155; color: #f8fafc; border: 1px solid #64748b; }
 
@@ -713,7 +706,6 @@
   </div>
 
   <script>
-        // 2. MEGA_LABELS を削除し、技フィルタ＆補完関数を追加
     const FALLBACK_MOVE_POOL = [
       { jpName: "かえんほうしゃ", power: 90, type: "fire", tag: "タイプ一致・高威力" },
       { jpName: "ハイドロポンプ", power: 110, type: "water", tag: "タイプ一致・高威力" },
@@ -726,16 +718,15 @@
       { jpName: "すてみタックル", power: 120, type: "normal", tag: "高威力わざ" },
       { jpName: "メガトンキック", power: 120, type: "normal", tag: "高威力わざ" }
     ];
-    
+
     function sanitizeMoves(rawMoves, types = ["normal"]) {
       const filtered = (Array.isArray(rawMoves) ? rawMoves : [])
         .filter((m) => m && m.jpName && m.jpName !== "はかいこうせん")
         .map((m) => ({ ...m }));
-    
+
       const seen = new Set(filtered.map((m) => m.jpName));
       const typeList = Array.isArray(types) && types.length ? types : ["normal"];
-    
-      // まず自分のタイプに合う技を優先補完
+
       for (const cand of FALLBACK_MOVE_POOL) {
         if (filtered.length >= 4) break;
         if (typeList.includes(cand.type) && !seen.has(cand.jpName)) {
@@ -743,7 +734,6 @@
           filtered.push({ ...cand });
         }
       }
-      // それでも4つ未満なら汎用高威力技で補完
       for (const cand of FALLBACK_MOVE_POOL) {
         if (filtered.length >= 4) break;
         if (!seen.has(cand.jpName)) {
@@ -754,8 +744,6 @@
       return filtered.slice(0, 4);
     }
 
-
-    
     const SHINY_RATE = 1 / 50;
     const STATIC_INDEX_URL = "./pokemon-index.json";
     const LIFETIME_STORAGE_KEY = "pokemon_frenda_lifetime_caught_v2";
@@ -773,16 +761,6 @@
     ]);
     const LEGENDARY_IDS = Array.from(LEGENDARY_ID_SET);
 
-    const MEGA_LABELS = {
-      3: "メガフシギバナ", 6: "メガリザードンX", 9: "メガカメックス", 65: "メガフーディン",
-      94: "メガゲンガー", 115: "メガガルーラ", 127: "メガカイロス", 130: "メガギャラドス",
-      150: "メガミュウツーY", 181: "メガデンリュウ", 212: "メガハッサム", 214: "メガヘラクロス",
-      229: "メガヘルガー", 248: "メガバンギラス", 257: "メガバシャーモ", 260: "メガラグラージ",
-      282: "メガサーナイト", 306: "メガボスゴドラ", 359: "メガアブソル", 384: "メガレックウザ",
-      445: "メガガブリアス", 448: "メガルカリオ", 475: "メガエルレイド"
-    };
-
-    // PokéAPI呼び出しゼロ化用の静的タイプ相性表
     const TYPE_CHART = {
       normal:   { double: [], half: ["rock", "steel"], zero: ["ghost"] },
       fire:     { double: ["grass", "ice", "bug", "steel"], half: ["fire", "water", "rock", "dragon"], zero: [] },
@@ -837,15 +815,12 @@
       turn: 1,
       phase: "enemy_spawning",
       guaranteedLegendTurns: new Set(),
-      enemyMegaTurn: 3,
-      enemyMegaUsed: false,
       enemies: [null, null, null],
       players: [null, null, null],
       selectedEnemyIdx: null,
       selectedPlayerIdx: null,
       attackedThisTurn: false,
       ballSpunThisTurn: false,
-      megaUsedThisBattle: false,
       caught: [],
       pokemonIndex: [],
       pokemonById: new Map(),
@@ -1029,15 +1004,14 @@
 
       const isShiny = forceShiny || (Math.random() < SHINY_RATE);
       const maxHp = Math.max(50, Math.round((base.hp || 70) * 2.2 * powerBoost));
-      const moves = Array.isArray(base.moves) && base.moves.length
-        ? base.moves.map((m) => ({ ...m }))
-        : [{ jpName: "はかいこうせん", power: 150, type: base.types?.[0] || "normal", tag: "高威力わざ" }];
+      const types = [...(base.types || ["normal"])];
+      const moves = sanitizeMoves(base.moves, types);
 
       return {
         uid: `${base.id}-${Math.random().toString(36).slice(2, 7)}`,
         id: base.id,
         name: base.ja,
-        types: [...(base.types || ["normal"])],
+        types,
         maxHp,
         hp: maxHp,
         atk: Math.round((base.atk || 70) * powerBoost),
@@ -1046,11 +1020,9 @@
         normalSprite: base.sprite || "",
         shinySprite: base.shinySprite || base.sprite || "",
         moveOptions: moves,
-        megaData: base.mega || null,
         tierLabel,
         isLegendary,
         isShiny,
-        isMega: false,
         fainted: false
       };
     }
@@ -1156,7 +1128,7 @@
       sel.innerHTML = "";
       const p = state.players[state.selectedPlayerIdx];
       const e = state.enemies[state.selectedEnemyIdx];
-      const moves = p?.moveOptions || [{ jpName: "はかいこうせん", power: 150, type: "normal", tag: "高威力わざ" }];
+      const moves = p?.moveOptions || sanitizeMoves([], p?.types || ["normal"]);
 
       moves.slice(0, 4).forEach((m, idx) => {
         let effTag = "";
@@ -1191,55 +1163,6 @@
       hint.style.color = mult >= 2 ? "#4ade80" : mult < 1 ? "#fca5a5" : "#fde047";
     }
 
-    function applyMega(poke, isEnemy) {
-      if (!poke || !poke.megaData) return false;
-      const m = poke.megaData;
-      poke.name = MEGA_LABELS[poke.id] || `メガ${poke.name}`;
-      poke.types = [...(m.types || poke.types)];
-      poke.sprite = poke.isShiny ? (m.shinySprite || m.sprite || poke.sprite) : (m.sprite || poke.sprite);
-      if (Array.isArray(m.moves) && m.moves.length) poke.moveOptions = m.moves.map((x) => ({ ...x }));
-      poke.atk = Math.round(poke.atk * 1.32);
-      poke.speed = Math.round(poke.speed * 1.12);
-      poke.tierLabel = isEnemy ? "相手メガ" : "メガシンカ";
-      poke.isMega = true;
-      return true;
-    }
-
-    function handleMegaEvolution() {
-      if (state.megaUsedThisBattle) return;
-      const poke = state.players[state.selectedPlayerIdx];
-      if (!poke || poke.fainted) return;
-      if (!applyMega(poke, false)) {
-        alert(`${poke.name} はメガシンカ未対応です。`);
-        return;
-      }
-      state.megaUsedThisBattle = true;
-      triggerLegendaryEffect();
-      const msg = `${poke.name} にメガシンカしました。`;
-      setMessage(`✨ ${msg}`);
-      addLog(`✨ ${msg}`);
-      speakJapanese(msg);
-      renderGrids();
-      populateMoveSelect();
-      refreshMatchupAndButtons();
-    }
-
-    async function tryEnemyMegaEvolution() {
-      if (state.enemyMegaUsed || state.turn < state.enemyMegaTurn) return;
-      const idx = state.enemies.findIndex((e) => e && !e.fainted && Boolean(e.megaData));
-      if (idx < 0) return;
-      const poke = state.enemies[idx];
-      applyMega(poke, true);
-      state.enemyMegaUsed = true;
-      triggerLegendaryEffect();
-      const msg = `相手の ${poke.name} がメガシンカしました。`;
-      setMessage(`🔥 ${msg}`);
-      addLog(`🔥 ${msg}`);
-      speakJapanese(msg);
-      renderGrids();
-      await sleep(1200);
-    }
-
     function showShinyBanner(poke) {
       if (!poke.isShiny) return;
       const pill = $("cryPill");
@@ -1255,7 +1178,6 @@
         "poke-card",
         poke.isLegendary ? "legendary-card" : "",
         poke.isShiny ? "shiny-card" : "",
-        poke.isMega ? "mega-active" : "",
         poke.fainted ? "fainted" : ""
       ].filter(Boolean).join(" ");
 
@@ -1275,8 +1197,8 @@
 
       const hpPct = Math.max(0, Math.min(100, (poke.hp / poke.maxHp) * 100));
       const hpColor = hpPct > 50 ? "#22c55e" : hpPct > 25 ? "#facc15" : "#ef4444";
-      const tierClass = poke.isMega ? "mega" : poke.isShiny ? "shiny" : poke.isLegendary ? "legend" : "";
-      const tierText = poke.isShiny && !poke.isMega ? `✨${poke.tierLabel}` : poke.tierLabel;
+      const tierClass = poke.isShiny ? "shiny" : poke.isLegendary ? "legend" : "";
+      const tierText = poke.isShiny ? `✨${poke.tierLabel}` : poke.tierLabel;
       const typeBadges = poke.types.map((t) => `<span class="type-badge" style="background:${TYPE_COLORS[t] || "#64748b"}">${TYPE_JP[t] || t}</span>`).join("");
 
       card.innerHTML = `
@@ -1334,9 +1256,6 @@
         effBox.className = "effectiveness-box eff-normal";
       }
 
-      const canMega = !state.megaUsedThisBattle && state.phase === "battle" && selP && !selP.fainted && Boolean(selP.megaData);
-      $("megaBtn").disabled = !canMega;
-      $("megaBtn").textContent = state.megaUsedThisBattle ? "✨ メガシンカ使用済み" : "✨ メガシンカ（残り1回）";
       $("attackBtn").disabled = !(state.phase === "battle" && selE && selP && !selP.fainted && !state.attackedThisTurn);
       $("ballRouletteBtn").disabled = !(state.phase === "battle" && state.attackedThisTurn && !state.ballSpunThisTurn);
       $("nextTurnBtn").disabled = !(state.phase === "turn_end" && state.turn < MAX_TURNS);
@@ -1491,9 +1410,7 @@
       if (!playerPoke || !enemyPoke) return;
 
       $("attackBtn").disabled = true;
-      $("megaBtn").disabled = true;
       state.attackedThisTurn = true;
-      await tryEnemyMegaEvolution();
 
       const chosenPlayerMove = playerPoke.moveOptions[Number($("moveSelect").value) || 0] || playerPoke.moveOptions[0];
       const bonusCandidates = [
@@ -1514,7 +1431,9 @@
         $("activeRouletteTitle").textContent = `⚔️ ${turnActor.poke.name} 攻撃ルーレット`;
         const rolled = await spinRouletteAnimation($("activeRouletteDisplay"), bonusCandidates, 750);
 
-        const move = turnActor.actor === "player" ? chosenPlayerMove : (turnActor.poke.moveOptions[0] || { jpName: "はかいこうせん", power: 150, type: "normal" });
+        const move = turnActor.actor === "player"
+          ? chosenPlayerMove
+          : (turnActor.poke.moveOptions[0] || sanitizeMoves([], turnActor.poke.types)[0]);
         const actorCard = $(`${turnActor.actor}-card-${turnActor.idx}`);
         if (actorCard) actorCard.classList.add("attacking-now");
         showMoveCutin(turnActor.actor === "player" ? `自分 ${turnActor.poke.name}` : `相手 ${turnActor.poke.name}`, `${move.jpName}（${rolled.label}）`);
@@ -1664,8 +1583,6 @@
       renderLifetimeCaught();
       const turns = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
       state.guaranteedLegendTurns = new Set([turns[0], turns[1]]);
-      state.enemyMegaTurn = Math.floor(Math.random() * MAX_TURNS) + 1;
-      state.enemyMegaUsed = false;
       state.turn = 1;
       state.enemies = [null, null, null];
       state.players = [null, null, null];
@@ -1673,7 +1590,6 @@
       state.selectedPlayerIdx = null;
       state.attackedThisTurn = false;
       state.ballSpunThisTurn = false;
-      state.megaUsedThisBattle = false;
       state.caught = [];
       $("finalCaughtShowcase").classList.remove("show");
       $("caughtList").innerHTML = "";
@@ -1701,7 +1617,6 @@
     $("moveSelect").addEventListener("change", updateSelectedMoveHint);
     $("resetLifetimeCaughtBtn").addEventListener("click", resetLifetimeCaught);
     $("summonTeamBtn").addEventListener("click", summonPlayerTeam);
-    $("megaBtn").addEventListener("click", handleMegaEvolution);
     $("attackBtn").addEventListener("click", handleAttackPhase);
     $("ballRouletteBtn").addEventListener("click", handleBallRoulette);
     $("nextTurnBtn").addEventListener("click", handleNextTurn);
