@@ -735,7 +735,7 @@
 
     function sanitizeMoves(rawMoves, types = ["normal"]) {
       const filtered = (Array.isArray(rawMoves) ? rawMoves : [])
-        .filter((m) => m && m.jpName && m.jpName !== "はかいこうせん")
+        .filter((m) => m && m.jpName)
         .map((m) => ({ ...m }));
 
       const seen = new Set(filtered.map((m) => m.jpName));
