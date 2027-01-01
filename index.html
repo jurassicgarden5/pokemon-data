@@ -1255,6 +1255,110 @@
       return audioCtx;
     }
 
+    // 攻撃を放つ時の効果音（「シュッ！／ズバッ！」）
+    function playAttackLaunchSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.19);
+    }
+
+    // 攻撃を受けた時の効果音（効果抜群＝派手 / 普通・今一つ＝普通の被弾音）
+    function playHitSound(mult = 1) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (mult >= 2) {
+        // 効果抜群！重低音ドン＋ノイズバースト＋派手な高音インパクト
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = "sawtooth";
+        subOsc.frequency.setValueAtTime(180, now);
+        subOsc.frequency.exponentialRampToValueAtTime(42, now + 0.34);
+        subGain.gain.setValueAtTime(0.28, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        subOsc.connect(subGain);
+        subGain.connect(ctx.destination);
+        subOsc.start(now);
+        subOsc.stop(now + 0.38);
+
+        // 高音の派手な響き
+        const ringOsc = ctx.createOscillator();
+        const ringGain = ctx.createGain();
+        ringOsc.type = "square";
+        ringOsc.frequency.setValueAtTime(880, now + 0.02);
+        ringOsc.frequency.exponentialRampToValueAtTime(220, now + 0.28);
+        ringGain.gain.setValueAtTime(0.12, now + 0.02);
+        ringGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        ringOsc.connect(ringGain);
+        ringGain.connect(ctx.destination);
+        ringOsc.start(now + 0.02);
+        ringOsc.stop(now + 0.32);
+
+        // ホワイトノイズで炸裂感を追加
+        const bufferSize = Math.floor(ctx.sampleRate * 0.28);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1100, now);
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.22, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+      } else {
+        // 普通 / いまひとつ：普通に食らう打撃音
+        const isNotVery = mult < 1;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isNotVery ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(isNotVery ? 160 : 210, now);
+        osc.frequency.exponentialRampToValueAtTime(isNotVery ? 70 : 60, now + (isNotVery ? 0.14 : 0.18));
+        gain.gain.setValueAtTime(isNotVery ? 0.16 : 0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (isNotVery ? 0.16 : 0.2));
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+
+        const bufferSize = Math.floor(ctx.sampleRate * 0.1);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(isNotVery ? 0.08 : 0.13, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        noise.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+      }
+    }
+
     function playWobbleTick(stepIndex) {
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -1538,7 +1642,9 @@
           addLog(`【色違い出現！(1/50)】${poke.name} が現れました。`);
           showShinyBanner(poke);
         }
-        if (i < 2) await sleep(1000);
+        // 登場演出に少しだけ時間をかける
+        if (i < 2) await sleep(1700);
+        else await sleep(700);
       }
 
       state.selectedEnemyIdx = 0;
@@ -1583,7 +1689,9 @@
             addLog(`【色違い味方】${built[i].name} が登場。`);
             showShinyBanner(built[i]);
           }
-          if (i < 2) await sleep(900);
+          // 自分のポケモンの登場にも少しだけ時間をかける
+          if (i < 2) await sleep(1600);
+          else await sleep(700);
         }
 
         state.selectedPlayerIdx = 0;
@@ -1674,13 +1782,16 @@
         const actorCard = $(`${turnActor.actor}-card-${turnActor.idx}`);
         if (actorCard) actorCard.classList.add("attacking-now");
         showMoveCutin(turnActor.actor === "player" ? `自分 ${turnActor.poke.name}` : `相手 ${turnActor.poke.name}`, `${move.jpName}（${rolled.label}）`);
+        playAttackLaunchSound();
         await sleep(950);
 
         if (turnActor.actor === "player") {
+          let maxMult = 1;
           for (let i = 0; i < state.enemies.length; i++) {
             const target = state.enemies[i];
             if (!target) continue;
             const mult = getTypeEffectiveness([move.type], target.types);
+            if (mult > maxMult) maxMult = mult;
             const isCritical = Math.random() < (1 / 16);
             const rawDmg = Math.max(8, Math.round((move.power * 0.45 + playerPoke.atk * 0.35 + rolled.val) * (mult === 0 ? 0.1 : mult) * 0.65 * (isCritical ? 1.5 : 1)));
             target.hp = Math.max(0, target.hp - rawDmg);
@@ -1689,6 +1800,7 @@
             updateHpGaugeSmoothly(target, "enemy", i);
             addLog(`${playerPoke.name} の「${move.jpName}」(${mult}x)${isCritical ? " 急所に当たった！" : ""} が ${target.name} に ${rawDmg} ダメージ。`);
           }
+          playHitSound(maxMult);
         } else {
           const target = enemyTarget;
           const i = enemyTargetIdx;
@@ -1699,6 +1811,7 @@
             target.hp = Math.max(0, target.hp - rawDmg);
             if (target.hp === 0) target.fainted = true;
             triggerMoveEffect("player", i, move.type, rawDmg);
+            playHitSound(mult);
             updateHpGaugeSmoothly(target, "player", i);
             addLog(`${turnActor.poke.name} の「${move.jpName}」(${mult}x) → ${target.name} に ${rawDmg} ダメージ。${mult >= 2 ? "弱点を突かれた！" : ""}${isCritical ? " 急所に当たった！" : ""}`);
           }
