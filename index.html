@@ -35,7 +35,7 @@
       padding: 14px 18px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .start-overlay {
@@ -466,19 +466,18 @@
     }
 
     .team-input-box {
-      background: var(--panel);
-      border: 1px solid #475569;
-      border-radius: 12px;
-      padding: 9px 12px 12px;
-      margin-bottom: 8px;
+      position: relative;
+      z-index: 20;
     }
     .team-input-row-single {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: nowrap;
-      overflow-x: auto;
+      overflow: visible;
       padding-bottom: 3px;
+      position: relative;
+      z-index: 20;
     }
     .team-input-label {
       font-weight: bold;
@@ -487,10 +486,7 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .team-input-row-single .autocomplete-wrap {
-      flex: 1 1 0;
-      min-width: 120px;
-    }
+    
     .team-input-row-single input[type="text"] {
       padding: 6px 8px;
       font-size: 0.8rem;
@@ -514,6 +510,19 @@
       color: #fff;
       font-size: 0.9rem;
     }
+    .team-input-box {
+  position: relative;
+  z-index: 20;
+  }
+  
+  .autocomplete-wrap {
+    position: relative;
+    z-index: 30;
+  }
+  
+  .autocomplete-menu {
+    z-index: 500;
+  }
     .autocomplete-menu {
       position: absolute;
       left: 0;
