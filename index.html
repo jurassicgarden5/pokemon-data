@@ -581,7 +581,12 @@
 
   <script>
     const bgm = document.getElementById("bgm");
-    bgm.volume = 0.3; // 音量30%
+    bgm.volume = 0.1; // 音量10%
+
+    // 再生準備ができたら5秒地点に移動
+    bgm.addEventListener("loadedmetadata", () => {
+        bgm.currentTime = 5;
+    });
 
     // ブラウザの自動再生制限に対応
     document.addEventListener("click", () => {
