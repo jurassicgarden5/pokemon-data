@@ -376,13 +376,14 @@
     .hp-bar-fill { height: 100%; width: 100%; background: #22c55e; transition: width 1.6s ease-out, background-color 0.6s ease; }
     .meta-stats { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-top: 3px; }
 
-    /* コントロールパネル（1行化） */
+    /* コントロールパネル（1行化・下切れ防止） */
     .control-panel {
       background: rgba(30, 41, 59, 0.8);
       border: 1px solid #475569;
       border-radius: 14px;
-      padding: 8px 12px;
+      padding: 8px 12px 11px;
       margin-bottom: 8px;
+      overflow: visible;
     }
     .top-controls-row {
       display: flex;
@@ -391,6 +392,7 @@
       gap: 8px;
       flex-wrap: nowrap;
       overflow-x: auto;
+      padding-bottom: 4px;
     }
     .effectiveness-box {
       padding: 5px 10px;
@@ -425,17 +427,21 @@
       border-radius: 8px;
       padding: 5px 8px;
       font-size: 0.8rem;
+      line-height: 1.25;
     }
     .action-btns {
       display: flex;
       gap: 6px;
       flex-shrink: 0;
       align-items: center;
+      padding-bottom: 3px;
     }
     .action-btns button {
-      padding: 6px 12px;
+      padding: 6px 13px;
       font-size: 0.8rem;
+      line-height: 1.25;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .active-roulette-box {
@@ -463,11 +469,40 @@
       background: var(--panel);
       border: 1px solid #475569;
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 12px 12px;
       margin-bottom: 8px;
     }
-    .input-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
-    @media (max-width: 760px) { .input-row { grid-template-columns: 1fr; } }
+    .team-input-row-single {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 3px;
+    }
+    .team-input-label {
+      font-weight: bold;
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .team-input-row-single .autocomplete-wrap {
+      flex: 1 1 0;
+      min-width: 120px;
+    }
+    .team-input-row-single input[type="text"] {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+    .team-input-row-single button {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .autocomplete-wrap { position: relative; }
     input[type="text"] {
@@ -736,6 +771,7 @@
       box-shadow: 0 3px 0 #b4dceb;
       color: #174b76;
     }
+    .team-input-label { color: #14517d; }
     .autocomplete-menu { background: #fff; border: 2px solid #35b6e5; box-shadow: 0 12px 28px rgba(20,83,130,.2); }
     .autocomplete-item { color: #174b76; border-bottom: 1px solid #e0f2fa; }
     .autocomplete-item:hover { background: #e4f8ff; color: #087fc5; }
@@ -787,19 +823,21 @@
       .sprite-stage { height: 56px; }
       .sprite-stage img { max-height: 50px; max-width: 50px; }
       .hp-label, .meta-stats { font-size: 0.62rem; }
-      .control-panel { padding: 6px 8px; }
-      .top-controls-row { flex-wrap: wrap; gap: 5px; }
+      .control-panel { padding: 6px 8px 10px; }
+      .top-controls-row { flex-wrap: wrap; gap: 6px; overflow-x: visible; }
       .effectiveness-box { font-size: 0.72rem; padding: 4px 7px; }
       .move-inline { min-width: 140px; }
       .move-inline select { min-width: 0; width: 100%; font-size: 0.74rem; padding: 4px 6px; }
-      .action-btns { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-      .action-btns button { width: 100%; padding: 5px 4px; font-size: 0.7rem; }
+      .action-btns { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding-bottom: 4px; }
+      .action-btns button { width: 100%; padding: 6px 4px; font-size: 0.7rem; line-height: 1.25; }
       input[type="text"] { padding: 6px 8px; font-size: 0.8rem; }
       .move-cutin { min-width: 0; max-width: 92vw; padding: 8px 12px; }
       .move-cutin .move-title { font-size: 1rem; }
-      #openDexBtn { width: auto; padding: 5px 10px; font-size: 0.72rem; }
-      #summonTeamBtn { padding: 7px 10px; font-size: 0.78rem; }
-      .team-input-box { padding: 8px 10px; }
+      .team-input-box { padding: 8px 10px 11px; }
+      .team-input-row-single { gap: 5px; padding-bottom: 4px; }
+      .team-input-label { font-size: 0.72rem; }
+      .team-input-row-single .autocomplete-wrap { min-width: 96px; flex: 0 0 96px; }
+      .team-input-row-single button { padding: 6px 9px; font-size: 0.7rem; }
       .start-card { padding: 18px 14px; }
       .start-card h2 { font-size: 1.2rem; }
       .start-btn { max-width: 220px; padding: 9px 18px; font-size: 0.9rem; }
@@ -915,13 +953,8 @@
     </div>
 
     <div id="teamInputSection" class="team-input-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-          <span style="font-weight:bold; color:#7dd3fc; font-size:0.88rem;">自分のポケモン3体</span>
-        </div>
-        <button id="openDexBtn" type="button" class="ghost">呼び出せるポケモン一覧</button>
-      </div>
-      <div class="input-row">
+      <div class="team-input-row-single">
+        <span class="team-input-label">自分のポケモン</span>
         <div class="autocomplete-wrap">
           <input id="pInput1" type="text" placeholder="1体目（例: ミュウツー）" value="ミュウツー" autocomplete="off" />
           <div id="acMenu1" class="autocomplete-menu"></div>
@@ -934,8 +967,9 @@
           <input id="pInput3" type="text" placeholder="3体目（例: リザードン）" value="リザードン" autocomplete="off" />
           <div id="acMenu3" class="autocomplete-menu"></div>
         </div>
+        <button id="openDexBtn" type="button" class="ghost">呼び出せるポケモン一覧</button>
+        <button id="summonTeamBtn" class="gold">出現させる</button>
       </div>
-      <button id="summonTeamBtn" class="gold">3体を出現させる</button>
     </div>
 
     <div class="team-input-box" style="margin-bottom:8px;">
@@ -1339,7 +1373,6 @@
       return buf;
     }
 
-    /* 色違い出現時のキラキラアルペジオ音 */
     function playShinyAppearSound(delayOffset = 0) {
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -1367,13 +1400,11 @@
       });
     }
 
-    /* 伝説級出現時の重厚ファンファーレ音 */
     function playLegendaryAppearSound() {
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
 
-      // 重低音インパクト
       const bass = ctx.createOscillator();
       const bassGain = ctx.createGain();
       bass.type = "sawtooth";
@@ -1387,13 +1418,12 @@
       bass.start(now);
       bass.stop(now + 0.78);
 
-      // ファンファーレブラス風メロディ
       const fanfare = [
-        { freq: 392.0, t: 0.05, dur: 0.14 },  // G4
-        { freq: 523.25, t: 0.19, dur: 0.14 }, // C5
-        { freq: 659.25, t: 0.33, dur: 0.14 }, // E5
-        { freq: 783.99, t: 0.47, dur: 0.55 }, // G5
-        { freq: 1046.5, t: 0.47, dur: 0.55 }  // C6（ハモリ）
+        { freq: 392.0, t: 0.05, dur: 0.14 },
+        { freq: 523.25, t: 0.19, dur: 0.14 },
+        { freq: 659.25, t: 0.33, dur: 0.14 },
+        { freq: 783.99, t: 0.47, dur: 0.55 },
+        { freq: 1046.5, t: 0.47, dur: 0.55 }
       ];
       fanfare.forEach((n) => {
         const osc = ctx.createOscillator();
@@ -2009,12 +2039,14 @@
           turnActor.actor === "player" ? `自分 ${turnActor.poke.name}${shinyMark(turnActor.poke)}` : `相手 ${turnActor.poke.name}${shinyMark(turnActor.poke)}`,
           `${move.jpName}（${rolled.label}）`
         );
+        // 攻撃タイプ別SE（相手・味方共通）
         playAttackLaunchSound(move.type);
 
         await sleep(650);
         if (actorCard) actorCard.classList.remove("attacking-now");
-        await sleep(550);
+        await sleep(220);
 
+        // 攻撃の後に被弾モーション＆被弾SE
         if (turnActor.actor === "player") {
           let maxMult = 1;
           for (let i = 0; i < state.enemies.length; i++) {
