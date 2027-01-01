@@ -990,6 +990,10 @@
     <div class="start-card">
       <h2>ポケモンフレンダ風</h2>
       <p>ゲームスタートを押すとBGMと鳴き声が有効になり、1ターン目の相手ポケモンが登場します。</p>
+      <div>
+        <label><input type="checkbox" id="bgmStartToggle" checked> BGM</label>
+        <label><input type="checkbox" id="effectStartToggle" checked> 効果音</label>
+      </div>
       <button id="gameStartBtn" class="gold start-btn">ゲームスタート</button>
     </div>
   </div>
@@ -1031,8 +1035,8 @@
       </div>
       <div class="status-badges">
         <span id="turnBadge" class="badge turn">ターン 1 / 5</span>
-        <label><input id="voiceToggle" type="checkbox" checked />音声</label>
-        <label><input id="cryToggle" type="checkbox" checked />鳴き声</label>
+        <label><input id="bgmToggle" type="checkbox" checked />BGM</label>
+        <label><input id="effectToggle" type="checkbox" checked />効果音</label>
         <button id="restartBtn" class="red">最初から</button>
       </div>
     </div>
@@ -1453,8 +1457,36 @@
     let audioCtx = null;
     let pokemonCryAudio = null;
     let pendingPokemonCryId = null;
+    
+    let bgmEnabled = true;
+    let effectEnabled = true;
+
+    function syncAudioSettings(isStart) {
+      const bgm = $(isStart ? "bgmStartToggle" : "bgmToggle");
+      const effect = $(isStart ? "effectStartToggle" : "effectToggle");
+    
+      bgmEnabled = bgm.checked;
+      effectEnabled = effect.checked;
+    
+      $("bgmToggle").checked = bgmEnabled;
+      $("bgmStartToggle").checked = bgmEnabled;
+      $("effectToggle").checked = effectEnabled;
+      $("effectStartToggle").checked = effectEnabled;
+    
+      if (bgmEnabled) {
+        startBgmPlayback();
+      } else {
+        $("bgm").pause();
+      }
+    
+      if (!effectEnabled && pokemonCryAudio) {
+        pokemonCryAudio.pause();
+        pendingPokemonCryId = null;
+      }
+    }   
 
     async function startBgmPlayback() {
+      if (!bgmEnabled) return;
       const bgmEl = $("bgm");
       if (!bgmEl) return;
       bgmEl.volume = 0.05;
@@ -1467,7 +1499,7 @@
     }
 
     async function playPokemonCry(id) {
-      if (!$("cryToggle")?.checked) return;
+      if (!effectEnabled) return;
       const pokemonId = Number(id);
       if (!Number.isInteger(pokemonId) || pokemonId < 1) return;
       if (!pokemonCryAudio) {
@@ -1493,6 +1525,7 @@
     });
 
     function getAudioCtx() {
+      if (!effectEnabled) return null;
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
@@ -1800,16 +1833,6 @@
       });
     }
 
-    function speakJapanese(text) {
-      if (!$("voiceToggle")?.checked || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text.replace(/[!！]+/g, "。"));
-        utter.lang = "ja-JP";
-        utter.rate = 0.96;
-        window.speechSynthesis.speak(utter);
-      } catch {}
-    }
 
     function addLog(msg) {
       const div = document.createElement("div");
@@ -2299,7 +2322,6 @@
         state.caught.push(targetPoke);
         recordLifetimeCaught(targetPoke);
         addLog(`${chosenBall.label} で ${targetPoke.name}${shinyMark(targetPoke)} を捕獲。`);
-        speakJapanese(`${targetPoke.name} を捕まえました。`);
 
         const chip = document.createElement("span");
         chip.className = `caught-chip ${targetPoke.isShiny ? "shiny-chip" : ""}`;
@@ -2330,7 +2352,6 @@
         ? state.caught.map((p) => `<div class="final-caught-card"><img src="${p.sprite}" alt="${p.name}" /><div><strong>${p.name}${shinyMark(p)}</strong></div></div>`).join("")
         : `<div style="color:#cbd5e1;">今回は捕獲できませんでした。</div>`;
       const names = state.caught.map((p) => p.name).join("、");
-      speakJapanese(names ? `今日捕まえたポケモンはこれだ。${names}` : "今日捕まえたポケモンはこれだ。今回は捕獲なしでした。");
     }
 
     async function handleNextTurn() {
@@ -2370,9 +2391,16 @@
     setupAutocomplete("pInput1", "acMenu1");
     setupAutocomplete("pInput2", "acMenu2");
     setupAutocomplete("pInput3", "acMenu3");
+    $("bgmStartToggle").addEventListener("change", () => syncAudioSettings(true));
+    $("effectStartToggle").addEventListener("change", () => syncAudioSettings(true));
+    $("bgmToggle").addEventListener("change", () => syncAudioSettings(false));
+    $("effectToggle").addEventListener("change", () => syncAudioSettings(false));
+
+    
 
     $("gameStartBtn").addEventListener("click", async () => {
       $("gameStartBtn").disabled = true;
+      syncAudioSettings(true);
       getAudioCtx();
       await startBgmPlayback();
       $("startOverlay").classList.add("hidden");
