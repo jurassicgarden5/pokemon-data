@@ -1492,8 +1492,23 @@
 
       const targetIdx = state.ballTargetIdx ?? state.enemyAttackerIdx ?? 0, targetPoke = state.enemies[targetIdx];
       const lostHpRatio = targetPoke ? (1 - targetPoke.hp / targetPoke.maxHp) : 0;
-      const caughtNow = await playBallCaptureSequence(chosenBall.key, chosenBall.label, targetPoke, Math.min(0.96, chosenBall.baseRate * (0.55 + lostHpRatio * 0.95)));
-
+      const legendaryRate = targetPoke?.isLegendary ? 0.8 : 1.0;
+      
+      const captureRate = chosenBall.key === "master"
+        ? 1.0
+        : Math.min(
+            0.96,
+            chosenBall.baseRate * (0.55 + lostHpRatio * 0.95) * legendaryRate
+          );
+      
+      const caughtNow = await playBallCaptureSequence(
+        chosenBall.key,
+        chosenBall.label,
+        targetPoke,
+        captureRate
+      );
+      
+      
       if (caughtNow && targetPoke) {
         state.caught.push(targetPoke); recordLifetimeCaught(targetPoke); addLog(`${chosenBall.label} で ${targetPoke.name}${shinyMark(targetPoke)} を捕獲。`);
         const chip = document.createElement("span"); chip.className = `caught-chip ${targetPoke.isShiny ? "shiny-chip" : ""}`; chip.textContent = `${targetPoke.name}${shinyMark(targetPoke)}`;
