@@ -843,6 +843,47 @@
       .start-btn { max-width: 220px; padding: 9px 18px; font-size: 0.9rem; }
       .modal-filters input, .modal-filters select { min-width: 0 !important; width: 100%; }
     }
+
+    /* 自分のポケモン入力欄：スマホ最適化 */
+    @media (max-width: 600px) {
+    
+      #teamInputSection {
+        padding: 10px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+    
+      #teamInputSection .input-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+    
+      #teamInputSection .autocomplete-wrap {
+        width: 100%;
+        min-width: 0;
+      }
+    
+      #teamInputSection input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 44px;
+      }
+    
+      #summonTeamBtn {
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        margin-top: 8px;
+        box-sizing: border-box;
+      }
+    
+      #openDexBtn {
+        width: 100%;
+        min-height: 42px;
+      }
+    }
   </style>
 </head>
 <body>
