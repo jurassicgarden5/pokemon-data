@@ -1082,7 +1082,7 @@
         <div class="action-btns">
           <button id="attackBtn" class="gold" disabled>攻撃</button>
           <button id="ballRouletteBtn" disabled>ボールルーレット</button>
-          <button id="nextTurnBtn" class="gold" disabled>▶ 次のターンへ</button>
+          <button id="nextTurnBtn" class="gold" disabled　style="display:none;">▶ 次のターンへ</button>
         </div>
       </div>
 
@@ -1850,7 +1850,11 @@
       const palette = {
         poke: { top: "#ef4444", bottom: "#f8fafc", mark: "" },
         great: { top: "#2563eb", bottom: "#f8fafc", mark: "" },
-        ultra: { top: "#1e293b", bottom: "#1e293b", mark: "" },
+        ultra: {
+          top: "#facc15",
+          bottom: "#1e293b",
+          mark: `<path d="M 22 17 L 38 35 L 50 23 L 62 35 L 78 17 L 70 10 L 50 26 L 30 10 Z" fill="#1e293b"/>`
+        }, 
         master: { top: "#7e22ce", bottom: "#6b21a8", mark: `<text x="50" y="34" text-anchor="middle" fill="#facc15" font-size="20" font-weight="900">M</text>` }
       };
       const p = palette[ballKey] || palette.poke;
@@ -2337,10 +2341,15 @@
       if (state.turn >= MAX_TURNS) {
         state.phase = "finished";
         showFinalCaughtShowcase();
+        updateStatusBadges();
+        refreshMatchupAndButtons();
       } else {
-        state.phase = "turn_end";
-        setMessage(`ターン${state.turn}終了。「次のターンへ」を押してください。`);
+        setMessage(`ターン${state.turn}終了！次のターンへ進みます。`);
+        await sleep(1200);
+        await handleNextTurn();
+        return;
       }
+      
       updateStatusBadges();
       refreshMatchupAndButtons();
     }
