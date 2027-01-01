@@ -569,6 +569,25 @@
       .action-btns { width: 100%; }
       .action-btns button { width: 100%; }
     }
+
+    /* ボールがポケモンに当たる演出 */
+    .ball-svg-wrap.ball-hit {
+      animation: ballHit 0.65s ease-in-out forwards;
+    }
+    
+    @keyframes ballHit {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      45% {
+        transform: translateY(-35px) scale(1.15);
+      }
+      100% {
+        transform: translateY(0) scale(0.55);
+      }
+    }
+
+    
   </style>
 </head>
 <body>
@@ -1461,17 +1480,68 @@
     }
 
     async function playBallCaptureSequence(ballKey, ballName, targetPoke, catchRate) {
-      const overlay = $("ballStageOverlay"), wrap = $("ballSvgWrap"), caption = $("ballCaption");
-      overlay.classList.add("active"); wrap.innerHTML = renderBallSvg(ballKey, 92); wrap.className = "ball-svg-wrap throw-in";
-      caption.textContent = `${ballName} を投げた！`; await sleep(700);
+      const overlay = $("ballStageOverlay");
+      const wrap = $("ballSvgWrap");
+      const caption = $("ballCaption");
+    
+      overlay.classList.add("active");
+    
+      // ボールを投げる
+      wrap.innerHTML = renderBallSvg(ballKey, 92);
+      wrap.className = "ball-svg-wrap throw-in";
+      caption.textContent = `${ballName} を投げた！`;
+    
+      await sleep(850);
+    
+      // ポケモンがボールに吸い込まれる演出
+      wrap.className = "ball-svg-wrap";
+      void wrap.offsetWidth;
+      wrap.classList.add("ball-hit");
+    
+      caption.textContent = `${targetPoke.name}${shinyMark(targetPoke)} に命中！`;
+    
+      await sleep(650);
+    
+      // 3回揺れる
       for (let i = 0; i < 3; i++) {
-        wrap.className = "ball-svg-wrap"; void wrap.offsetWidth; wrap.classList.add("wobble-3");
-        caption.textContent = `コロコロ… ${i + 1}回目…`; playWobbleTick(i); await sleep(700);
+        wrap.className = "ball-svg-wrap";
+        void wrap.offsetWidth;
+        wrap.classList.add("wobble-3");
+    
+        caption.textContent = `コロコロ… ${i + 1}回目…`;
+    
+        playWobbleTick(i);
+        await sleep(750);
       }
+    
+      // 捕獲判定
       const success = ballKey === "master" || Math.random() < catchRate;
-      if (success) { wrap.className = "ball-svg-wrap"; void wrap.offsetWidth; wrap.classList.add("captured-lock"); caption.textContent = `カチャッ！ ${targetPoke.name}${shinyMark(targetPoke)} が ${ballName} に入った！`; playCaptureFanfare(true); await sleep(1050); }
-      else { wrap.className = "ball-svg-wrap"; void wrap.offsetWidth; wrap.classList.add("escape-pop"); caption.textContent = `パカッ！ ${targetPoke.name}${shinyMark(targetPoke)} は飛び出してしまった！`; playCaptureFanfare(false); await sleep(900); }
-      overlay.classList.remove("active"); return success;
+    
+      if (success) {
+        wrap.className = "ball-svg-wrap";
+        void wrap.offsetWidth;
+        wrap.classList.add("captured-lock");
+    
+        caption.textContent =
+          `カチャッ！ ${targetPoke.name}${shinyMark(targetPoke)} を捕まえた！`;
+    
+        playCaptureFanfare(true);
+        await sleep(1200);
+    
+      } else {
+        wrap.className = "ball-svg-wrap";
+        void wrap.offsetWidth;
+        wrap.classList.add("escape-pop");
+    
+        caption.textContent =
+          `パカッ！ ${targetPoke.name}${shinyMark(targetPoke)} は飛び出してしまった！`;
+    
+        playCaptureFanfare(false);
+        await sleep(1000);
+      }
+    
+      overlay.classList.remove("active");
+      return success;
     }
 
     async function handleBallRoulette() {
