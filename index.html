@@ -148,7 +148,6 @@
       border: 1px solid #475569;
     }
     .title-group h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
-    .title-group small { color: var(--muted); font-size: 0.78rem; }
 
     .status-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .badge {
@@ -160,7 +159,6 @@
       border: 1px solid #64748b;
     }
     .badge.turn { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; border: none; }
-    .badge.index-ok { background: rgba(34, 197, 94, 0.18); border-color: #22c55e; color: #bbf7d0; }
 
     .banner-box {
       background: linear-gradient(90deg, #1e293b, #0f172a, #1e293b);
@@ -554,91 +552,26 @@
     .dex-item img { width: 52px; height: 52px; object-fit: contain; }
 
     /* ===== スマホ向けレスポンシブ対応 ===== */
-@media (max-width: 600px) {
-  body {
-    padding: 6px;
-  }
-
-  .game-container {
-    padding: 10px;
-    border-radius: 12px;
-  }
-
-  /* タイトル・ステータスを縦積みにしやすくする */
-  .top-bar {
-    padding: 8px 10px;
-  }
-  .title-group h1 {
-    font-size: 1rem;
-  }
-
-  /* ポケモン3体並びをスマホでは見やすく（必要なら2列や1列にも変更可） */
-  .compact-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .poke-card {
-    padding: 5px;
-  }
-  .poke-name {
-    font-size: 0.72rem;
-  }
-  .poke-tier {
-    display: none; /* 狭い画面ではバッジを隠して名前を優先 */
-  }
-  .sprite-stage {
-    height: 62px;
-  }
-  .sprite-stage img {
-    max-height: 56px;
-    max-width: 56px;
-  }
-
-  /* はみ出しの原因になっている min-width を解除 */
-  select,
-  .move-cutin {
-    min-width: 0;
-    width: 100%;
-  }
-  .move-cutin {
-    max-width: 92vw;
-    padding: 10px 14px;
-  }
-  .move-cutin .move-title {
-    font-size: 1.1rem;
-  }
-
-  /* ボタン類を押しやすく横幅いっぱいに近づける */
-  .top-controls-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .top-controls-row > div:last-child {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-  button {
-    width: 100%;
-    padding: 10px 12px;
-  }
-
-  /* 技選択バーを縦並びに */
-  .move-selector-bar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  /* 図鑑モーダルの検索欄を全幅に */
-  .modal-filters input,
-  .modal-filters select {
-    min-width: 0 !important;
-    width: 100%;
-  }
-}
-
-
-    
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .game-container { padding: 10px; border-radius: 12px; }
+      .top-bar { padding: 8px 10px; }
+      .title-group h1 { font-size: 1rem; }
+      .compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .poke-card { padding: 5px; }
+      .poke-name { font-size: 0.72rem; }
+      .poke-tier { display: none; }
+      .sprite-stage { height: 62px; }
+      .sprite-stage img { max-height: 56px; max-width: 56px; }
+      select, .move-cutin { min-width: 0; width: 100%; }
+      .move-cutin { max-width: 92vw; padding: 10px 14px; }
+      .move-cutin .move-title { font-size: 1.1rem; }
+      .top-controls-row { flex-direction: column; align-items: stretch; }
+      .top-controls-row > div:last-child { display: grid; grid-template-columns: 1fr; gap: 6px; }
+      button { width: 100%; padding: 10px 12px; }
+      .move-selector-bar { flex-direction: column; align-items: stretch; }
+      .modal-filters input, .modal-filters select { min-width: 0 !important; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -675,16 +608,14 @@
   <div class="game-container">
     <div class="top-bar">
       <div class="title-group">
-        <h1>⚡ ポケモンフレンダ風 バトル＆ゲット</h1>
+        <h1>⚡ ポケモンフレンダ風</h1>
       </div>
       <div class="status-badges">
-        <span id="indexStatusBadge" class="badge">図鑑JSON: 読込中...</span>
         <span id="turnBadge" class="badge turn">ターン 1 / 5</span>
-        <span id="phaseBadge" class="badge">フェーズ: 敵出現中</span>
         <label style="font-size:0.8rem; display:flex; align-items:center; gap:4px; cursor:pointer;">
-          <input id="voiceToggle" type="checkbox" checked /> 音声読み上げ
+          <input id="voiceToggle" type="checkbox" checked /> 音声
         </label>
-        <button id="restartBtn" class="red">最初から遊ぶ</button>
+        <button id="restartBtn" class="red">最初から</button>
       </div>
     </div>
 
@@ -704,7 +635,7 @@
     <div class="close-battlefield">
       <div>
         <div class="team-col-header">
-          <span>👾 相手ポケモン（3体・色違い1/50）</span>
+          <span>👾 相手ポケモン（3体）</span>
           <span id="enemySelectInfo" style="color:#fca5a5;">対象: なし</span>
         </div>
         <div id="enemyGrid" class="compact-grid"></div>
@@ -913,7 +844,7 @@
     const $ = (id) => document.getElementById(id);
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const randomFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const hiraganaToKatakana = (s) => s.replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+    const hiraganaToKatakana = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
     function getTypeEffectiveness(attackerTypes, defenderTypes) {
       let mult = 1;
@@ -1001,8 +932,6 @@
         state.pokemonById.set(Number(item.id), item);
         if (item.ja) state.katakanaToId.set(item.ja.trim(), Number(item.id));
       }
-      $("indexStatusBadge").textContent = `図鑑JSON: ${data.length}体（通信0）`;
-      $("indexStatusBadge").classList.add("index-ok");
       populateDexTypeFilter();
       renderDexModal();
     }
@@ -1178,12 +1107,6 @@
 
     function updateStatusBadges() {
       $("turnBadge").textContent = `ターン ${Math.min(state.turn, MAX_TURNS)} / ${MAX_TURNS}`;
-      const names = {
-        enemy_spawning: "敵出現中", player_input: "味方3体入力待ち",
-        battle: "バトル中", ball_roulette: "ボールルーレット中",
-        turn_end: "ターン終了", finished: "全5ターン終了"
-      };
-      $("phaseBadge").textContent = `フェーズ: ${names[state.phase] || state.phase}`;
     }
 
     function renderBallSvg(ballKey) {
@@ -1432,13 +1355,12 @@
         alert("3体すべてのポケモン名を入力してください。");
         return;
       }
-      const forceShiny = $("forceShinyToggle").checked;
 
       try {
         const built = inputs.map((raw) => {
           const id = resolveQueryFromIndex(raw);
           if (!id) throw new Error(`「${raw}」は図鑑に見つかりませんでした。予測変換または一覧から選択してください。`);
-          return buildPokemonFromIndex(id, { tierLabel: "味方", powerBoost: 1.05, forceShiny });
+          return buildPokemonFromIndex(id, { tierLabel: "味方", powerBoost: 1.05, forceShiny: false });
         });
 
         $("summonTeamBtn").disabled = true;
@@ -1458,7 +1380,7 @@
 
         state.selectedPlayerIdx = 0;
         state.phase = "battle";
-        setMessage("3体が揃いました。技を選んで「攻撃ルーレット＆攻撃！」を押してください。");
+        setMessage("3体が揃いました。技を選んで「攻撃」を押してください。");
       } catch (err) {
         alert(err.message || "召喚に失敗しました。");
       }
@@ -1552,7 +1474,7 @@
       }
 
       $("activeRouletteBox").classList.remove("visible");
-      setMessage("攻撃終了。「ボールルーレットへ」を押してください。");
+      setMessage("攻撃終了。「ボールルーレット」を押してください。");
       refreshMatchupAndButtons();
     }
 
