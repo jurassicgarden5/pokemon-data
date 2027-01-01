@@ -572,6 +572,158 @@
       .move-selector-bar { flex-direction: column; align-items: stretch; }
       .modal-filters input, .modal-filters select { min-width: 0 !important; width: 100%; }
     }
+
+
+    /* ===== フレンダ風ビジュアルテーマ（表示のみ変更・ゲーム処理は変更しない） ===== */
+    :root {
+      --panel: #ffffff;
+      --panel-light: #e8f7ff;
+      --accent: #ffcf32;
+      --text: #17345a;
+      --muted: #52718f;
+    }
+    body {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255,255,255,.9) 0 5px, transparent 6px),
+        radial-gradient(circle at 88% 22%, rgba(255,255,255,.7) 0 7px, transparent 8px),
+        radial-gradient(circle at 78% 82%, rgba(255,255,255,.65) 0 5px, transparent 6px),
+        linear-gradient(145deg, #67dcff 0%, #a5edff 34%, #ffe5a2 70%, #ffb9d4 100%);
+      background-attachment: fixed;
+      color: var(--text);
+    }
+    .game-container {
+      max-width: 1200px;
+      background: linear-gradient(160deg, rgba(255,255,255,.98), rgba(232,249,255,.98));
+      border: 5px solid #fff;
+      border-radius: 28px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 0 #39a9d6, 0 18px 45px rgba(20,83,130,.28);
+    }
+    .top-bar {
+      background: linear-gradient(100deg, #087fc5, #16b8df 55%, #4bd6e7);
+      border: 3px solid #fff;
+      border-radius: 18px;
+      box-shadow: 0 5px 0 #08669f;
+    }
+    .title-group h1 { color: #fff36b; text-shadow: 0 2px 0 #07558b, 0 3px 8px rgba(0,0,0,.25); }
+    .badge { background: #fff; color: #14517d; border: 2px solid #b8edff; }
+    .badge.turn { background: linear-gradient(135deg, #ff8d36, #ff4e79); color: #fff; border: 2px solid #fff; }
+    .banner-box {
+      background: linear-gradient(90deg, #fff7c7, #fff, #e8faff);
+      color: #174b76;
+      border: 3px solid #ffcf32;
+      border-radius: 16px;
+      box-shadow: 0 3px 0 #e7a82b;
+    }
+    .cry-pill { background: linear-gradient(90deg, #ffeb55, #ff9d36); color: #713c00; }
+    .close-battlefield {
+      background: linear-gradient(135deg, #e2f8ff, #fff4d5);
+      border: 3px solid #fff;
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 2px #b7eaff, 0 4px 0 #a8d9eb;
+    }
+    .team-col-header { color: #14517d; }
+    .poke-card {
+      background: linear-gradient(160deg, #fff, #eaf8ff);
+      color: #173b61;
+      border: 3px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 3px 0 #9ccfe5, inset 0 0 0 1px #b9e9fb;
+    }
+    .poke-card.legendary-card {
+      background: linear-gradient(145deg, #fff5b8, #ffe2a5 55%, #fff);
+      border-color: #ffcf32;
+      box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(255,174,38,.55);
+    }
+    .poke-card.shiny-card {
+      background: linear-gradient(145deg, #e5ffff, #d7f1ff 55%, #fff);
+      border-color: #36c9e8;
+      box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(54,201,232,.55);
+    }
+    .poke-card.selected-enemy { border-color: #ff6b73; box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255,75,90,.5); }
+    .poke-card.selected-player { border-color: #28a9ef; box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(40,169,239,.5); }
+    .poke-card.attacking-now { border-color: #ffbd2e; box-shadow: 0 0 0 2px #fff, 0 0 22px rgba(255,189,46,.8); }
+    .poke-name { color: #164d79; }
+    .poke-tier { background: #e6f5ff; color: #245578; border: 1px solid #9bd8f2; }
+    .poke-tier.legend { background: #ffcf32; color: #684500; }
+    .poke-tier.shiny { background: #5de0ed; color: #064d69; }
+    .sprite-stage {
+      background: radial-gradient(ellipse, rgba(255,255,255,.98), rgba(176,235,255,.45) 68%, transparent 100%);
+      border: 1px solid #d5f2ff;
+      border-radius: 12px;
+    }
+    .hp-label { color: #245578; }
+    .hp-bar-bg { background: #d8e8ef; border: 1px solid #9fc7d8; }
+    .meta-stats { color: #52718f; }
+    .control-panel {
+      background: linear-gradient(120deg, #fff, #e8f8ff);
+      border: 3px solid #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 0 #a8d9eb;
+      color: #174b76;
+    }
+    .effectiveness-box { background: #fff; border: 2px solid #acd9ec; color: #174b76; }
+    .eff-super { color: #087c46; border-color: #31c77a; background: #e1ffed; }
+    .eff-notvery { color: #bd3545; border-color: #ff8790; background: #fff0f1; }
+    .eff-none { color: #60758a; border-color: #b7cbd8; }
+    .eff-normal { color: #174b76; }
+    .move-selector-bar { border-top: 2px dashed #a9d9ed; }
+    select, input[type="text"] {
+      background: #fff;
+      color: #174b76;
+      border: 2px solid #9bd8f2;
+      border-radius: 12px;
+    }
+    select:focus, input[type="text"]:focus { outline: 3px solid rgba(43,178,226,.22); border-color: #25a9df; }
+    .active-roulette-box {
+      background: linear-gradient(135deg, #fff8d5, #fff);
+      border: 3px solid #ffbf35;
+      color: #754900;
+      box-shadow: 0 4px 0 #e7a82b;
+    }
+    .roulette-display { background: #fff; border: 2px solid #ffd66b; color: #bd5b18; }
+    .team-input-box {
+      background: linear-gradient(135deg, #fff, #effaff);
+      border: 2px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 3px 0 #b4dceb;
+      color: #174b76;
+    }
+    .autocomplete-menu { background: #fff; border: 2px solid #35b6e5; box-shadow: 0 12px 28px rgba(20,83,130,.2); }
+    .autocomplete-item { color: #174b76; border-bottom: 1px solid #e0f2fa; }
+    .autocomplete-item:hover { background: #e4f8ff; color: #087fc5; }
+    button {
+      background: linear-gradient(180deg, #39c8ef, #078acb);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 9px 17px;
+      box-shadow: 0 3px 0 #08669f;
+      text-shadow: 0 1px 1px rgba(0,0,0,.15);
+    }
+    button.gold { background: linear-gradient(180deg, #ffe96b, #ffad26); color: #704000; box-shadow: 0 3px 0 #d88718; text-shadow: none; }
+    button.red { background: linear-gradient(180deg, #ff8a8a, #ef465d); color: #fff; box-shadow: 0 3px 0 #bd3045; }
+    button.ghost { background: linear-gradient(180deg, #fff, #e2f6ff); color: #12618f; border: 2px solid #9bd8f2; box-shadow: 0 3px 0 #a8d9eb; text-shadow: none; }
+    button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #08669f; }
+    .final-caught-showcase { background: linear-gradient(135deg, #fff7cf, #e8faff); border: 3px solid #ffcf32; color: #174b76; }
+    .final-caught-card { background: #fff; border: 2px solid #78d99b; border-radius: 14px; color: #174b76; box-shadow: 0 3px 0 #b9e8c8; }
+    .caught-chip { background: #e4ffed; border: 1px solid #67cb8d; color: #17683a; }
+    .caught-chip.shiny-chip { background: #e2fbff; border-color: #48c9df; color: #12627a; }
+    .log-box { background: #f3fbff; border: 2px solid #c4e9f7; color: #315c79; }
+    .modal-backdrop { background: rgba(13,66,103,.65); }
+    .modal-panel { background: linear-gradient(145deg, #fff, #eaf9ff); border: 4px solid #fff; border-radius: 22px; box-shadow: 0 8px 0 #168fc4, 0 18px 45px rgba(0,0,0,.25); color: #174b76; }
+    .dex-item { background: #fff; border: 2px solid #c6eaf7; border-radius: 14px; color: #174b76; }
+    .dex-item:hover { border-color: #ffbd35; background: #fff9e6; }
+    .move-cutin { background: linear-gradient(100deg, #087fc5, #16b8df, #087fc5); border: 4px solid #fff36b; border-radius: 20px; box-shadow: 0 8px 0 #07558b, 0 12px 40px rgba(0,0,0,.35); }
+    .move-cutin .actor-label { color: #d9f7ff; }
+    .move-cutin .move-title { color: #fff36b; text-shadow: 0 2px 0 #07558b; }
+    .ball-caption { background: #fff; border: 3px solid #ffcf32; color: #9b5700; box-shadow: 0 4px 0 rgba(160,100,0,.25); }
+    @media (max-width: 600px) {
+      .game-container { border-width: 3px; border-radius: 20px; }
+      .close-battlefield { padding: 8px; }
+      .poke-card { border-width: 2px; }
+    }
+
   </style>
 </head>
 <body>
