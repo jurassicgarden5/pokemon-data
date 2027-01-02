@@ -372,6 +372,20 @@
       box-shadow: inset 0 0 0 2px #b7eaff, 0 4px 0 #a8d9eb;
       transition: background 0.5s ease;
     }
+          /* 背景画像の表示設定 */
+      .close-battlefield {
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+      }
+      
+      /* スマートフォン */
+      @media (max-width: 900px) {
+        .close-battlefield {
+          background-size: cover;
+          background-position: center center;
+        }
+      }
     
         /* オリジナル背景画像 */
     .close-battlefield {
@@ -824,6 +838,32 @@
       "bg-grass": "./fields/grassland.jpg",
       "bg-snow": "./fields/snowfield.jpg"
     };
+    // ポケモンのタイプと背景の対応
+    const TYPE_TO_FIELD = {
+      ground: "bg-desert",
+      rock: "bg-desert",
+      fighting: "bg-desert",
+    
+      water: "bg-water",
+      electric: "bg-water",
+    
+      fire: "bg-volcano",
+      dragon: "bg-volcano",
+      steel: "bg-volcano",
+    
+      grass: "bg-jungle",
+      bug: "bg-jungle",
+      poison: "bg-jungle",
+    
+      normal: "bg-grass",
+      flying: "bg-grass",
+      fairy: "bg-grass",
+    
+      ice: "bg-snow",
+      psychic: "bg-snow",
+      ghost: "bg-snow",
+      dark: "bg-snow"
+    };
     
     const FALLBACK_MOVE_POOL = [
       { jpName: "かえんほうしゃ", power: 90, type: "fire" },
@@ -938,36 +978,63 @@
     const hiraganaToKatakana = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
     const shinyMark = (poke) => poke?.isShiny ? "★" : "";
 
-    function applyRandomBattleField() {
-      const field = randomFrom(BATTLE_FIELDS);
+    // 最強ポケモンのタイプから背景を決定
+    async function applyBattleFieldForEnemies(enemies) {
+    
+      const validEnemies = enemies.filter(Boolean);
+      if (!validEnemies.length) return;
+    
+      // HP・攻撃・素早さの合計で最強を判定
+      const strongest = validEnemies.reduce((best, poke) => {
+        const score = poke.maxHp + poke.atk + poke.speed;
+        const bestScore = best.maxHp + best.atk + best.speed;
+    
+        return score > bestScore ? poke : best;
+      });
+    
+      // タイプの先頭（メインタイプ）を優先
+      const mainType = (strongest.types || ["normal"])
+        .find(type => TYPE_TO_FIELD[type]) || "normal";
+    
+      const fieldKey = TYPE_TO_FIELD[mainType] || "bg-grass";
+    
+      const field = BATTLE_FIELDS.find(f => f.key === fieldKey)
+        || BATTLE_FIELDS.find(f => f.key === "bg-grass");
     
       state.field = field;
     
       const bf = $("battlefield");
     
-      bf.classList.remove(...BATTLE_FIELDS.map((f) => f.key));
+      bf.classList.remove(...BATTLE_FIELDS.map(f => f.key));
       bf.classList.add(field.key);
     
-      // 背景画像を読み込む
+      // 画像を読み込む
       const imagePath = FIELD_BACKGROUND_IMAGES[field.key];
     
-      if (imagePath) {
+      // 以前の背景画像を解除
+      bf.style.backgroundImage = "";
+    
+      if (!imagePath) return;
+    
+      // 新しい背景画像の読み込み完了を待つ
+      await new Promise(resolve => {
+    
         const img = new Image();
     
         img.onload = () => {
-          // 読み込み完了後に背景を変更
-          bf.style.backgroundImage =
-            `url("${imagePath}")`;
+          bf.style.backgroundImage = `url("${imagePath}")`;
+          resolve();
         };
     
         img.onerror = () => {
-          console.warn("フィールド画像の読み込みに失敗:", imagePath);
-          bf.style.backgroundImage = "";
+          console.warn("背景画像の読み込みに失敗:", imagePath);
+          resolve();
         };
     
         img.src = imagePath;
-      }
+      });
     }
+    
 
     function assignEnergeticBonusForTurn(turnNum) {
       state.energeticPlayerIdx = null;
@@ -1389,36 +1456,142 @@
       if (dmg && typeof dmgVal === "number") { dmg.textContent = `-${dmgVal}`; dmg.classList.add("show"); setTimeout(() => dmg.classList.remove("show"), 1450); }
     }
 
+
     async function spawnEnemiesForTurn(turnNum) {
-      state.phase = "enemy_spawning"; state.attackedThisTurn = false; state.ballSpunThisTurn = false;
-      applyRandomBattleField();
+    
+      state.phase = "enemy_spawning";
+      state.attackedThisTurn = false;
+      state.ballSpunThisTurn = false;
+    
       assignEnergeticBonusForTurn(turnNum);
       updateStatusBadges();
-
+    
       const replaceIndices = [];
+    
       for (let i = 0; i < 3; i++) {
         const poke = state.enemies[i];
-        if (turnNum === 1 || !poke || state.ballTargetIdx === i || poke.fainted) replaceIndices.push(i);
+    
+        if (
+          turnNum === 1 ||
+          !poke ||
+          state.ballTargetIdx === i ||
+          poke.fainted
+        ) {
+          replaceIndices.push(i);
+        }
       }
-      const mustIncludeLegend = state.guaranteedLegendTurns.has(turnNum);
-      const legendSlot = (mustIncludeLegend && replaceIndices.length > 0) ? randomFrom(replaceIndices) : -1;
-      if (turnNum === 1) { state.enemies = [null, null, null]; renderGrids(); }
-
+    
+      const mustIncludeLegend =
+        state.guaranteedLegendTurns.has(turnNum);
+    
+      const legendSlot =
+        (mustIncludeLegend && replaceIndices.length > 0)
+          ? randomFrom(replaceIndices)
+          : -1;
+    
+      if (turnNum === 1) {
+        state.enemies = [null, null, null];
+        renderGrids();
+      }
+    
+      // =====================================
+      // ① 3匹を先に内部生成する
+      // =====================================
+    
+      const plannedEnemies = [...state.enemies];
+      const newEnemies = [];
+    
       for (let k = 0; k < replaceIndices.length; k++) {
-        const i = replaceIndices[k], isGuaranteedLegend = i === legendSlot;
-        const id = isGuaranteedLegend ? randomFrom(LEGENDARY_IDS) : (Math.floor(Math.random() * MAX_POKEDEX_ID) + 1);
-        const isLeg = isGuaranteedLegend || LEGENDARY_ID_SET.has(id);
-        const poke = buildPokemonFromIndex(id, { tierLabel: isLeg ? "伝説級" : "ランダム", powerBoost: isLeg ? 1.35 : 1.0, isLegendary: isLeg });
-        state.enemies[i] = poke; renderGrids(); playPokemonCry(poke.id); triggerSpecialAppearEffects(poke);
-        await sleep(k < replaceIndices.length - 1 ? 1400 : 600);
+    
+        const i = replaceIndices[k];
+        const isGuaranteedLegend = i === legendSlot;
+    
+        const id = isGuaranteedLegend
+          ? randomFrom(LEGENDARY_IDS)
+          : Math.floor(Math.random() * MAX_POKEDEX_ID) + 1;
+    
+        const isLeg =
+          isGuaranteedLegend || LEGENDARY_ID_SET.has(id);
+    
+        const poke = buildPokemonFromIndex(id, {
+          tierLabel: isLeg ? "伝説級" : "ランダム",
+          powerBoost: isLeg ? 1.35 : 1.0,
+          isLegendary: isLeg
+        });
+    
+        plannedEnemies[i] = poke;
+    
+        newEnemies.push({
+          index: i,
+          pokemon: poke
+        });
       }
-
-      state.ballTargetIdx = null; state.enemyAttackerIdx = pickEnemyAttacker(); state.selectedEnemyIdx = state.enemyAttackerIdx;
+    
+      // =====================================
+      // ② 3匹の中で最強を判定して背景変更
+      // =====================================
+    
+      await applyBattleFieldForEnemies(plannedEnemies);
+    
+      // =====================================
+      // ③ 背景変更後にポケモンを順番に登場
+      // =====================================
+    
+      for (let k = 0; k < newEnemies.length; k++) {
+    
+        const item = newEnemies[k];
+        const i = item.index;
+        const poke = item.pokemon;
+    
+        state.enemies[i] = poke;
+    
+        renderGrids();
+    
+        playPokemonCry(poke.id);
+        triggerSpecialAppearEffects(poke);
+    
+        await sleep(
+          k < newEnemies.length - 1 ? 1400 : 600
+        );
+      }
+    
+      // =====================================
+      // ④ 既存のバトル開始処理
+      // =====================================
+    
+      state.ballTargetIdx = null;
+    
+      state.enemyAttackerIdx = pickEnemyAttacker();
+      state.selectedEnemyIdx = state.enemyAttackerIdx;
+    
       const atkPoke = state.enemies[state.enemyAttackerIdx];
-      if (turnNum === 1 && !state.players.some(Boolean)) { state.phase = "player_input"; setMessage("自分のポケモン3体を入力して出現させてください。"); }
-      else { state.phase = "battle"; setMessage(`ターン${turnNum}！相手の ${atkPoke ? atkPoke.name + shinyMark(atkPoke) : ""} が攻撃してくるぞ！`); }
-      updateStatusBadges(); renderGrids(); populateMoveSelect(); refreshMatchupAndButtons();
+    
+      if (turnNum === 1 && !state.players.some(Boolean)) {
+    
+        state.phase = "player_input";
+    
+        setMessage(
+          "自分のポケモン3体を入力して出現させてください。"
+        );
+    
+      } else {
+    
+        state.phase = "battle";
+    
+        setMessage(
+          `ターン${turnNum}！相手の ${
+            atkPoke ? atkPoke.name + shinyMark(atkPoke) : ""
+          } が攻撃してくるぞ！`
+        );
+    
+      }
+    
+      updateStatusBadges();
+      renderGrids();
+      populateMoveSelect();
+      refreshMatchupAndButtons();
     }
+    
 
     async function summonPlayerTeam() {
       getAudioCtx(); startBgmPlayback();
