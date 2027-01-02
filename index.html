@@ -1621,8 +1621,8 @@ async function tryLegendarySupportAttack() {
   img.src = support.sprite;
   img.alt = support.name;
   img.style.cssText = `
-    width:min(45vw,280px);
-    height:min(45vw,280px);
+    width:min(32vw,200px);
+    height:min(32vw,200px);
     object-fit:contain;
     filter:drop-shadow(0 0 25px #ffe66b);
     transform:scale(0.1);
@@ -1660,6 +1660,7 @@ async function tryLegendarySupportAttack() {
   battlefield.appendChild(supportStage);
 
   // 登場！
+  await sleep(1000);
   setMessage(`サポートが登場したぞ！ ${support.name}！`);
 
   playPokemonCry(support.id);
