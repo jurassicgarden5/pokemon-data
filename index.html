@@ -787,26 +787,63 @@
       dark: "bg-snow"
     };
 
-    // ぴぽや属性攻撃エフェクト（./effects/ に透過PNGスプライトシートを配置した場合に自動使用）
+    // ぴぽやコマ送りPNG設定（横1列10コマ・黒背景透過＆着色対応）
     const PIPOYA_ELEMENT_EFFECT_CONFIG = {
-      fire:     { src: "./effects/pipoya-fire.png",     cols: 5, rows: 1, color: "#ff6b35" },
-      water:    { src: "./effects/pipoya-water.png",    cols: 5, rows: 1, color: "#38bdf8" },
-      electric: { src: "./effects/pipoya-thunder.png",  cols: 5, rows: 1, color: "#facc15" },
-      grass:    { src: "./effects/pipoya-leaf.png",     cols: 5, rows: 1, color: "#4ade80" },
-      ice:      { src: "./effects/pipoya-ice.png",      cols: 5, rows: 1, color: "#bae6fd" },
-      fighting: { src: "./effects/pipoya-impact.png",   cols: 5, rows: 1, color: "#fb923c" },
-      poison:   { src: "./effects/pipoya-poison.png",   cols: 5, rows: 1, color: "#c084fc" },
-      ground:   { src: "./effects/pipoya-quake.png",    cols: 5, rows: 1, color: "#d97706" },
-      flying:   { src: "./effects/pipoya-wind.png",     cols: 5, rows: 1, color: "#a5f3fc" },
-      psychic:  { src: "./effects/pipoya-psy.png",      cols: 5, rows: 1, color: "#f472b6" },
-      bug:      { src: "./effects/pipoya-leaf.png",     cols: 5, rows: 1, color: "#a3e635" },
-      rock:     { src: "./effects/pipoya-quake.png",    cols: 5, rows: 1, color: "#a8a29e" },
-      ghost:    { src: "./effects/pipoya-dark.png",     cols: 5, rows: 1, color: "#9333ea" },
-      dragon:   { src: "./effects/pipoya-dragon.png",   cols: 5, rows: 1, color: "#818cf8" },
-      dark:     { src: "./effects/pipoya-dark.png",     cols: 5, rows: 1, color: "#475569" },
-      steel:    { src: "./effects/pipoya-slash.png",    cols: 5, rows: 1, color: "#cbd5e1" },
-      fairy:    { src: "./effects/pipoya-shine.png",    cols: 5, rows: 1, color: "#f9a8d4" },
-      normal:   { src: "./effects/pipoya-impact.png",   cols: 5, rows: 1, color: "#ffffff" }
+      fire: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#ff5a1f", blendMode: "lighter", keywords: ["かえん", "だいもんじ", "ブラスト", "フレア"] },
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#ff9d2e", blendMode: "lighter", keywords: ["ひのこ", "火"] }
+      ],
+      water: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#38bdf8", blendMode: "lighter" }
+      ],
+      electric: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 22, color: "#facc15", blendMode: "lighter" }
+      ],
+      grass: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#4ade80", blendMode: "lighter" }
+      ],
+      ice: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#bae6fd", blendMode: "lighter" }
+      ],
+      fighting: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 20, color: "#fb923c", blendMode: "lighter" }
+      ],
+      poison: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#c084fc", blendMode: "lighter" }
+      ],
+      ground: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#d97706", blendMode: "lighter" }
+      ],
+      flying: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#a5f3fc", blendMode: "lighter" }
+      ],
+      psychic: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#f472b6", blendMode: "lighter" }
+      ],
+      bug: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#a3e635", blendMode: "lighter" }
+      ],
+      rock: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#a8a29e", blendMode: "lighter" }
+      ],
+      ghost: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#9333ea", blendMode: "lighter" }
+      ],
+      dragon: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#818cf8", blendMode: "lighter" }
+      ],
+      dark: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#64748b", blendMode: "lighter" }
+      ],
+      steel: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 20, color: "#cbd5e1", blendMode: "lighter" }
+      ],
+      fairy: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#f9a8d4", blendMode: "lighter" }
+      ],
+      normal: [
+        { src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#ffffff", blendMode: "lighter" }
+      ]
     };
 
     const pipoyaSpriteCache = new Map();
@@ -820,6 +857,58 @@
       });
       pipoyaSpriteCache.set(src, promise);
       return promise;
+    }
+
+    const tintedSheetCache = new Map();
+    function getTintedEffectSheet(spriteImg, cfg) {
+      const key = `${cfg.src}|${cfg.color || "#ffffff"}`;
+      if (tintedSheetCache.has(key)) return tintedSheetCache.get(key);
+
+      const off = document.createElement("canvas");
+      off.width = spriteImg.width;
+      off.height = spriteImg.height;
+      const octx = off.getContext("2d");
+
+      octx.drawImage(spriteImg, 0, 0);
+
+      // 黒背景を輝度ベースでアルファ化（すでに透過PNGなら元アルファを維持）
+      const imgData = octx.getImageData(0, 0, off.width, off.height);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const maxRGB = Math.max(d[i], d[i + 1], d[i + 2]);
+        const lumaAlpha = Math.min(255, Math.max(0, ((maxRGB - 18) / 237) * 255));
+        d[i + 3] = Math.min(d[i + 3], lumaAlpha);
+      }
+      octx.putImageData(imgData, 0, 0);
+
+      // 属性カラーを乗算し、元の白芯を少し戻して立体感を維持
+      octx.globalCompositeOperation = "multiply";
+      octx.fillStyle = cfg.color || "#ffffff";
+      octx.fillRect(0, 0, off.width, off.height);
+
+      octx.globalCompositeOperation = "lighter";
+      octx.globalAlpha = 0.35;
+      octx.drawImage(spriteImg, 0, 0);
+
+      tintedSheetCache.set(key, off);
+      return off;
+    }
+
+    function pickPipoyaEffectConfig(moveObj) {
+      const moveType = moveObj?.type || "normal";
+      const moveName = (moveObj?.jpName || "").toLowerCase();
+      const raw = PIPOYA_ELEMENT_EFFECT_CONFIG[moveType] || PIPOYA_ELEMENT_EFFECT_CONFIG.normal;
+      const list = Array.isArray(raw) ? raw : [raw];
+
+      const matched = list.find(cfg =>
+        Array.isArray(cfg.keywords) && cfg.keywords.some(k => moveName.includes(k.toLowerCase()))
+      );
+      if (matched) return matched;
+
+      if ((moveObj?.power || 0) >= 100 && list.length > 1) {
+        return list[0];
+      }
+      return list[Math.floor(Math.random() * list.length)];
     }
 
     const FALLBACK_MOVE_POOL = [
@@ -1363,75 +1452,103 @@
       else if (poke.isShiny) { triggerLegendaryEffect(); playShinyAppearSound(0); showShinyBanner(poke); }
     }
 
-    async function playPipoyaElementCanvasEffect(canvas, moveType) {
+    async function playPipoyaElementCanvasEffect(canvas, moveOrType) {
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      const cfg = PIPOYA_ELEMENT_EFFECT_CONFIG[moveType] || PIPOYA_ELEMENT_EFFECT_CONFIG.normal;
+
+      const moveObj = typeof moveOrType === "string" ? { type: moveOrType } : (moveOrType || {});
+      const cfg = pickPipoyaEffectConfig(moveObj);
       const spriteImg = await loadPipoyaSprite(cfg.src);
 
       canvas.classList.add("playing");
-      const totalFrames = cfg.cols * cfg.rows;
-      const durationMs = 750;
-      const start = performance.now();
 
-      await new Promise((resolve) => {
-        const frame = (now) => {
-          const t = Math.min(1, (now - start) / durationMs);
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          if (spriteImg && spriteImg.width > 0) {
-            const frameW = spriteImg.width / cfg.cols;
-            const frameH = spriteImg.height / cfg.rows;
-            const idx = Math.min(totalFrames - 1, Math.floor(t * totalFrames));
-            const sx = (idx % cfg.cols) * frameW;
-            const sy = Math.floor(idx / cfg.cols) * frameH;
-            ctx.drawImage(spriteImg, sx, sy, frameW, frameH, 0, 0, canvas.width, canvas.height);
-          } else {
-            // ぴぽやPNG未配置時のフォールバック属性エフェクト
+      if (!spriteImg || spriteImg.width === 0) {
+        // ぴぽやPNG未配置時のフォールバック属性エフェクト
+        const durationMs = 700;
+        const start = performance.now();
+        await new Promise((resolve) => {
+          const frame = (now) => {
+            const t = Math.min(1, (now - start) / durationMs);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             const cx = canvas.width / 2;
             const cy = canvas.height / 2;
-            const radius = 14 + t * 56;
-            const alpha = Math.max(0, 1 - t);
+            const radius = 14 + t * 54;
             ctx.save();
-            ctx.globalAlpha = alpha;
+            ctx.globalAlpha = Math.max(0, 1 - t);
             const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, radius);
             grad.addColorStop(0, "#ffffff");
-            grad.addColorStop(0.45, cfg.color);
+            grad.addColorStop(0.45, cfg.color || "#ff6b35");
             grad.addColorStop(1, "rgba(255,255,255,0)");
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.fill();
-
-            ctx.strokeStyle = cfg.color;
-            ctx.lineWidth = 3;
-            for (let i = 0; i < 6; i++) {
-              const ang = (Math.PI * 2 * i) / 6 + t * 1.4;
-              ctx.beginPath();
-              ctx.moveTo(cx + Math.cos(ang) * (radius * 0.25), cy + Math.sin(ang) * (radius * 0.25));
-              ctx.lineTo(cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
-              ctx.stroke();
-            }
             ctx.restore();
-          }
+            if (t < 1) requestAnimationFrame(frame);
+            else {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              canvas.classList.remove("playing");
+              resolve();
+            }
+          };
+          requestAnimationFrame(frame);
+        });
+        return;
+      }
 
-          if (t < 1) requestAnimationFrame(frame);
-          else {
+      const cols = cfg.cols || 10;
+      const rows = cfg.rows || 1;
+      const totalFrames = cols * rows;
+      const frameW = spriteImg.width / cols;
+      const frameH = spriteImg.height / rows;
+      const frameIntervalMs = 1000 / (cfg.fps || 18);
+      const sheet = getTintedEffectSheet(spriteImg, cfg);
+
+      await new Promise((resolve) => {
+        let frameIdx = 0;
+        let lastTime = performance.now();
+
+        const step = (now) => {
+          if (now - lastTime >= frameIntervalMs) {
+            lastTime = now;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            canvas.classList.remove("playing");
-            resolve();
+
+            const sx = (frameIdx % cols) * frameW;
+            const sy = Math.floor(frameIdx / cols) * frameH;
+
+            ctx.save();
+            ctx.globalCompositeOperation = cfg.blendMode || "lighter";
+            const scale = Math.min(canvas.width / frameW, canvas.height / frameH) * 1.18;
+            const dw = frameW * scale;
+            const dh = frameH * scale;
+            const dx = (canvas.width - dw) / 2;
+            const dy = (canvas.height - dh) / 2;
+            ctx.drawImage(sheet, sx, sy, frameW, frameH, dx, dy, dw, dh);
+            ctx.restore();
+
+            frameIdx++;
+            if (frameIdx >= totalFrames) {
+              setTimeout(() => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                canvas.classList.remove("playing");
+                resolve();
+              }, frameIntervalMs);
+              return;
+            }
           }
+          requestAnimationFrame(step);
         };
-        requestAnimationFrame(frame);
+
+        requestAnimationFrame(step);
       });
     }
 
-    function triggerMoveEffect(side, idx, moveType, dmgVal) {
+    function triggerMoveEffect(side, idx, moveOrType, dmgVal) {
       const canvas = $(`fx-${side}-${idx}`);
       const card = $(`${side}-card-${idx}`);
       const dmg = $(`dmg-${side}-${idx}`);
-      playPipoyaElementCanvasEffect(canvas, moveType);
+      playPipoyaElementCanvasEffect(canvas, moveOrType);
       if (card) { card.classList.remove("hit"); void card.offsetWidth; card.classList.add("hit"); }
       if (dmg && typeof dmgVal === "number") { dmg.textContent = `-${dmgVal}`; dmg.classList.add("show"); setTimeout(() => dmg.classList.remove("show"), 1450); }
     }
@@ -1645,7 +1762,7 @@
       target.hp = Math.max(0, target.hp - damage);
       if (target.hp === 0) target.fainted = true;
 
-      triggerMoveEffect("enemy", targetIdx, chosenMove.type, damage);
+      triggerMoveEffect("enemy", targetIdx, chosenMove, damage);
       updateHpGaugeSmoothly(target, "enemy", targetIdx);
       playHitSound(effectiveness);
 
@@ -1751,7 +1868,7 @@
             const isCritical = Math.random() < (1 / 16);
             const rawDmg = Math.max(8, Math.round((move.power * 0.45 + playerPoke.atk * 0.35 + bonusVal) * (mult === 0 ? 0.1 : mult) * 0.65 * (isCritical ? 1.5 : 1)));
             target.hp = Math.max(0, target.hp - rawDmg); if (target.hp === 0) target.fainted = true;
-            triggerMoveEffect("enemy", i, move.type, rawDmg); updateHpGaugeSmoothly(target, "enemy", i);
+            triggerMoveEffect("enemy", i, move, rawDmg); updateHpGaugeSmoothly(target, "enemy", i);
           }
           playHitSound(maxMult);
           await tryLegendarySupportAttack();
@@ -1765,7 +1882,7 @@
             const isCritical = Math.random() < (1 / 16);
             const rawDmg = Math.max(6, Math.round((move.power * 0.35 + turnActor.poke.atk * 0.25) * (mult === 0 ? 0.1 : mult) * 0.55 * (isCritical ? 1.5 : 1)));
             target.hp = Math.max(0, target.hp - rawDmg); if (target.hp === 0) target.fainted = true;
-            triggerMoveEffect("player", i, move.type, rawDmg); updateHpGaugeSmoothly(target, "player", i);
+            triggerMoveEffect("player", i, move, rawDmg); updateHpGaugeSmoothly(target, "player", i);
           }
           if (hitAny) playHitSound(maxMult);
         }
