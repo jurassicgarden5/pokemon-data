@@ -1863,7 +1863,6 @@
       triggerAttackFlash();
       playPipoyaOverlayEffect(img, chosenMove);
       img.style.transition = "transform .35s ease-in, opacity .35s";
-      img.style.transform = "translate(35px,-65px) scale(1.3)";
       img.style.filter = "drop-shadow(0 0 40px #fff36b)";
       await sleep(620);
 
@@ -2048,8 +2047,8 @@
       if (targetImg) targetImg.classList.add("capture-absorb");
       wrap.style.transition = "none";
       wrap.className = "ball-svg-wrap ball-hit";
-      caption.textContent = `${targetPoke.name}${shinyMark(targetPoke)} に命中！`;
-      await sleep(650);
+      await sleep(550);
+
 
       for (let i = 0; i < 3; i++) {
         wrap.className = "ball-svg-wrap";
