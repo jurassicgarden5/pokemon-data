@@ -1525,7 +1525,125 @@
         btn.textContent = "おすすめ";
       }
     }
+// 累計捕獲した伝説ポケモンによるサポート追撃
+async function tryLegendarySupportAttack() {
+  if (state.legendSupportUsed) return;
+  if (state.turn !== state.legendSupportTurn) return;
 
+  // このターンで発動済みにする
+  state.legendSupportUsed = true;
+
+  // 累計捕獲一覧から伝説ポケモンだけを抽出
+  const legendaryList = loadLifetimeCaught().filter(
+    item => LEGENDARY_ID_SET.has(Number(item.id))
+  );
+
+  // 伝説ポケモンを捕獲していなければ何も起こらない
+  if (!legendaryList.length) return;
+
+  // サポートする伝説ポケモンをランダムに選択
+  const selected = randomFrom(legendaryList);
+
+  // 図鑑データから能力・技を取得
+  const support = buildPokemonFromIndex(Number(selected.id), {
+    powerBoost: 1.15,
+    isLegendary: true,
+    forceShiny: Boolean(selected.isShiny)
+  });
+
+  // 攻撃可能な相手を取得
+  const aliveEnemies = state.enemies
+    .map((poke, idx) => ({ poke, idx }))
+    .filter(item => item.poke && !item.poke.fainted);
+
+  if (!aliveEnemies.length) return;
+
+  // 可能なら現在の相手を優先
+  const currentTarget = aliveEnemies.find(
+    item => item.idx === state.enemyAttackerIdx
+  );
+
+  const targetData = currentTarget || randomFrom(aliveEnemies);
+  const target = targetData.poke;
+  const targetIdx = targetData.idx;
+
+  // 相手に最も有効な技を選ぶ
+  const moves = support.moveOptions || [];
+  let chosenMove = moves[0] || {
+    jpName: "伝説の一撃",
+    power: 100,
+    type: support.types[0] || "normal"
+  };
+
+  let bestScore = -1;
+
+  for (const move of moves) {
+    const mult = getTypeEffectiveness([move.type], target.types);
+    const score = mult * (move.power || 0);
+
+    if (score > bestScore) {
+      bestScore = score;
+      chosenMove = move;
+    }
+  }
+
+  const effectiveness = getTypeEffectiveness(
+    [chosenMove.type],
+    target.types
+  );
+
+  const damage = Math.max(
+    10,
+    Math.round(
+      (chosenMove.power * 0.55 + support.atk * 0.45) *
+      (effectiveness === 0 ? 0.1 : effectiveness) *
+      0.8
+    )
+  );
+
+  // 登場演出
+  setMessage(`伝説のポケモン ${support.name} がサポートに駆けつけた！`);
+  playPokemonCry(support.id);
+  triggerSpecialAppearEffects(support);
+
+  showMoveCutin(
+    `サポート！ ${support.name}${shinyMark(support)}`,
+    chosenMove.jpName
+  );
+
+  await sleep(1200);
+
+  // 追撃演出
+  triggerAttackFlash();
+  playAttackLaunchSound(chosenMove.type);
+
+  await sleep(700);
+
+  target.hp = Math.max(0, target.hp - damage);
+
+  if (target.hp === 0) {
+    target.fainted = true;
+  }
+
+  triggerMoveEffect(
+    "enemy",
+    targetIdx,
+    chosenMove.type,
+    damage
+  );
+
+  updateHpGaugeSmoothly(target, "enemy", targetIdx);
+  playHitSound(effectiveness);
+
+  setMessage(
+    `${support.name} のサポート追撃！ ${chosenMove.jpName}！ ${target.name} に ${damage} ダメージ！`
+  );
+
+  await sleep(1400);
+  hideMoveCutin();
+}
+
+    
     async function handleAttackPhase() {
       getAudioCtx(); startBgmPlayback();
       const pIdx = state.selectedPlayerIdx, eIdx = state.enemyAttackerIdx;
@@ -1616,6 +1734,8 @@
             triggerMoveEffect("enemy", i, move.type, rawDmg); updateHpGaugeSmoothly(target, "enemy", i);
           }
           playHitSound(maxMult);
+          // 自分の攻撃直後に伝説ポケモンが追撃
+          await tryLegendarySupportAttack();
         } else {
           let maxMult = 1, hitAny = false;
           for (let i = 0; i < state.players.length; i++) {
@@ -1765,6 +1885,9 @@
       const turns = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
       state.guaranteedLegendTurns = new Set([turns[0], turns[1]]);
       state.energeticTurn = Math.floor(Math.random() * MAX_TURNS) + 1;
+            // サポート発動ターンを1～5からランダムに決定
+      state.legendSupportTurn = Math.floor(Math.random() * MAX_TURNS) + 1;
+      state.legendSupportUsed = false;
       state.energeticPlayerIdx = null;
       state.lastAttackedPlayerIdx = null;
       state.turn = 1; state.enemies = [null, null, null]; state.players = [null, null, null];
