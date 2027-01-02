@@ -644,7 +644,7 @@
 </head>
 <body>
   <audio id="bgm" loop>
-    <source src="./city.ogg" type="audio/ogg">
+    <source src="./sounds/city.ogg" type="audio/ogg">
   </audio>
 
   <canvas id="globalMoveFxCanvas"></canvas>
@@ -1430,7 +1430,7 @@
       if (success) {
         if (!effectEnabled) return;
     
-        const sound = new Audio("./capture.ogg");
+        const sound = new Audio("./sounds/capture.ogg");
         sound.volume = 0.8;
     
         sound.play().catch(error => {
