@@ -1967,7 +1967,7 @@
         await playPipoyaOverlayEffect(actorCard, move);
         if (actorCard) actorCard.classList.remove("attacking-now");
         // 技エフェクト後、少し溜めてから食らうエフェクトへ
-        await sleep(340);
+        await sleep(500);
 
         if (turnActor.actor === "player") {
           let maxMult = 1;
