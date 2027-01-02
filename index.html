@@ -372,6 +372,32 @@
       box-shadow: inset 0 0 0 2px #b7eaff, 0 4px 0 #a8d9eb;
       transition: background 0.5s ease;
     }
+    
+        /* オリジナル背景画像 */
+    .close-battlefield {
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    
+    /* PC */
+    @media (min-width: 901px) {
+      .close-battlefield {
+        background-size: cover;
+        background-position: center center;
+      }
+    }
+    
+    /* スマートフォン・タブレット */
+    @media (max-width: 900px) {
+      .close-battlefield {
+        background-size: cover;
+        background-position: center center;
+        min-height: 300px;
+      }
+    }
+
+    
     .close-battlefield.bg-desert { background: radial-gradient(circle at 82% 18%, rgba(255, 244, 163, 0.85), transparent 24%), linear-gradient(180deg, #ff9e44 0%, #ffd07b 52%, #e6a853 53%, #c97f34 100%); }
     .close-battlefield.bg-water { background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55), transparent 32%), linear-gradient(180deg, #6be4ff 0%, #2ab5eb 52%, #1384c7 53%, #0b5d99 100%); }
     .close-battlefield.bg-volcano { background: radial-gradient(circle at 50% 15%, rgba(255, 120, 40, 0.5), transparent 40%), linear-gradient(180deg, #3c1e2e 0%, #7c2d12 52%, #451a03 53%, #ea580c 100%); }
@@ -789,6 +815,16 @@
       { key: "bg-snow", name: "雪原" }
     ];
 
+    // フィールド背景画像
+    const FIELD_BACKGROUND_IMAGES = {
+      "bg-desert": "./fields/desert.jpg",
+      "bg-water": "./fields/waterside.jpg",
+      "bg-volcano": "./fields/volcano.jpg",
+      "bg-jungle": "./fields/jungle.jpg",
+      "bg-grass": "./fields/grassland.jpg",
+      "bg-snow": "./fields/snowfield.jpg"
+    };
+    
     const FALLBACK_MOVE_POOL = [
       { jpName: "かえんほうしゃ", power: 90, type: "fire" },
       { jpName: "ハイドロポンプ", power: 110, type: "water" },
@@ -904,10 +940,33 @@
 
     function applyRandomBattleField() {
       const field = randomFrom(BATTLE_FIELDS);
+    
       state.field = field;
+    
       const bf = $("battlefield");
+    
       bf.classList.remove(...BATTLE_FIELDS.map((f) => f.key));
       bf.classList.add(field.key);
+    
+      // 背景画像を読み込む
+      const imagePath = FIELD_BACKGROUND_IMAGES[field.key];
+    
+      if (imagePath) {
+        const img = new Image();
+    
+        img.onload = () => {
+          // 読み込み完了後に背景を変更
+          bf.style.backgroundImage =
+            `url("${imagePath}")`;
+        };
+    
+        img.onerror = () => {
+          console.warn("フィールド画像の読み込みに失敗:", imagePath);
+          bf.style.backgroundImage = "";
+        };
+    
+        img.src = imagePath;
+      }
     }
 
     function assignEnergeticBonusForTurn(turnNum) {
