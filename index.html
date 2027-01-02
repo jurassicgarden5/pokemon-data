@@ -1425,12 +1425,41 @@
     }
 
     function playCaptureFanfare(success) {
-      const ctx = getAudioCtx(); if (!ctx) return;
-      (success ? [523.25, 659.25, 783.99, 1046.5] : [392.0, 329.63, 246.94]).forEach((freq, idx) => {
-        const now = ctx.currentTime + idx * 0.12, osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = success ? "sine" : "sawtooth"; osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-        osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.26);
+    
+      // 捕獲成功時はOGGファイルを再生
+      if (success) {
+        if (!effectEnabled) return;
+    
+        const sound = new Audio("./capture.ogg");
+        sound.volume = 0.8;
+    
+        sound.play().catch(error => {
+          console.log("捕獲成功音の再生に失敗:", error);
+        });
+    
+        return;
+      }
+    
+      // 捕獲失敗時は従来の電子音を再生
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+    
+      [392.0, 329.63, 246.94].forEach((freq, idx) => {
+        const now = ctx.currentTime + idx * 0.12;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+    
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, now);
+    
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+    
+        osc.start(now);
+        osc.stop(now + 0.26);
       });
     }
 
