@@ -643,9 +643,9 @@
   </style>
 </head>
 <body>
-  <audio id="bgm" loop>
-    <source src="./city.ogg" type="audio/ogg">
-  </audio>
+    <audio id="bgm" loop preload="auto">
+      <source src="./city.ogg" type="audio/ogg">
+    </audio>
 
   <canvas id="globalMoveFxCanvas"></canvas>
 
@@ -1243,8 +1243,17 @@
 
     async function startBgmPlayback() {
       if (!bgmEnabled) return;
-      const bgmEl = $("bgm"); if (!bgmEl) return; bgmEl.volume = 0.05;
-      try { if (bgmEl.readyState >= 1 && bgmEl.currentTime < 5) bgmEl.currentTime = 5; await bgmEl.play(); } catch {}
+    
+      const bgmEl = $("bgm");
+      if (!bgmEl) return;
+    
+      bgmEl.volume = 0.15;
+    
+      try {
+        await bgmEl.play();
+      } catch (error) {
+        console.warn("BGM再生エラー:", error);
+      }
     }
 
     async function playPokemonCry(id) {
@@ -2253,7 +2262,36 @@
     setupAutocomplete("pInput1", "acMenu1"); setupAutocomplete("pInput2", "acMenu2"); setupAutocomplete("pInput3", "acMenu3");
     $("bgmStartToggle").addEventListener("change", () => syncAudioSettings(true)); $("effectStartToggle").addEventListener("change", () => syncAudioSettings(true));
     $("bgmToggle").addEventListener("change", () => syncAudioSettings(false)); $("effectToggle").addEventListener("change", () => syncAudioSettings(false));
-    $("gameStartBtn").addEventListener("click", async () => { $("gameStartBtn").disabled = true; syncAudioSettings(true); getAudioCtx(); await startBgmPlayback(); $("startOverlay").classList.add("hidden"); await prepareGame({ autoSpawnFirstTurn: true }); });
+
+    $("gameStartBtn").addEventListener("click", async () => {
+      const btn = $("gameStartBtn");
+    
+      btn.disabled = true;
+    
+      try {
+        syncAudioSettings(true);
+        getAudioCtx();
+    
+        // BGMはゲーム開始を待たせない
+        if (bgmEnabled) {
+          startBgmPlayback();
+        }
+    
+        // 先にゲーム画面を開始
+        $("startOverlay").classList.add("hidden");
+    
+        await prepareGame({ autoSpawnFirstTurn: true });
+    
+      } catch (error) {
+        console.error("ゲーム開始エラー:", error);
+    
+        alert("ゲーム開始に失敗しました。\n" + error.message);
+    
+        $("startOverlay").classList.remove("hidden");
+        btn.disabled = false;
+      }
+    });
+    
     $("openDexBtn").addEventListener("click", () => { renderDexModal(); $("dexModal").classList.add("open"); });
     $("closeDexBtn").addEventListener("click", () => $("dexModal").classList.remove("open"));
     $("dexSearchInput").addEventListener("input", renderDexModal); $("dexTypeFilter").addEventListener("change", renderDexModal);
