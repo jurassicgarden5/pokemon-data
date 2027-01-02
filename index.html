@@ -98,7 +98,6 @@
       100% { opacity: 0; }
     }
 
-    /* ===== フレンダ風アーチルーレット ===== */
     .frenda-roulette-overlay {
       position: fixed;
       inset: 0;
@@ -206,7 +205,6 @@
       box-shadow: 0 0 0 3px #fff36b, 0 8px 18px rgba(255, 77, 77, 0.55);
     }
 
-    /* 攻撃UP数値の色分け（低い＝青、中＝橙、高い＝赤） */
     .arch-atk-badge {
       width: 72px;
       height: 72px;
@@ -236,7 +234,6 @@
       padding: 4px 20px;
     }
 
-    /* ボールゲット演出 */
     .ball-stage-overlay {
       position: fixed;
       inset: 0;
@@ -269,7 +266,6 @@
     }
     .ball-caption { background: #fff; border: 3px solid #ffcf32; color: #9b5700; font-weight: 800; padding: 7px 18px; border-radius: 999px; font-size: 1rem; box-shadow: 0 4px 0 rgba(160,100,0,.25); }
 
-    /* トップバー（青い帯・タイトルなし、ターン・BGM・効果音のみ） */
     .top-bar {
       display: flex;
       justify-content: flex-end;
@@ -284,7 +280,6 @@
     .badge.turn { background: linear-gradient(135deg, #ff8d36, #ff4e79); color: #fff; border: 1.5px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.12); }
     .status-badges label { font-size: 0.8rem; display: flex; align-items: center; gap: 4px; cursor: pointer; color: #17345a; font-weight: bold; }
 
-    /* バトルフィールド内のメッセージ帯 */
     .banner-box {
       background: linear-gradient(90deg, rgba(255,247,199,0.96), rgba(255,255,255,0.96), rgba(232,250,255,0.96));
       color: #174b76;
@@ -306,7 +301,6 @@
     .cry-pill { background: linear-gradient(90deg, #ffeb55, #ff9d36); color: #713c00; font-weight: 900; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; white-space: nowrap; display: none; }
     .cry-pill.show { display: inline-block; }
 
-    /* ランダム戦場背景 */
     .close-battlefield {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -355,7 +349,6 @@
     .poke-card.shiny-card { background: linear-gradient(145deg, #e5ffff, #d7f1ff 55%, #fff); border-color: #36c9e8; box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(54,201,232,.55); }
     .poke-card.selectable:hover { cursor: pointer; transform: translateY(-2px); border-color: var(--accent); }
 
-    /* 自分のポケモン：選択中 */
     .poke-card.selected-player {
       border: 4px solid #ff3b5c !important;
       box-shadow: 0 0 0 3px #fff, 0 0 22px rgba(255, 59, 92, 1) !important;
@@ -389,7 +382,6 @@
       border: 2px solid #fff; white-space: nowrap; z-index: 10;
     }
 
-    /* 元気ボーナス＆疲労アイコン（カード下部に配置） */
     .cond-icons-bottom {
       display: flex;
       justify-content: center;
@@ -408,7 +400,6 @@
     .cond-energetic { background: linear-gradient(135deg, #fde047, #f59e0b); color: #713c00; }
     .cond-tired { background: linear-gradient(135deg, #94a3b8, #475569); color: #fff; }
 
-    /* 攻撃モーション */
     .poke-card.attacking-now { border-color: #ffbd2e; box-shadow: 0 0 0 3px #fff, 0 0 30px rgba(255,189,46,.95); z-index: 6; }
     .poke-card.attacking-now .sprite-stage img { animation: lungeMotionSlow 1.45s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes lungeMotionSlow {
@@ -443,7 +434,6 @@
       78% { transform: translateX(10px) scale(1.02); filter: brightness(2.0); }
     }
 
-    /* 攻撃側オーバーレイエフェクトCanvas（枠外はみ出し許容） */
     #globalMoveFxCanvas {
       position: fixed;
       inset: 0;
@@ -461,7 +451,6 @@
     .hp-bar-fill { height: 100%; width: 100%; background: #22c55e; transition: width 1.6s ease-out, background-color 0.6s ease; }
     .meta-stats { display: flex; justify-content: space-between; font-size: 0.68rem; color: #52718f; margin-top: 3px; }
 
-    /* 相性・技選択の帯（ポケモンの下に配置） */
     .close-battlefield .control-panel {
       grid-column: 1 / -1;
       width: 100%;
@@ -476,7 +465,6 @@
       color: #174b76;
     }
 
-    /* バトルフィールド内の今回の捕獲ポケモン表示 */
     .battlefield-caught-panel {
       grid-column: 1 / -1;
       width: 100%;
@@ -568,7 +556,6 @@
       .action-btns button { width: 100%; }
     }
 
-    /* ボールがポケモンに当たる演出 */
     .ball-svg-wrap.ball-hit { animation: ballHit 0.6s ease-out; }
     @keyframes ballHit {
       0% { transform: scale(1.2); }
@@ -576,7 +563,6 @@
       100% { transform: scale(1); }
     }
 
-    /* ポケモンがボールに吸い込まれる演出 */
     .sprite-stage img.capture-absorb { animation: pokemonAbsorb 0.55s ease-in forwards; }
     @keyframes pokemonAbsorb {
       0% { transform: scale(1); opacity: 1; filter: brightness(1); }
@@ -644,7 +630,6 @@
   </div>
 
   <div class="game-container">
-    <!-- ターンとBGM・効果音のみ -->
     <div class="top-bar">
       <div class="status-badges">
         <span id="turnBadge" class="badge turn">ターン 1 / 5</span>
@@ -653,7 +638,6 @@
       </div>
     </div>
 
-    <!-- 終了時：今日捕まえたポケモン＋もう一度遊ぶボタン -->
     <div id="finalCaughtShowcase" class="final-caught-showcase">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <strong style="font-size:1.1rem; color:#9b5700;">今日捕まえたポケモンはこれだ！</strong>
@@ -665,7 +649,6 @@
       <div id="finalCaughtGrid" class="final-caught-grid"></div>
     </div>
 
-    <!-- 自分のポケモン入力欄 -->
     <div id="teamInputSection" class="team-input-box">
       <div class="team-input-row-single">
         <span class="team-input-label">自分のポケモン</span>
@@ -688,13 +671,11 @@
     </div>
 
     <div id="battlefield" class="close-battlefield bg-grass">
-      <!-- 黄色のメッセージ帯（先攻・技名・攻撃アップもここに表示） -->
       <div class="banner-box">
         <div id="messageText">ゲームスタートを押してください。</div>
         <span id="cryPill" class="cry-pill">色違い出現！</span>
       </div>
 
-      <!-- 相手ポケモン -->
       <div>
         <div class="team-col-header">
           <span>相手ポケモン（3体）</span>
@@ -702,7 +683,6 @@
         <div id="enemyGrid" class="compact-grid"></div>
       </div>
 
-      <!-- 自分のポケモン -->
       <div>
         <div class="team-col-header">
           <span>自分のポケモン（3体）</span>
@@ -710,7 +690,6 @@
         <div id="playerGrid" class="compact-grid"></div>
       </div>
 
-      <!-- 相性・技選択の帯（ポケモンの下） -->
       <div class="control-panel">
         <div class="top-controls-row">
           <div id="effectivenessBox" class="effectiveness-box">技相性: 未選択</div>
@@ -724,7 +703,6 @@
         </div>
       </div>
 
-      <!-- 今回の捕獲ポケモン（バトルフィールド内・累積捕獲一覧と同じデザイン） -->
       <div class="battlefield-caught-panel">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:0.86rem;">今回の捕獲ポケモン</strong>
@@ -766,50 +744,37 @@
     };
 
     const TYPE_TO_FIELD = {
-      ground: "bg-desert",
-      rock: "bg-desert",
-      fighting: "bg-desert",
-      water: "bg-water",
-      electric: "bg-water",
-      fire: "bg-volcano",
-      dragon: "bg-volcano",
-      steel: "bg-volcano",
-      grass: "bg-jungle",
-      bug: "bg-jungle",
-      poison: "bg-jungle",
-      normal: "bg-grass",
-      flying: "bg-grass",
-      fairy: "bg-grass",
-      ice: "bg-snow",
-      psychic: "bg-snow",
-      ghost: "bg-snow",
-      dark: "bg-snow"
+      ground: "bg-desert", rock: "bg-desert", fighting: "bg-desert",
+      water: "bg-water", electric: "bg-water",
+      fire: "bg-volcano", dragon: "bg-volcano", steel: "bg-volcano",
+      grass: "bg-jungle", bug: "bg-jungle", poison: "bg-jungle",
+      normal: "bg-grass", flying: "bg-grass", fairy: "bg-grass",
+      ice: "bg-snow", psychic: "bg-snow", ghost: "bg-snow", dark: "bg-snow"
     };
 
-    // ぴぽやコマ送りPNG設定（攻撃ポケモンの少し下に大きく表示）
-    // size: オーバーレイ表示の基準サイズ(px), offsetY: 画像下端からのズレ(px)
+    // 白背景の炎スプライトシート用設定（tintMode: "none" で元の炎色を維持、他属性は hue/tint で調整）
     const PIPOYA_ELEMENT_EFFECT_CONFIG = {
       fire: [
-        { src: "./effects/big-fire.png", cols: 10, rows: 1, fps: 18, color: "#ff5a1f", blendMode: "lighter", size: 220, offsetY: 10, keywords: ["かえん", "だいもんじ", "ブラスト", "フレア"] },
-        { src: "./effects/fire.png", cols: 10, rows: 1, fps: 16, color: "#ff9d2e", blendMode: "lighter", size: 200, offsetY: 10, keywords: ["ひのこ", "火"] }
+        { src: "./effects/big-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "none", blendMode: "source-over", size: 220, offsetY: 16, keywords: ["かえん", "だいもんじ", "ブラスト", "フレア"] },
+        { src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "none", blendMode: "source-over", size: 195, offsetY: 16, keywords: ["ひのこ", "火"] }
       ],
-      water:    [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#38bdf8", blendMode: "lighter", size: 210, offsetY: 10 }],
-      electric: [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 22, color: "#facc15", blendMode: "lighter", size: 210, offsetY: 10 }],
-      grass:    [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#4ade80", blendMode: "lighter", size: 210, offsetY: 10 }],
-      ice:      [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#bae6fd", blendMode: "lighter", size: 210, offsetY: 10 }],
-      fighting: [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 20, color: "#fb923c", blendMode: "lighter", size: 210, offsetY: 10 }],
-      poison:   [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#c084fc", blendMode: "lighter", size: 210, offsetY: 10 }],
-      ground:   [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#d97706", blendMode: "lighter", size: 210, offsetY: 10 }],
-      flying:   [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#a5f3fc", blendMode: "lighter", size: 210, offsetY: 10 }],
-      psychic:  [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#f472b6", blendMode: "lighter", size: 210, offsetY: 10 }],
-      bug:      [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#a3e635", blendMode: "lighter", size: 210, offsetY: 10 }],
-      rock:     [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#a8a29e", blendMode: "lighter", size: 210, offsetY: 10 }],
-      ghost:    [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#9333ea", blendMode: "lighter", size: 210, offsetY: 10 }],
-      dragon:   [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#818cf8", blendMode: "lighter", size: 220, offsetY: 10 }],
-      dark:     [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 16, color: "#64748b", blendMode: "lighter", size: 210, offsetY: 10 }],
-      steel:    [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 20, color: "#cbd5e1", blendMode: "lighter", size: 210, offsetY: 10 }],
-      fairy:    [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#f9a8d4", blendMode: "lighter", size: 210, offsetY: 10 }],
-      normal:   [{ src: "./effects/pipo-btleffect106i.png", cols: 10, rows: 1, fps: 18, color: "#ffffff", blendMode: "lighter", size: 200, offsetY: 10 }]
+      water:    [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "hue", hueDeg: 185, blendMode: "source-over", size: 205, offsetY: 16 }],
+      electric: [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 16, tintMode: "hue", hueDeg: 22, blendMode: "source-over", size: 205, offsetY: 16 }],
+      grass:    [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "hue", hueDeg: 95, blendMode: "source-over", size: 205, offsetY: 16 }],
+      ice:      [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "hue", hueDeg: 165, blendMode: "source-over", size: 205, offsetY: 16 }],
+      fighting: [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 15, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      poison:   [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "hue", hueDeg: 255, blendMode: "source-over", size: 205, offsetY: 16 }],
+      ground:   [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "hue", hueDeg: -10, blendMode: "source-over", size: 205, offsetY: 16 }],
+      flying:   [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "hue", hueDeg: 175, blendMode: "source-over", size: 205, offsetY: 16 }],
+      psychic:  [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "hue", hueDeg: 300, blendMode: "source-over", size: 205, offsetY: 16 }],
+      bug:      [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "hue", hueDeg: 65, blendMode: "source-over", size: 205, offsetY: 16 }],
+      rock:     [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "mono", blendMode: "source-over", size: 205, offsetY: 16 }],
+      ghost:    [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "hue", hueDeg: 245, blendMode: "source-over", size: 205, offsetY: 16 }],
+      dragon:   [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "hue", hueDeg: 215, blendMode: "source-over", size: 215, offsetY: 16 }],
+      dark:     [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 13, tintMode: "mono", blendMode: "source-over", size: 205, offsetY: 16 }],
+      steel:    [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 15, tintMode: "mono", blendMode: "source-over", size: 205, offsetY: 16 }],
+      fairy:    [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "hue", hueDeg: 315, blendMode: "source-over", size: 205, offsetY: 16 }],
+      normal:   [{ src: "./effects/pipoya-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "none", blendMode: "source-over", size: 195, offsetY: 16 }]
     };
 
     const pipoyaSpriteCache = new Map();
@@ -825,38 +790,73 @@
       return promise;
     }
 
-    const tintedSheetCache = new Map();
-    function getTintedEffectSheet(spriteImg, cfg) {
-      const key = `${cfg.src}|${cfg.color || "#ffffff"}`;
-      if (tintedSheetCache.has(key)) return tintedSheetCache.get(key);
+    // 白背景スプライトシートを透過化＋必要に応じて色相変換するキャッシュ
+    const keyedSheetCache = new Map();
+    function getKeyedEffectSheet(spriteImg, cfg) {
+      const tintMode = cfg.tintMode || "none";
+      const hueDeg = cfg.hueDeg || 0;
+      const key = `${cfg.src}|${tintMode}|${hueDeg}`;
+      if (keyedSheetCache.has(key)) return keyedSheetCache.get(key);
 
       const off = document.createElement("canvas");
       off.width = spriteImg.width;
       off.height = spriteImg.height;
       const octx = off.getContext("2d");
 
+      // 1. 元画像を描画
       octx.drawImage(spriteImg, 0, 0);
 
-      // 黒背景を輝度ベースでアルファ化（すでに透過PNGなら元アルファを維持）
+      // 2. 白背景を滑らかにアルファ化（アンチエイリアスの白フチも除去）
       const imgData = octx.getImageData(0, 0, off.width, off.height);
       const d = imgData.data;
       for (let i = 0; i < d.length; i += 4) {
-        const maxRGB = Math.max(d[i], d[i + 1], d[i + 2]);
-        const lumaAlpha = Math.min(255, Math.max(0, ((maxRGB - 18) / 237) * 255));
-        d[i + 3] = Math.min(d[i + 3], lumaAlpha);
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const minC = Math.min(r, g, b);
+        const maxC = Math.max(r, g, b);
+        const chroma = maxC - minC;
+
+        // ほぼ純白の背景は完全透過
+        if (minC >= 245 && chroma < 14) {
+          d[i + 3] = 0;
+          continue;
+        }
+
+        // 白に近いエッジは彩度と暗さからアルファを算出
+        const whiteness = minC / 255;
+        let alpha = d[i + 3];
+        if (chroma < 28 && minC > 205) {
+          const t = (245 - minC) / 40;
+          alpha = Math.round(alpha * Math.max(0, Math.min(1, t)));
+        } else if (whiteness > 0.96 && chroma < 10) {
+          alpha = 0;
+        }
+        d[i + 3] = alpha;
       }
       octx.putImageData(imgData, 0, 0);
 
-      // 属性カラーを乗算し、元の白芯を少し戻して立体感を維持
-      octx.globalCompositeOperation = "multiply";
-      octx.fillStyle = cfg.color || "#ffffff";
-      octx.fillRect(0, 0, off.width, off.height);
+      // 3. 色味調整（炎はそのまま、他属性は色相シフト）
+      if (tintMode === "hue") {
+        const tmp = document.createElement("canvas");
+        tmp.width = off.width;
+        tmp.height = off.height;
+        const tctx = tmp.getContext("2d");
+        tctx.filter = `hue-rotate(${hueDeg}deg) saturate(1.25)`;
+        tctx.drawImage(off, 0, 0);
+        keyedSheetCache.set(key, tmp);
+        return tmp;
+      }
+      if (tintMode === "mono") {
+        const tmp = document.createElement("canvas");
+        tmp.width = off.width;
+        tmp.height = off.height;
+        const tctx = tmp.getContext("2d");
+        tctx.filter = "grayscale(1) contrast(1.2)";
+        tctx.drawImage(off, 0, 0);
+        keyedSheetCache.set(key, tmp);
+        return tmp;
+      }
 
-      octx.globalCompositeOperation = "lighter";
-      octx.globalAlpha = 0.28;
-      octx.drawImage(spriteImg, 0, 0);
-
-      tintedSheetCache.set(key, off);
+      keyedSheetCache.set(key, off);
       return off;
     }
 
@@ -1429,7 +1429,7 @@
       return { canvas, dpr, w, h };
     }
 
-    // 攻撃ポケモンの画像の少し下に、枠で切れない大きめオーバーレイでコマ送り描画
+    // 攻撃ポケモンの画像の少し下に、白背景を透過した炎スプライトを切れないサイズで再生
     async function playPipoyaOverlayEffect(anchorEl, moveOrType) {
       if (!anchorEl) return;
       const moveObj = typeof moveOrType === "string" ? { type: moveOrType } : (moveOrType || {});
@@ -1443,54 +1443,21 @@
       const stage = anchorEl.querySelector?.(".sprite-stage") || anchorEl;
       const rect = stage.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
-      // ポケモン画像の少し下（下端付近から +offsetY）
-      const centerY = rect.bottom + (cfg.offsetY ?? 10);
-      const effectSize = cfg.size ?? Math.max(200, rect.width * 2.1);
+      const centerY = rect.bottom + (cfg.offsetY ?? 16);
+      const effectSize = cfg.size ?? Math.max(210, rect.width * 2.2);
 
-      if (!spriteImg || spriteImg.width === 0) {
-        // ぴぽやPNG未配置時のフォールバック属性エフェクト
-        const durationMs = 700;
-        const start = performance.now();
-        await new Promise((resolve) => {
-          const frame = (now) => {
-            const t = Math.min(1, (now - start) / durationMs);
-            ctx.save();
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, w, h);
-            const radius = 20 + t * (effectSize * 0.45);
-            ctx.globalAlpha = Math.max(0, 1 - t);
-            const grad = ctx.createRadialGradient(centerX, centerY, 6, centerX, centerY, radius);
-            grad.addColorStop(0, "#ffffff");
-            grad.addColorStop(0.45, cfg.color || "#ff6b35");
-            grad.addColorStop(1, "rgba(255,255,255,0)");
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-            if (t < 1) requestAnimationFrame(frame);
-            else {
-              ctx.save();
-              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-              ctx.clearRect(0, 0, w, h);
-              ctx.restore();
-              resolve();
-            }
-          };
-          requestAnimationFrame(frame);
-        });
-        return;
-      }
+      if (!spriteImg || spriteImg.width === 0) return;
 
       const cols = cfg.cols || 10;
       const rows = cfg.rows || 1;
       const totalFrames = cols * rows;
       const frameW = spriteImg.width / cols;
       const frameH = spriteImg.height / rows;
-      const frameIntervalMs = 1000 / (cfg.fps || 18);
-      const sheet = getTintedEffectSheet(spriteImg, cfg);
+      const frameIntervalMs = 1000 / (cfg.fps || 14);
+      const sheet = getKeyedEffectSheet(spriteImg, cfg);
 
-      const aspect = frameW / frameH;
+      // 横長10コマシートの1コマは縦方向に炎が伸びるため、描画幅を広げて縦横比を整える
+      const aspect = Math.max(0.85, Math.min(1.5, (frameW / frameH) * 1.15));
       const dw = aspect >= 1 ? effectSize : effectSize * aspect;
       const dh = aspect >= 1 ? effectSize / aspect : effectSize;
 
@@ -1508,7 +1475,7 @@
             ctx.save();
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, w, h);
-            ctx.globalCompositeOperation = cfg.blendMode || "lighter";
+            ctx.globalCompositeOperation = cfg.blendMode || "source-over";
             ctx.drawImage(sheet, sx, sy, frameW, frameH, centerX - dw / 2, centerY - dh / 2, dw, dh);
             ctx.restore();
 
@@ -1662,7 +1629,6 @@
       }
     }
 
-    // 累計捕獲した伝説ポケモンによるサポート追撃
     async function tryLegendarySupportAttack() {
       if (state.legendSupportUsed) return;
       if (state.turn !== state.legendSupportTurn) return;
@@ -1841,7 +1807,6 @@
         if (actorCard) actorCard.classList.add("attacking-now");
         triggerAttackFlash();
         playAttackLaunchSound(move.type);
-        // 技を出すポケモンの画像の少し下に大きくエフェクトを再生
         playPipoyaOverlayEffect(actorCard, move);
         await sleep(1100);
         if (actorCard) actorCard.classList.remove("attacking-now");
