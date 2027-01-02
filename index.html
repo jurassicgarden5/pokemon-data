@@ -1787,7 +1787,13 @@
       }
 
       await applyBattleFieldForEnemies(plannedEnemies);
+      // 交代対象の古いポケモンを先にすべて取り除く
+      for (const item of newEnemies) {
+        state.enemies[item.index] = null;
+      }
+      renderGrids();
 
+      
       for (let k = 0; k < newEnemies.length; k++) {
         const item = newEnemies[k];
         state.enemies[item.index] = item.pokemon;
