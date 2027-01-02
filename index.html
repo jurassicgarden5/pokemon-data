@@ -732,6 +732,41 @@
   margin-bottom: 12px;
 }
 
+/* バトルフィールドの高さと背景位置 */
+.close-battlefield {
+  min-height: 0 !important;
+  height: auto;
+  padding: 8px;
+  gap: 8px;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 相性・技選択の帯を背景の上部に配置 */
+.close-battlefield .control-panel {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0 0 2px;
+  padding: 6px 9px;
+  position: relative;
+  z-index: 5;
+}
+
+/* スマートフォン */
+@media (max-width: 900px) {
+  .close-battlefield {
+    min-height: 0 !important;
+    padding: 6px;
+    gap: 8px;
+    background-position: center bottom !important;
+  }
+
+  .close-battlefield .control-panel {
+    grid-column: 1;
+  }
+}
+    
     
   </style>
 </head>
@@ -850,49 +885,55 @@
             おすすめ
           </button>
       
-          <button id="openDexBtn" type="button" class="ghost">
-            呼び出せるポケモン一覧
-          </button>
-      
-          <button id="summonTeamBtn" class="gold">
-            出現させる
-          </button>
+          <button id="recommendTeamBtn" type="button" class="ghost">おすすめ</button>
+          <button id="openDexBtn" type="button" class="ghost">呼び出せるポケモン一覧</button>
+          <button id="summonTeamBtn" class="gold">出現させる</button>
       
         </div>
       </div>
 
+<div id="battlefield" class="close-battlefield bg-grass">
 
+  <!-- 相性・技選択の帯 -->
+  <div class="control-panel">
+    <div class="top-controls-row">
+      <div id="effectivenessBox" class="effectiveness-box">
+        相性: 未選択
+      </div>
+
+      <div class="move-inline">
+        <label for="moveSelect" style="font-weight:bold; white-space:nowrap;">
+          技:
+        </label>
+        <select id="moveSelect"></select>
+      </div>
+
+      <div class="action-btns">
+        <button id="attackBtn" class="gold" disabled>攻撃</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 相手ポケモン -->
+  <div>
+    <div class="team-col-header">
+      <span>相手ポケモン（3体）</span>
+      <span id="enemySelectInfo">攻撃相手: 未決定</span>
+    </div>
+    <div id="enemyGrid" class="compact-grid"></div>
+  </div>
+
+  <!-- 自分のポケモン -->
+  <div>
+    <div class="team-col-header">
+      <span>自分のポケモン（3体）</span>
+      <span id="playerSelectInfo">出撃: なし</span>
+    </div>
+    <div id="playerGrid" class="compact-grid"></div>
+  </div>
+
+</div>
     
-    <div id="battlefield" class="close-battlefield bg-grass">
-      <div>
-        <div class="team-col-header">
-          <span>相手ポケモン（3体）</span>
-          <span id="enemySelectInfo">攻撃相手: 未決定</span>
-        </div>
-        <div id="enemyGrid" class="compact-grid"></div>
-      </div>
-
-      <div>
-        <div class="team-col-header">
-          <span>自分のポケモン（3体）</span>
-          <span id="playerSelectInfo">出撃: なし</span>
-        </div>
-        <div id="playerGrid" class="compact-grid"></div>
-      </div>
-    </div>
-
-    <div class="control-panel">
-      <div class="top-controls-row">
-        <div id="effectivenessBox" class="effectiveness-box">相性: 未選択</div>
-        <div class="move-inline">
-          <label for="moveSelect" style="font-weight:bold; white-space:nowrap;">技:</label>
-          <select id="moveSelect"></select>
-        </div>
-        <div class="action-btns">
-          <button id="attackBtn" class="gold" disabled>攻撃</button>
-        </div>
-      </div>
-    </div>
 
 
 
@@ -1711,6 +1752,86 @@
       updateStatusBadges(); renderGrids(); populateMoveSelect(); refreshMatchupAndButtons();
     }
 
+    // おすすめのポケモン3体を自動選択
+    async function recommendPlayerTeam() {
+      const btn = $("recommendTeamBtn");
+    
+      try {
+        btn.disabled = true;
+        btn.textContent = "選択中...";
+    
+        // 図鑑データが未読み込みなら読み込む
+        if (!state.pokemonIndex || state.pokemonIndex.length === 0) {
+          await loadPokemonStaticIndex();
+        }
+    
+        // HP・攻撃・素早さの数値で候補を評価
+        const candidates = state.pokemonIndex
+          .filter(p => p.ja && p.types && p.types.length > 0)
+          .map(p => ({
+            ...p,
+            score:
+              Number(p.hp || 70) +
+              Number(p.atk || 70) +
+              Number(p.speed || 70)
+          }))
+          .sort((a, b) => b.score - a.score);
+    
+        if (candidates.length < 3) {
+          throw new Error("おすすめ候補を3体取得できませんでした。");
+        }
+    
+        // 上位30%程度から候補を作る
+        const poolSize = Math.max(30, Math.ceil(candidates.length * 0.3));
+        const pool = candidates.slice(0, poolSize);
+    
+        // 候補をシャッフル
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    
+        const selected = [];
+        const usedTypes = new Set();
+    
+        // まずタイプが重ならないように3体選ぶ
+        for (const p of shuffled) {
+          const mainType = p.types[0];
+    
+          if (!usedTypes.has(mainType)) {
+            selected.push(p);
+            usedTypes.add(mainType);
+          }
+    
+          if (selected.length === 3) break;
+        }
+    
+        // タイプが足りない場合は残りから補充
+        for (const p of shuffled) {
+          if (selected.length === 3) break;
+          if (!selected.some(x => x.id === p.id)) {
+            selected.push(p);
+          }
+        }
+    
+        if (selected.length !== 3) {
+          throw new Error("おすすめポケモンの選択に失敗しました。");
+        }
+    
+        $("pInput1").value = selected[0].ja;
+        $("pInput2").value = selected[1].ja;
+        $("pInput3").value = selected[2].ja;
+    
+        setMessage(
+          `おすすめチーム：${selected.map(p => p.ja).join("・")}`
+        );
+    
+      } catch (err) {
+        alert(err.message || "おすすめの選択に失敗しました。");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "おすすめ";
+      }
+    }
+
+    
     async function handleAttackPhase() {
       getAudioCtx(); startBgmPlayback();
       const pIdx = state.selectedPlayerIdx, eIdx = state.enemyAttackerIdx;
@@ -2030,6 +2151,7 @@
     $("dexSearchInput").addEventListener("input", renderDexModal); $("dexTypeFilter").addEventListener("change", renderDexModal);
     $("dexGrid").addEventListener("click", (e) => { const item = e.target.closest(".dex-item"); if (!item) return; $($("dexTargetSlot").value || "pInput1").value = item.dataset.name; $("dexModal").classList.remove("open"); });
     $("resetLifetimeCaughtBtn").addEventListener("click", resetLifetimeCaught);
+    $("recommendTeamBtn").addEventListener("click", recommendPlayerTeam);
     $("summonTeamBtn").addEventListener("click", summonPlayerTeam);
     $("attackBtn").addEventListener("click", handleAttackPhase);
     $("restartBtn").addEventListener("click", async () => { getAudioCtx(); await startBgmPlayback(); await prepareGame({ autoSpawnFirstTurn: true }); });
