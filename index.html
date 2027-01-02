@@ -437,36 +437,7 @@
     .poke-card.legendary-card { background: linear-gradient(145deg, #fff5b8, #ffe2a5 55%, #fff); border-color: #ffcf32; box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(255,174,38,.55); }
     .poke-card.shiny-card { background: linear-gradient(145deg, #e5ffff, #d7f1ff 55%, #fff); border-color: #36c9e8; box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(54,201,232,.55); }
     .poke-card.selectable:hover { cursor: pointer; transform: translateY(-2px); border-color: var(--accent); }
-
-    /* 自分のポケモン：選択中 */
-    .poke-card.selected-player {
-      border: 4px solid #ff3b5c !important;
-      box-shadow:
-        0 0 0 3px #fff,
-        0 0 22px rgba(255, 59, 92, 1) !important;
-      transform: translateY(-4px) scale(1.03);
-      z-index: 10;
-    }
-    
-    /* 選択中の表示 */
-    .poke-card.selected-player::after {
-      content: "選択中";
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #ff4e79, #ef4444);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 900;
-      padding: 3px 12px;
-      border-radius: 999px;
-      border: 2px solid #fff;
-      white-space: nowrap;
-      z-index: 20;
-    }
-
-    
+    .poke-card.selected-player { border-color: #28a9ef; box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(40,169,239,.5); }
     .poke-card.enemy-attacker { border-color: #ff3b5c !important; box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(255, 59, 92, 0.85) !important; animation: attackerPulse 1.4s infinite ease-in-out; }
     @keyframes attackerPulse { 0%, 100% { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 59, 92, 0.7); } 50% { box-shadow: 0 0 0 2px #fff, 0 0 24px rgba(255, 59, 92, 1); } }
 
@@ -771,23 +742,25 @@
     <div id="finalCaughtShowcase" class="final-caught-showcase">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <strong style="font-size:1.1rem; color:#9b5700;">今日捕まえたポケモンはこれだ！</strong>
-        <button id="replayCaughtVoiceBtn" class="gold" hidden>もう一度読み上げる</button>
+        <button id="replayCaughtVoiceBtn" class="gold">もう一度読み上げる</button>
       </div>
       <div id="finalCaughtGrid" class="final-caught-grid"></div>
     </div>
 
     <div id="battlefield" class="close-battlefield bg-grass">
       <div>
-          <div class="team-col-header">
-            <span>相手ポケモン</span>
-          </div>
+        <div class="team-col-header">
+          <span>相手ポケモン（3体）</span>
+          <span id="enemySelectInfo">攻撃相手: 未決定</span>
+        </div>
         <div id="enemyGrid" class="compact-grid"></div>
       </div>
 
       <div>
-          <div class="team-col-header">
-            <span>自分のポケモン</span>
-          </div>
+        <div class="team-col-header">
+          <span>自分のポケモン（3体）</span>
+          <span id="playerSelectInfo">出撃: なし</span>
+        </div>
         <div id="playerGrid" class="compact-grid"></div>
       </div>
     </div>
