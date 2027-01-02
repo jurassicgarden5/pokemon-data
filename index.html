@@ -234,6 +234,8 @@
       padding: 4px 20px;
     }
 
+
+    
     .ball-stage-overlay {
       position: fixed;
       inset: 0;
@@ -1705,7 +1707,7 @@
         renderGrids();
         playPokemonCry(item.pokemon.id);
         triggerSpecialAppearEffects(item.pokemon);
-        await sleep(k < newEnemies.length - 1 ? 1400 : 600);
+        await sleep(k < newEnemies.length - 1 ? 1850 : 900);
       }
 
       state.ballTargetIdx = null;
@@ -1738,7 +1740,7 @@
           return buildPokemonFromIndex(id, { powerBoost: 1.05, isLegendary: LEGENDARY_ID_SET.has(id) });
         });
         $("summonTeamBtn").disabled = true; state.players = [null, null, null]; renderGrids();
-        for (let i = 0; i < 3; i++) { state.players[i] = built[i]; renderGrids(); playPokemonCry(built[i].id); triggerSpecialAppearEffects(built[i]); await sleep(i < 2 ? 1300 : 550); }
+        for (let i = 0; i < 3; i++) { state.players[i] = built[i]; renderGrids(); playPokemonCry(built[i].id); triggerSpecialAppearEffects(built[i]); await sleep(i < 2 ? 1700 : 850); }
         state.selectedPlayerIdx = 0; state.phase = "battle";
         assignEnergeticBonusForTurn(state.turn);
         const atkPoke = state.enemies[state.enemyAttackerIdx];
@@ -1856,7 +1858,7 @@
 
       img.style.transform = "scale(1)";
       img.style.opacity = "1";
-      await sleep(950);
+      await sleep(1150);
 
       setMessage(`${support.name}${shinyMark(support)} の「${chosenMove.jpName}」！`);
       playAttackLaunchSound(chosenMove.type);
@@ -1864,7 +1866,7 @@
       playPipoyaOverlayEffect(img, chosenMove);
       img.style.transition = "transform .35s ease-in, opacity .35s";
       img.style.filter = "drop-shadow(0 0 40px #fff36b)";
-      await sleep(620);
+      await sleep(820);
 
       target.hp = Math.max(0, target.hp - damage);
       if (target.hp === 0) target.fainted = true;
@@ -1875,7 +1877,7 @@
 
       const effLabel = formatEffectiveness(effectiveness).label;
       setMessage(`${support.name} の「${chosenMove.jpName}」で ${target.name} に ${damage} ダメージ！（${effLabel}）`);
-      await sleep(900);
+      await sleep(1100);
 
       img.style.opacity = "0";
       img.style.transform = "translateY(-30px) scale(0.3)";
@@ -1927,12 +1929,12 @@
               mode: "attack",
               items: bonusCandidates,
               finalItem: randomFrom(bonusCandidates),
-              durationMs: 950
+              durationMs: 1100
             });
             bonusVal = rolled.val + energeticBonus;
             bonusLabel = energeticBonus ? `${rolled.label} (元気+${energeticBonus})` : rolled.label;
             setMessage(`${turnActor.poke.name}${shinyMark(turnActor.poke)} のこうげきアップ ${bonusLabel}！`);
-            await sleep(500);
+            await sleep(600);
           }
         }
 
@@ -1966,7 +1968,7 @@
         await playPipoyaOverlayEffect(actorCard, move);
         if (actorCard) actorCard.classList.remove("attacking-now");
         // 技エフェクト後、少し溜めてから食らうエフェクトへ
-        await sleep(500);
+        await sleep(600);
 
         if (turnActor.actor === "player") {
           let maxMult = 1;
@@ -1995,7 +1997,7 @@
           }
           if (hitAny) playHitSound(maxMult);
         }
-        await sleep(1250);
+        await sleep(1550);
       }
 
       state.lastAttackedPlayerIdx = pIdx;
@@ -2042,7 +2044,7 @@
       wrap.style.transition = "left 0.8s cubic-bezier(0.22, 1, 0.36, 1), top 0.8s cubic-bezier(0.22, 1, 0.36, 1)";
       wrap.style.left = `${endX}px`;
       wrap.style.top = `${endY}px`;
-      await sleep(850);
+      await sleep(950);
 
       if (targetImg) targetImg.classList.add("capture-absorb");
       wrap.style.transition = "none";
@@ -2066,7 +2068,7 @@
         wrap.classList.add("captured-lock");
         caption.textContent = `カチャッ！ ${targetPoke.name}${shinyMark(targetPoke)} を捕まえた！`;
         playCaptureFanfare(true);
-        await sleep(1200);
+        await sleep(1300);
       } else {
         wrap.className = "ball-svg-wrap";
         void wrap.offsetWidth;
@@ -2074,7 +2076,7 @@
         caption.textContent = `パカッ！ ${targetPoke.name}${shinyMark(targetPoke)} は飛び出してしまった！`;
         if (targetImg) targetImg.classList.remove("capture-absorb");
         playCaptureFanfare(false);
-        await sleep(1000);
+        await sleep(1200);
       }
 
       overlay.classList.remove("active");
@@ -2112,7 +2114,7 @@
       }
 
       if (state.turn >= MAX_TURNS) { state.phase = "finished"; showFinalCaughtShowcase("全5ターン終了！今日捕まえたポケモンはこれだ！"); }
-      else { setMessage(`ターン${state.turn}終了！次のターンへ進みます。`); await sleep(1000); state.turn += 1; await spawnEnemiesForTurn(state.turn); return; }
+      else { setMessage(`ターン${state.turn}終了！次のターンへ進みます。`); await sleep(1200); state.turn += 1; await spawnEnemiesForTurn(state.turn); return; }
       updateStatusBadges(); refreshMatchupAndButtons();
     }
 
