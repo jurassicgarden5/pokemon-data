@@ -234,8 +234,6 @@
       padding: 4px 20px;
     }
 
-
-    
     .ball-stage-overlay {
       position: fixed;
       inset: 0;
@@ -377,6 +375,38 @@
     .poke-card.enemy-attacker { border-color: #ff3b5c !important; box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(255, 59, 92, 0.85) !important; animation: attackerPulse 1.4s infinite ease-in-out; }
     @keyframes attackerPulse { 0%, 100% { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 59, 92, 0.7); } 50% { box-shadow: 0 0 0 2px #fff, 0 0 24px rgba(255, 59, 92, 1); } }
 
+    /* 攻撃してくる相手が決まったときのゆっくりめの動き */
+    @keyframes enemyCueHop {
+      0%   { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(255, 78, 121, 0)); }
+      30%  { transform: translateY(-10px) scale(1.09); filter: drop-shadow(0 6px 10px rgba(255, 78, 121, 0.55)); }
+      55%  { transform: translateY(2px) scale(0.98); }
+      78%  { transform: translateY(-5px) scale(1.04); }
+      100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(255, 78, 121, 0)); }
+    }
+    .poke-card.enemy-cue .sprite-stage img {
+      animation: enemyCueHop 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 交代時の退場・登場エフェクト */
+    @keyframes swapOutAnim {
+      0%   { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+      45%  { transform: scale(1.08) translateY(-4px); opacity: 0.9; filter: brightness(2.4); }
+      100% { transform: scale(0.15) translateY(14px); opacity: 0; filter: brightness(3.2); }
+    }
+    .poke-card.swap-out {
+      animation: swapOutAnim 0.55s ease-in forwards;
+      pointer-events: none;
+    }
+
+    @keyframes swapInAnim {
+      0%   { transform: scale(0.25) translateY(16px); opacity: 0; filter: brightness(2.6); }
+      60%  { transform: scale(1.06) translateY(-4px); opacity: 1; filter: brightness(1.35); }
+      100% { transform: scale(1) translateY(0); opacity: 1; filter: brightness(1); }
+    }
+    .poke-card.swap-in {
+      animation: swapInAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     .attacker-badge {
       position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
       background: linear-gradient(135deg, #ff4e79, #ef4444); color: #fff;
@@ -462,7 +492,6 @@
     }
     .dmg-popup.show { opacity: 1; transform: translateY(-2px); }
 
-    /* 目立ちすぎない控えめな相性ポップアップ */
     .eff-popup {
       position: absolute;
       top: 4px;
@@ -795,29 +824,28 @@
     };
 
     const PIPOYA_ELEMENT_EFFECT_CONFIG = {
-        fire: [
-          { src: "./effects/big-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "none", blendMode: "source-over", size: 220, offsetY: 16, keywords: ["かえん", "だいもんじ", "ブラスト", "フレア"] },
-          { src: "./effects/fire.png", cols: 10, rows: 1, fps: 13, tintMode: "none", blendMode: "source-over", size: 195, offsetY: 16, keywords: ["ひのこ", "火"] }
-        ],
-        water:    [{ src: "./effects/water.png", cols: 8, rows: 1, fps: 14, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        electric: [{ src: "./effects/electric.png", cols: 5, rows: 3, fps: 16, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        grass:    [{ src: "./effects/grass.png", cols: 2, rows: 5, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        ice:      [{ src: "./effects/ice.png", cols: 5, rows: 2, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        fighting: [{ src: "./effects/fighting.png", cols: 10, rows: 1, fps: 15, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        poison:   [{ src: "./effects/poison.png", cols: 5, rows: 1, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        ground:   [{ src: "./effects/ground.png", cols: 1, rows: 8, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        flying:   [{ src: "./effects/flying.png", cols: 3, rows: 3, fps: 14, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        psychic:  [{ src: "./effects/psychic.png", cols: 1, rows: 6, fps: 14, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        bug:      [{ src: "./effects/bug.png", cols: 2, rows: 5, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        rock:     [{ src: "./effects/rock.png", cols: 1, rows: 8, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        ghost:    [{ src: "./effects/ghost.png", cols: 10, rows: 1, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        dragon:   [{ src: "./effects/dragon.png", cols: 3, rows: 9, fps: 14, tintMode: "none", blendMode: "source-over", size: 215, offsetY: 16 }],
-        dark:     [{ src: "./effects/dark.png", cols: 5, rows: 2, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        steel:    [{ src: "./effects/steel.png", cols: 5, rows: 2, fps: 15, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        fairy:    [{ src: "./effects/fairy.png", cols: 5, rows: 3, fps: 14, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
-        normal:   [{ src: "./effects/normal.png", cols: 10, rows: 1, fps: 14, tintMode: "none", blendMode: "source-over", size: 195, offsetY: 16 }]
+      fire: [
+        { src: "./effects/big-fire.png", cols: 10, rows: 1, fps: 14, tintMode: "none", blendMode: "source-over", size: 220, offsetY: 16, keywords: ["かえん", "だいもんじ", "ブラスト", "フレア"] },
+        { src: "./effects/fire.png", cols: 10, rows: 1, fps: 13, tintMode: "none", blendMode: "source-over", size: 195, offsetY: 16, keywords: ["ひのこ", "火"] }
+      ],
+      water:    [{ src: "./effects/water.png", cols: 8, rows: 1, fps: 14, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      electric: [{ src: "./effects/electric.png", cols: 5, rows: 3, fps: 16, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      grass:    [{ src: "./effects/grass.png", cols: 2, rows: 5, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      ice:      [{ src: "./effects/ice.png", cols: 5, rows: 2, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      fighting: [{ src: "./effects/fighting.png", cols: 10, rows: 1, fps: 15, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      poison:   [{ src: "./effects/poison.png", cols: 5, rows: 1, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      ground:   [{ src: "./effects/ground.png", cols: 1, rows: 8, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      flying:   [{ src: "./effects/flying.png", cols: 3, rows: 3, fps: 14, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      psychic:  [{ src: "./effects/psychic.png", cols: 1, rows: 6, fps: 14, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      bug:      [{ src: "./effects/bug.png", cols: 2, rows: 5, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      rock:     [{ src: "./effects/rock.png", cols: 1, rows: 8, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      ghost:    [{ src: "./effects/ghost.png", cols: 10, rows: 1, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      dragon:   [{ src: "./effects/dragon.png", cols: 3, rows: 9, fps: 14, tintMode: "none", blendMode: "source-over", size: 215, offsetY: 16 }],
+      dark:     [{ src: "./effects/dark.png", cols: 5, rows: 2, fps: 13, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      steel:    [{ src: "./effects/steel.png", cols: 5, rows: 2, fps: 15, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      fairy:    [{ src: "./effects/fairy.png", cols: 5, rows: 3, fps: 14, tintMode: "none", blendMode: "source-over", size: 205, offsetY: 16 }],
+      normal:   [{ src: "./effects/normal.png", cols: 10, rows: 1, fps: 14, tintMode: "none", blendMode: "source-over", size: 195, offsetY: 16 }]
     };
-
 
     const pipoyaSpriteCache = new Map();
     function loadPipoyaSprite(src) {
@@ -1020,6 +1048,16 @@
     const randomFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const hiraganaToKatakana = (s) => s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
     const shinyMark = (poke) => poke?.isShiny ? "★" : "";
+
+    function triggerSpriteCue(side, idx, className, durationMs = 1150) {
+      if (idx == null || idx < 0) return;
+      const card = $(`${side}-card-${idx}`);
+      if (!card) return;
+      card.classList.remove(className);
+      void card.offsetWidth;
+      card.classList.add(className);
+      setTimeout(() => card.classList.remove(className), durationMs);
+    }
 
     async function applyBattleFieldForEnemies(enemies) {
       const validEnemies = enemies.filter(Boolean);
@@ -1288,7 +1326,6 @@
       osc.start(now); osc.stop(now + duration + 0.02);
     }
 
-    // 技タイプごとのエフェクト効果音
     function playAttackLaunchSound(moveType = "normal") {
       const ctx = getAudioCtx(); if (!ctx) return;
       switch (moveType) {
@@ -1678,6 +1715,18 @@
         }
       }
 
+      // 2ターン目以降、交代するポケモンに退場エフェクトを入れる
+      if (turnNum > 1 && replaceIndices.length > 0) {
+        const swapOutCards = replaceIndices
+          .map(i => $(`enemy-card-${i}`))
+          .filter(Boolean);
+        if (swapOutCards.length > 0) {
+          setMessage("次の相手ポケモンに入れ替わるぞ！");
+          swapOutCards.forEach(c => c.classList.add("swap-out"));
+          await sleep(600);
+        }
+      }
+
       const mustIncludeLegend = state.guaranteedLegendTurns.has(turnNum);
       const legendSlot = (mustIncludeLegend && replaceIndices.length > 0) ? randomFrom(replaceIndices) : -1;
 
@@ -1705,6 +1754,11 @@
         const item = newEnemies[k];
         state.enemies[item.index] = item.pokemon;
         renderGrids();
+        const enteredCard = $(`enemy-card-${item.index}`);
+        if (enteredCard) {
+          enteredCard.classList.add("swap-in");
+          setTimeout(() => enteredCard.classList.remove("swap-in"), 700);
+        }
         playPokemonCry(item.pokemon.id);
         triggerSpecialAppearEffects(item.pokemon);
         await sleep(k < newEnemies.length - 1 ? 1850 : 900);
@@ -1727,6 +1781,12 @@
       renderGrids();
       populateMoveSelect();
       refreshMatchupAndButtons();
+
+      // 自分と相手のポケモンが3体ずつ出そろっていたら、少し待ってからゆっくり動く
+      if (state.players.filter(Boolean).length === 3 && state.enemies.filter(Boolean).length === 3 && state.enemyAttackerIdx != null) {
+        await sleep(750);
+        triggerSpriteCue("enemy", state.enemyAttackerIdx, "enemy-cue", 1150);
+      }
     }
 
     async function summonPlayerTeam() {
@@ -1740,11 +1800,30 @@
           return buildPokemonFromIndex(id, { powerBoost: 1.05, isLegendary: LEGENDARY_ID_SET.has(id) });
         });
         $("summonTeamBtn").disabled = true; state.players = [null, null, null]; renderGrids();
-        for (let i = 0; i < 3; i++) { state.players[i] = built[i]; renderGrids(); playPokemonCry(built[i].id); triggerSpecialAppearEffects(built[i]); await sleep(i < 2 ? 1700 : 850); }
+        for (let i = 0; i < 3; i++) {
+          state.players[i] = built[i];
+          renderGrids();
+          const enteredCard = $(`player-card-${i}`);
+          if (enteredCard) {
+            enteredCard.classList.add("swap-in");
+            setTimeout(() => enteredCard.classList.remove("swap-in"), 700);
+          }
+          playPokemonCry(built[i].id);
+          triggerSpecialAppearEffects(built[i]);
+          await sleep(i < 2 ? 1700 : 850);
+        }
         state.selectedPlayerIdx = 0; state.phase = "battle";
         assignEnergeticBonusForTurn(state.turn);
         const atkPoke = state.enemies[state.enemyAttackerIdx];
         setMessage(`3体が揃いました。相手の ${atkPoke ? atkPoke.name + shinyMark(atkPoke) : ""} が攻撃してくるぞ！`);
+        updateStatusBadges(); renderGrids(); populateMoveSelect(); refreshMatchupAndButtons();
+
+        // 3体ずつ出そろった時点で少し待ってから、攻撃してくる相手をゆっくり動かす
+        if (state.enemyAttackerIdx != null) {
+          await sleep(750);
+          triggerSpriteCue("enemy", state.enemyAttackerIdx, "enemy-cue", 1150);
+        }
+        return;
       } catch (err) { alert(err.message || "召喚に失敗しました。"); }
       updateStatusBadges(); renderGrids(); populateMoveSelect(); refreshMatchupAndButtons();
     }
@@ -1967,7 +2046,6 @@
         playAttackLaunchSound(move.type);
         await playPipoyaOverlayEffect(actorCard, move);
         if (actorCard) actorCard.classList.remove("attacking-now");
-        // 技エフェクト後、少し溜めてから食らうエフェクトへ
         await sleep(600);
 
         if (turnActor.actor === "player") {
@@ -2050,7 +2128,6 @@
       wrap.style.transition = "none";
       wrap.className = "ball-svg-wrap ball-hit";
       await sleep(550);
-
 
       for (let i = 0; i < 3; i++) {
         wrap.className = "ball-svg-wrap";
