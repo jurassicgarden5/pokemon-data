@@ -1527,7 +1527,7 @@
 
       strip.innerHTML = `${renderSlot(items[1] || items[0], false, 48)}${renderSlot(finalItem, true, 62)}${renderSlot(items[2] || items[0], false, 48)}`;
       resultEl.textContent = mode === "attack" ? `こうげきアップ！ ${finalItem.label}` : `${finalItem.label} ゲット決定！`;
-      await sleep(600);
+      await sleep(700);
       overlay.classList.remove("active");
       return finalItem;
     }
@@ -1761,7 +1761,7 @@
         if (swapOutCards.length > 0) {
           setMessage("次の相手ポケモンに入れ替わるぞ！");
           swapOutCards.forEach(c => c.classList.add("swap-out"));
-          await sleep(600);
+          await sleep(800);
         }
       }
 
@@ -1822,7 +1822,7 @@
 
       // 自分と相手のポケモンが3体ずつ出そろっていたら、少し待ってからゆっくり動く
       if (state.players.filter(Boolean).length === 3 && state.enemies.filter(Boolean).length === 3 && state.enemyAttackerIdx != null) {
-        await sleep(750);
+        await sleep(900);
         triggerSpriteCue("enemy", state.enemyAttackerIdx, "enemy-cue", 1150);
       }
     }
@@ -1848,7 +1848,7 @@
           }
           playPokemonCry(built[i].id);
           triggerSpecialAppearEffects(built[i]);
-          await sleep(i < 2 ? 1700 : 850);
+          await sleep(i < 2 ? 1800 : 950);
         }
         state.selectedPlayerIdx = 0; state.phase = "battle";
         assignEnergeticBonusForTurn(state.turn);
@@ -1858,7 +1858,7 @@
 
         // 3体ずつ出そろった時点で少し待ってから、攻撃してくる相手をゆっくり動かす
         if (state.enemyAttackerIdx != null) {
-          await sleep(750);
+          await sleep(950);
           triggerSpriteCue("enemy", state.enemyAttackerIdx, "enemy-cue", 1150);
         }
         return;
@@ -1975,7 +1975,7 @@
 
       img.style.transform = "scale(1)";
       img.style.opacity = "1";
-      await sleep(1150);
+      await sleep(1250);
 
       setMessage(`${support.name}${shinyMark(support)} の「${chosenMove.jpName}」！`);
       playAttackLaunchSound(chosenMove.type);
@@ -2000,7 +2000,7 @@
       img.style.transform = "translateY(-30px) scale(0.3)";
       supportStage.style.transition = "opacity .4s";
       supportStage.style.opacity = "0";
-      await sleep(450);
+      await sleep(500);
       supportStage.remove();
     }
 
@@ -2024,7 +2024,7 @@
 
       const firstActorLabel = playerFirst ? `自分 ${playerPoke.name}` : `相手 ${enemyPoke.name}`;
       setMessage(`先攻は ${firstActorLabel}！バトル開始！`);
-      await sleep(950);
+      await sleep(1000);
 
       for (const turnActor of order) {
         if (turnActor.poke.fainted) continue;
@@ -2051,7 +2051,7 @@
             bonusVal = rolled.val + energeticBonus;
             bonusLabel = energeticBonus ? `${rolled.label} (元気+${energeticBonus})` : rolled.label;
             setMessage(`${turnActor.poke.name}${shinyMark(turnActor.poke)} のこうげきアップ ${bonusLabel}！`);
-            await sleep(600);
+            await sleep(700);
           }
         }
 
@@ -2084,7 +2084,7 @@
         playAttackLaunchSound(move.type);
         await playPipoyaOverlayEffect(actorCard, move);
         if (actorCard) actorCard.classList.remove("attacking-now");
-        await sleep(600);
+        await sleep(700);
 
         if (turnActor.actor === "player") {
           let maxMult = 1;
@@ -2132,7 +2132,7 @@
       }
 
       setMessage(`${enemyPoke.name}${shinyMark(enemyPoke)} にボールを投げるぞ！`);
-      await sleep(750);
+      await sleep(950);
       await handleBallRoulette();
     }
 
@@ -2230,7 +2230,7 @@
       }
 
       if (state.turn >= MAX_TURNS) { state.phase = "finished"; showFinalCaughtShowcase("全5ターン終了！今日捕まえたポケモンはこれだ！"); }
-      else { setMessage(`ターン${state.turn}終了！次のターンへ進みます。`); await sleep(1200); state.turn += 1; await spawnEnemiesForTurn(state.turn); return; }
+      else { setMessage(`ターン${state.turn}終了！次のターンへ進みます。`); await sleep(1300); state.turn += 1; await spawnEnemiesForTurn(state.turn); return; }
       updateStatusBadges(); refreshMatchupAndButtons();
     }
 
