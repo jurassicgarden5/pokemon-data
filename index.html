@@ -587,6 +587,39 @@
       }
     }
 
+    /* ポケモンがボールに吸い込まれる演出 */
+    .sprite-stage img.capture-absorb {
+      animation: pokemonAbsorb 0.55s ease-in forwards;
+    }
+    
+    @keyframes pokemonAbsorb {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+        filter: brightness(1);
+      }
+      50% {
+        transform: scale(0.55);
+        opacity: 0.8;
+        filter: brightness(3);
+      }
+      100% {
+        transform: scale(0.05);
+        opacity: 0;
+        filter: brightness(4);
+      }
+    }
+    
+    .ball-svg-wrap.ball-hit {
+      animation: ballHit 0.6s ease-out;
+    }
+    
+    @keyframes ballHit {
+      0% { transform: scale(1.2); }
+      50% { transform: scale(0.65); }
+      100% { transform: scale(1); }
+    }
+    
     
   </style>
 </head>
@@ -1484,25 +1517,62 @@
       const wrap = $("ballSvgWrap");
       const caption = $("ballCaption");
     
+      // 捕獲対象のポケモンの画像位置を取得
+      const targetIdx = state.ballTargetIdx ?? state.enemyAttackerIdx ?? 0;
+      const targetImg = document.querySelector(
+        `#enemy-card-${targetIdx} .sprite-stage img`
+      );
+    
+      const rect = targetImg?.getBoundingClientRect();
+    
+      // ボールの開始位置（画面下部中央）
+      const startX = window.innerWidth / 2;
+      const startY = window.innerHeight - 90;
+    
+      // ポケモンの画像中央を到着位置にする
+      const endX = rect ? rect.left + rect.width / 2 : startX;
+      const endY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+    
       overlay.classList.add("active");
     
-      // ボールを投げる
       wrap.innerHTML = renderBallSvg(ballKey, 92);
-      wrap.className = "ball-svg-wrap throw-in";
+      wrap.className = "ball-svg-wrap";
+    
+      // ボールを画面下部に配置
+      Object.assign(wrap.style, {
+        position: "fixed",
+        left: `${startX}px`,
+        top: `${startY}px`,
+        marginLeft: "-48px",
+        marginTop: "-48px",
+        zIndex: "970",
+        transition: "none"
+      });
+    
       caption.textContent = `${ballName} を投げた！`;
+    
+      // ボールを実際のポケモンの位置まで飛ばす
+      await sleep(50);
+    
+      wrap.style.transition =
+        "left 0.8s cubic-bezier(0.22, 1, 0.36, 1), top 0.8s cubic-bezier(0.22, 1, 0.36, 1)";
+    
+      wrap.style.left = `${endX}px`;
+      wrap.style.top = `${endY}px`;
     
       await sleep(850);
     
-      // ポケモンがボールに吸い込まれる演出
-      wrap.className = "ball-svg-wrap";
-      void wrap.offsetWidth;
-      wrap.classList.add("ball-hit");
+      // ポケモンがボールに吸い込まれる
+      if (targetImg) targetImg.classList.add("capture-absorb");
+    
+      wrap.style.transition = "none";
+      wrap.className = "ball-svg-wrap ball-hit";
     
       caption.textContent = `${targetPoke.name}${shinyMark(targetPoke)} に命中！`;
     
       await sleep(650);
     
-      // 3回揺れる
+      // ボールが3回揺れる
       for (let i = 0; i < 3; i++) {
         wrap.className = "ball-svg-wrap";
         void wrap.offsetWidth;
@@ -1536,11 +1606,19 @@
         caption.textContent =
           `パカッ！ ${targetPoke.name}${shinyMark(targetPoke)} は飛び出してしまった！`;
     
+        // 失敗したらポケモンを再表示
+        if (targetImg) targetImg.classList.remove("capture-absorb");
+    
         playCaptureFanfare(false);
         await sleep(1000);
       }
     
       overlay.classList.remove("active");
+    
+      // ボールの位置設定をリセット
+      wrap.style.cssText = "";
+      wrap.className = "ball-svg-wrap";
+    
       return success;
     }
 
