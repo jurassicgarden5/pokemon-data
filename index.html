@@ -433,7 +433,9 @@
     .cond-tired { background: linear-gradient(135deg, #94a3b8, #475569); color: #fff; }
 
     .poke-card.attacking-now { border-color: #ffbd2e; box-shadow: 0 0 0 3px #fff, 0 0 30px rgba(255,189,46,.95); z-index: 6; }
-    .poke-card.attacking-now .sprite-stage img { animation: lungeMotionSlow 1.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .poke-card.attacking-now .sprite-stage img {
+      animation: lungeMotionSlow 2.0s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     @keyframes lungeMotionSlow {
       0% { transform: scale(1) translate(0, 0); }
       25% { transform: scale(0.92) translateY(4px); }
@@ -457,7 +459,7 @@
     }
     .sprite-stage img { max-height: 74px; max-width: 74px; object-fit: contain; position: relative; z-index: 1; }
 
-    .poke-card.hit .sprite-stage img { animation: hitShakeHeavy 1.45s ease; }
+    .poke-card.hit .sprite-stage img { animation: hitShakeHeavy 2.0s ease; }
     @keyframes hitShakeHeavy {
       0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
       18% { transform: translateX(-16px) scale(1.1); filter: brightness(3.2) saturate(0); }
@@ -1667,7 +1669,7 @@
       const rect = stage.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.bottom + (cfg.offsetY ?? 16);
-      const effectSize = cfg.size ?? Math.max(210, rect.width * 2.2);
+      const effectSize = cfg.size ?? Math.max(210, rect.width * 2.2) * 1.3;
 
       if (!spriteImg || spriteImg.width === 0) return;
 
@@ -1676,7 +1678,7 @@
       const totalFrames = cols * rows;
       const frameW = spriteImg.width / cols;
       const frameH = spriteImg.height / rows;
-      const frameIntervalMs = 1000 / (cfg.fps || 14);
+      const frameIntervalMs = 1000 / (cfg.fps || 14) * 1.3;
       const sheet = getKeyedEffectSheet(spriteImg, cfg);
 
       const aspect = Math.max(0.85, Math.min(1.5, (frameW / frameH) * 1.15));
