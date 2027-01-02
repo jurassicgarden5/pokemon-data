@@ -2098,6 +2098,7 @@
             triggerHitFeedback("enemy", i, rawDmg, mult); updateHpGaugeSmoothly(target, "enemy", i);
           }
           playHitSound(maxMult);
+          await sleep(2000);
           await tryLegendarySupportAttack();
         } else {
           let maxMult = 1, hitAny = false;
