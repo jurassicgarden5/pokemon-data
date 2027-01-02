@@ -1525,12 +1525,13 @@
         btn.textContent = "おすすめ";
       }
     }
+
+
 // 累計捕獲した伝説ポケモンによるサポート追撃
 async function tryLegendarySupportAttack() {
   if (state.legendSupportUsed) return;
   if (state.turn !== state.legendSupportTurn) return;
 
-  // このターンで発動済みにする
   state.legendSupportUsed = true;
 
   // 累計捕獲一覧から伝説ポケモンだけを抽出
@@ -1538,27 +1539,24 @@ async function tryLegendarySupportAttack() {
     item => LEGENDARY_ID_SET.has(Number(item.id))
   );
 
-  // 伝説ポケモンを捕獲していなければ何も起こらない
   if (!legendaryList.length) return;
 
-  // サポートする伝説ポケモンをランダムに選択
+  // サポートする伝説ポケモンをランダム選択
   const selected = randomFrom(legendaryList);
 
-  // 図鑑データから能力・技を取得
   const support = buildPokemonFromIndex(Number(selected.id), {
     powerBoost: 1.15,
     isLegendary: true,
     forceShiny: Boolean(selected.isShiny)
   });
 
-  // 攻撃可能な相手を取得
+  // 攻撃可能な相手
   const aliveEnemies = state.enemies
     .map((poke, idx) => ({ poke, idx }))
     .filter(item => item.poke && !item.poke.fainted);
 
   if (!aliveEnemies.length) return;
 
-  // 可能なら現在の相手を優先
   const currentTarget = aliveEnemies.find(
     item => item.idx === state.enemyAttackerIdx
   );
@@ -1567,25 +1565,16 @@ async function tryLegendarySupportAttack() {
   const target = targetData.poke;
   const targetIdx = targetData.idx;
 
-  // 相手に最も有効な技を選ぶ
+  // 技をランダム選択
   const moves = support.moveOptions || [];
-  let chosenMove = moves[0] || {
-    jpName: "伝説の一撃",
-    power: 100,
-    type: support.types[0] || "normal"
-  };
 
-  let bestScore = -1;
-
-  for (const move of moves) {
-    const mult = getTypeEffectiveness([move.type], target.types);
-    const score = mult * (move.power || 0);
-
-    if (score > bestScore) {
-      bestScore = score;
-      chosenMove = move;
-    }
-  }
+  const chosenMove = moves.length > 0
+    ? randomFrom(moves)
+    : {
+        jpName: "伝説の一撃",
+        power: 100,
+        type: support.types[0] || "normal"
+      };
 
   const effectiveness = getTypeEffectiveness(
     [chosenMove.type],
@@ -1601,24 +1590,108 @@ async function tryLegendarySupportAttack() {
     )
   );
 
-  // 登場演出
-  setMessage(`伝説のポケモン ${support.name} がサポートに駆けつけた！`);
+  // バトルフィールド中央にサポートポケモンを表示
+  const battlefield = $("battlefield");
+  const supportStage = document.createElement("div");
+
+  supportStage.style.cssText = `
+    position:absolute;
+    inset:0;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:rgba(5,15,40,0.72);
+    pointer-events:none;
+    overflow:hidden;
+  `;
+
+  const message = document.createElement("div");
+  message.textContent = "サポートが登場したぞ！";
+  message.style.cssText = `
+    color:#ffe66b;
+    font-size:clamp(20px,4vw,32px);
+    font-weight:900;
+    text-shadow:0 3px 8px #000;
+    margin-bottom:8px;
+  `;
+
+  const img = document.createElement("img");
+  img.src = support.sprite;
+  img.alt = support.name;
+  img.style.cssText = `
+    width:min(45vw,280px);
+    height:min(45vw,280px);
+    object-fit:contain;
+    filter:drop-shadow(0 0 25px #ffe66b);
+    transform:scale(0.1);
+    opacity:0;
+    transition:transform .65s ease-out,opacity .4s;
+  `;
+
+  const name = document.createElement("div");
+  name.textContent = support.name + shinyMark(support);
+  name.style.cssText = `
+    color:white;
+    font-size:clamp(22px,4vw,32px);
+    font-weight:900;
+    text-shadow:0 3px 8px #000;
+    margin-top:8px;
+  `;
+
+  const moveName = document.createElement("div");
+  moveName.style.cssText = `
+    color:#fff36b;
+    font-size:clamp(18px,3vw,25px);
+    font-weight:900;
+    text-shadow:0 2px 6px #000;
+    margin-top:12px;
+    opacity:0;
+  `;
+
+  supportStage.append(message, img, name, moveName);
+
+  // battlefieldを基準位置にする
+  if (getComputedStyle(battlefield).position === "static") {
+    battlefield.style.position = "relative";
+  }
+
+  battlefield.appendChild(supportStage);
+
+  // 登場！
+  setMessage(`サポートが登場したぞ！ ${support.name}！`);
+
   playPokemonCry(support.id);
   triggerSpecialAppearEffects(support);
 
-  showMoveCutin(
-    `サポート！ ${support.name}${shinyMark(support)}`,
-    chosenMove.jpName
-  );
+  await sleep(50);
 
-  await sleep(1200);
+  img.style.transform = "scale(1)";
+  img.style.opacity = "1";
 
-  // 追撃演出
-  triggerAttackFlash();
+  await sleep(1000);
+
+  // 攻撃モーション
+  moveName.textContent = chosenMove.jpName + "！";
+  moveName.style.opacity = "1";
+
+  message.textContent = "いけーっ！";
+
+  // 既存の攻撃効果音
   playAttackLaunchSound(chosenMove.type);
+  triggerAttackFlash();
 
-  await sleep(700);
+  img.style.transition =
+    "transform .35s ease-in, opacity .35s";
+  img.style.transform =
+    "translate(35px,-65px) scale(1.3)";
+  img.style.filter =
+    "drop-shadow(0 0 40px #fff36b)";
 
+  await sleep(450);
+
+  // ダメージ反映
   target.hp = Math.max(0, target.hp - damage);
 
   if (target.hp === 0) {
@@ -1639,10 +1712,21 @@ async function tryLegendarySupportAttack() {
     `${support.name} のサポート追撃！ ${chosenMove.jpName}！ ${target.name} に ${damage} ダメージ！`
   );
 
-  await sleep(1400);
+  await sleep(900);
+
+  // 退場
+  img.style.opacity = "0";
+  img.style.transform = "translateY(-30px) scale(0.3)";
+  supportStage.style.transition = "opacity .4s";
+  supportStage.style.opacity = "0";
+
+  await sleep(450);
+  supportStage.remove();
+
   hideMoveCutin();
 }
 
+    
     
     async function handleAttackPhase() {
       getAudioCtx(); startBgmPlayback();
